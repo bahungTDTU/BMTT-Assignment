@@ -1,0 +1,8 @@
+Backup completed. Size 70494 bytes, SHA-256 c9275945a9d3a1d05ad32df59642d487ac8559cc6e504eeaa27cac62091f7a04.
+Backup duration: 0,45 s
+Archive restored. Run the staging setup service to provision runtime access and apply grants.
+Restore duration including empty database startup: 4,53 s
+All 13 ordered persistent table counts and digests matched before startup and login.
+The target had zero restored sessions, zero login-quota buckets and no runtime role before setup.
+Elapsed from starting destination to verified HTTPS sign-in and protected pages: 16,06 s
+Staging recovery stopped. Restore requires an empty staging database. Use a new project and volume.

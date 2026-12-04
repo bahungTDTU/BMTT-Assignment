@@ -1,0 +1,19 @@
+# Scoped security verification
+
+This record maps tested U1, U3 and U4 application controls against selected ASVS 5.0.0 requirements. The assessment scope is the local app and synthetic databases.
+
+| Requirement | Scope and result | Evidence |
+|---|---|---|
+| ASVS 5.0.0 16.5.1 | Generic HTTP error for a storage failure, with no exception message or signed-in user data. Verified for the tested 500 and existing T32 error paths. | [U1 focused run](../../evidence/enterprise/2026-12-05-u1/focused.txt) |
+| ASVS 5.0.0 16.5.2 and 16.5.3 | Scoped checks for a session backend failure and transactional audit-insert failure. The app returns a safe error. T39 verifies the original grade when audit insertion fails. | [U1 full suite](../../evidence/enterprise/2026-12-05-u1/native-pytest.txt) |
+| ENT-DB-001 and scoped ASVS 16.4.2 | Runtime startup refuses unexpected PostgreSQL roles and ownership. Runtime can read or append audit records. Effective grant checks show no audit update or delete through the tested identity. A PostgreSQL owner retains privileged control. | [Runtime results](../../evidence/enterprise/2026-12-05-u1/runtime-and-repeat-setup.txt), [T22/T33/T52](../../evidence/enterprise/2026-12-05-u1/compose-pytest.txt) |
+| ENT-ID-001 | Generic error responses carry `Cache-Control: no-store`. CSRF denial still audits the grade write and leaves the mark unchanged. | [E-WEB-01–03](../../evidence/enterprise/2026-12-05-u1/focused.txt) |
+| ASVS 5.0.0 7.2.4, 7.3.1 and 7.3.2 | Existing login rotation tests and U4 server-side tests verify 30-minute idle and eight-hour absolute limits. Activity and role rotation retain the absolute limit. | [U4 regression](../../evidence/enterprise/README.md#u4) |
+| ASVS 5.0.0 7.4.1–7.4.3, selected flows | Existing logout, account-disable and password-change tests remain in the regression suite. U4 tests verify backend session invalidation and trusted recovery with session revocation. | [U4 regression and five-role smoke](../../evidence/enterprise/README.md#u4) |
+| ASVS 5.0.0 7.5.2 | Partial. The current session is visible and the user can revoke all other sessions. Per-session inventory, individual revocation and additional re-authentication for bulk revocation are outside this implementation. | [Session design](adr/0002-session-lifecycle-and-audit-explorer.md) |
+| ASVS 5.0.0 16.2.1 and 16.2.5, application audit scope | Scoped audit fields, UTC timestamps, server-generated request UUIDs and redaction are verified for tested events. Trusted catalog and recovery operations use typed metadata and transactional inserts. | [U4 regression and runtime verification](../../evidence/enterprise/README.md#u4) |
+| ENT-ACA-001 | Simultaneous grade updates serialize. One revision is accepted and the stale update receives HTTP 409. Withdrawal and grade writes share the enrollment lock. History and transcript reads remain scoped. | [U3 and U4 regression](../../evidence/enterprise/README.md#u3) |
+
+References include [ASVS 5.0.0 V7](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x16-V7-Session-Management.md), [ASVS 5.0.0 V16](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md), [PostgreSQL role membership](https://www.postgresql.org/docs/16/catalog-pg-auth-members.html), [PostgreSQL REVOKE](https://www.postgresql.org/docs/16/sql-revoke.html), [Django sessions](https://docs.djangoproject.com/en/5.2/topics/http/sessions/) and [Django row locks](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update).
+
+The baseline uses local HTTP, source-based sign-in quotas and a common service account for database access. Transport hardening and restore proof belong to U5. MFA and external audit integrity remain deferred. Review the [assignment risk register](../security-review.md) for operational context.

@@ -28,8 +28,18 @@ FROM (VALUES ('student01','S-001','Avery Nguyen','avery@example.invalid'),
 JOIN urs_user u USING (username)
 ON CONFLICT DO NOTHING;
 
-INSERT INTO urs_course (code, title) VALUES
+INSERT INTO urs_academicterm (code, label, phase) VALUES ('LEGACY', 'Legacy term', 'ACTIVE')
+ON CONFLICT DO NOTHING;
+
+INSERT INTO urs_catalogcourse (code, title) VALUES
     ('IS101','Information Security'), ('DB201','Database Systems'), ('NW110','Computer Networks')
+ON CONFLICT DO NOTHING;
+
+INSERT INTO urs_course (code, title, catalog_id, term_id, section)
+SELECT catalog.code, catalog.title, catalog.id, term.id, '01'
+FROM urs_catalogcourse catalog
+CROSS JOIN urs_academicterm term
+WHERE term.code = 'LEGACY' AND catalog.code IN ('IS101', 'DB201', 'NW110')
 ON CONFLICT DO NOTHING;
 
 INSERT INTO urs_teaching (lecturer_id, course_id)
@@ -39,19 +49,28 @@ JOIN urs_user u USING (username)
 JOIN urs_course c USING (code)
 ON CONFLICT DO NOTHING;
 
-INSERT INTO urs_enrollment (student_id, course_id, status, created_at)
-SELECT s.id, c.id, 'ACTIVE', CURRENT_TIMESTAMP
+INSERT INTO urs_enrollment (student_id, course_id, status, created_at, withdrawal_reason)
+SELECT s.id, c.id, 'ACTIVE', CURRENT_TIMESTAMP, ''
 FROM (VALUES ('S-001','IS101'), ('S-002','DB201'), ('S-002','IS101')) AS demo(student_code, course_code)
 JOIN urs_student s ON s.code = demo.student_code
 JOIN urs_course c ON c.code = demo.course_code
 ON CONFLICT DO NOTHING;
 
-INSERT INTO urs_grade (enrollment_id, score, updated_by_id, created_at, updated_at)
-SELECT e.id, demo.score, u.id, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+INSERT INTO urs_grade (enrollment_id, score, updated_by_id, created_at, updated_at, revision)
+SELECT e.id, demo.score, u.id, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 1
 FROM (VALUES ('S-001','IS101',8.25,'lecturer01'), ('S-002','DB201',7.50,'lecturer02'))
      AS demo(student_code, course_code, score, username)
 JOIN urs_student s ON s.code = demo.student_code
 JOIN urs_course c ON c.code = demo.course_code
 JOIN urs_enrollment e ON e.student_id = s.id AND e.course_id = c.id
 JOIN urs_user u USING (username)
+ON CONFLICT DO NOTHING;
+
+INSERT INTO urs_graderevision (grade_id, revision, score, recorded_by_id, recorded_at, source)
+SELECT g.id, g.revision, g.score, g.updated_by_id, g.updated_at, 'BASELINE'
+FROM urs_grade g
+JOIN urs_enrollment e ON e.id = g.enrollment_id
+JOIN urs_student s ON s.id = e.student_id
+JOIN urs_course c ON c.id = e.course_id
+WHERE g.revision = 1 AND (s.code, c.code) IN (('S-001', 'IS101'), ('S-002', 'DB201'))
 ON CONFLICT DO NOTHING;

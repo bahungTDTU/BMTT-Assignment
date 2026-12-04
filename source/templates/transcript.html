@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Transcript summary{% endblock %}
+{% block main %}
+<h1>Transcript summary</h1>
+<p>{{ student.full_name }} · {{ student.code }} · {{ student.program }}</p>
+<p class="muted">Unofficial academic record. Page {{ page.number }} of {{ page.paginator.num_pages }}.</p>
+<div class="table-wrap" role="region" aria-label="Transcript results" tabindex="0">
+  <table aria-label="Transcript results">
+    <thead><tr><th scope="col">Offering</th><th scope="col">Term</th><th scope="col">Status</th><th scope="col">Grade / 10</th></tr></thead>
+    <tbody>
+      {% for item in page.object_list %}
+        <tr>
+          <td>{{ item.course }}</td>
+          <td>{{ item.course.term.label|default:"—" }}</td>
+          <td>{{ item.get_status_display }}</td>
+          <td>{% if item.grade %}<a href="{% url 'grade_history' item.grade.pk %}">{{ item.grade.score }}</a>{% else %}Pending{% endif %}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4">No academic results to display.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "pagination.html" %}
+{% endblock %}

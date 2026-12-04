@@ -1,8 +1,8 @@
-# Security test results
+# Original security test results
 
 53 collected, 53 PASS, 0 FAIL, 0 NOT RUN.
 
-See [scope and preconditions](test-plan.md) and the [console output](../evidence/test-results/pytest.txt). Rows report the assertions actually executed.
+This table preserves the original 53-case result sheet. The later local regression passed 89/89 on Windows and Docker and kept T01–T53. See [U6 evidence](../evidence/enterprise/README.md#u6), [scope and preconditions](test-plan.md) and the [original console output](../evidence/test-results/pytest.txt). Rows report the assertions actually executed. The [assignment comparison](traceability.md#mandatory-test-comparison) identifies three partial matches to the original wording.
 
 | ID | Preconditions | Actor / role | Request / action | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|---|

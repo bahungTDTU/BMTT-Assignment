@@ -1,0 +1,3935 @@
+{
+  "workers": 10,
+  "phase_seconds": {
+    "login-form": 0.068,
+    "login": 0.81,
+    "first-reads": 0.14,
+    "warmup": 0.417,
+    "warm-reads": 2.664,
+    "mixed": 0.954,
+    "verification": 0.041
+  },
+  "failures": [],
+  "measurements": [
+    {
+      "phase": "login-form",
+      "label": "login-form",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "af3c8422-cd42-4121-9fe3-614952ef9986",
+      "client_ms": 58.24
+    },
+    {
+      "phase": "login",
+      "label": "login-post",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "78e495a4-14cc-4696-b30a-25baaa4754b5",
+      "client_ms": 336.6
+    },
+    {
+      "phase": "first-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "42e3dae2-1096-4028-b4f2-367847175787",
+      "client_ms": 51.44
+    },
+    {
+      "phase": "warmup",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "7cbb443e-e8dc-46d9-97e1-f58a11213269",
+      "client_ms": 28.78
+    },
+    {
+      "phase": "warmup",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "1ce4a26b-ed21-4c35-8296-3b761d0fb30a",
+      "client_ms": 132.19
+    },
+    {
+      "phase": "warmup",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "ae8d55dd-fa56-4a0b-894e-4d1841722b74",
+      "client_ms": 135.32
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d4d5aece-addf-47e6-a94b-cd8c9cb536b9",
+      "client_ms": 29.83
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d3c4cfb1-2260-4b3d-acd7-d1937002d9c1",
+      "client_ms": 109.16
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "3c1a93ea-36f7-4281-a980-7a9f7a7ad261",
+      "client_ms": 119.63
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "4250aa43-c5a6-4285-8312-877dd4392733",
+      "client_ms": 105.68
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "2e846969-5dbc-4592-b635-af0ba9519a25",
+      "client_ms": 112.34
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a54e5020-087a-4f56-abde-727686f04016",
+      "client_ms": 117.87
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "b77de28e-7134-4b32-8844-32b95603f603",
+      "client_ms": 107.57
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d2eeabd4-1868-485f-b7f1-5cededc69388",
+      "client_ms": 106.1
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "e30cbeee-08f7-4fcd-8d69-8b71a7508303",
+      "client_ms": 142.84
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "963f62f5-9d72-42e3-be13-c527b4243696",
+      "client_ms": 126.87
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "75174087-e103-4ab2-bfbf-5d007db5c5af",
+      "client_ms": 107.89
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "8de27dda-7002-42d3-9eb6-5bae187083be",
+      "client_ms": 99.38
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9b3a483a-aeed-4179-bc3b-a5b8bc106cf9",
+      "client_ms": 117.39
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "53fe1d98-bb98-45f5-a197-83d17dc65344",
+      "client_ms": 110.96
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "c4e2ae29-f400-4f6f-83ea-7c9d977358ea",
+      "client_ms": 108.95
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "2e86c02d-36fc-44b7-9943-59e9556c7eef",
+      "client_ms": 111.51
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "63ea734d-e81d-4fa9-99ce-2083fdf7dd0a",
+      "client_ms": 98.78
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6bb96275-c8f8-4bd1-895c-964d2d6cd19f",
+      "client_ms": 116.5
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "fb6377fe-5eb5-4cf7-9b79-d61c3074ab13",
+      "client_ms": 107.47
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "60700545-0df2-4f5b-bdc5-7a34ff40a917",
+      "client_ms": 105.66
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "caa6f0a1-fa1f-4f8b-a8af-b2545b558452",
+      "client_ms": 100.53
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "b2e85f1c-9502-4ca4-9aad-8ed38b78e226",
+      "client_ms": 103.86
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6e78364d-bf29-4572-93ca-34fb4596e7b3",
+      "client_ms": 97.75
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "03989fff-0197-498e-86aa-ce5b87a7e4e6",
+      "client_ms": 102.62
+    },
+    {
+      "phase": "mixed",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "552493da-9acd-4b75-8c54-e9c41b70dd0e",
+      "client_ms": 47.07
+    },
+    {
+      "phase": "mixed",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d0df7050-d2ca-4441-8b16-75ab87575064",
+      "client_ms": 94.21
+    },
+    {
+      "phase": "mixed",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9c2a601b-f4af-4cd1-8fe5-758b03caddaa",
+      "client_ms": 114.15
+    },
+    {
+      "phase": "mixed",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "19276a7c-6cdb-488b-ad7b-1e90fb5a941c",
+      "client_ms": 112.81
+    },
+    {
+      "phase": "mixed",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "bc648838-e8fa-4193-a47c-eacda1db3ba4",
+      "client_ms": 100.84
+    },
+    {
+      "phase": "mixed",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9eaa47f0-7839-46c2-9a0e-35824281ef03",
+      "client_ms": 110.65
+    },
+    {
+      "phase": "mixed",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "7d14f181-f3f1-4d60-ab81-c26b72cda792",
+      "client_ms": 106.89
+    },
+    {
+      "phase": "mixed",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "e0c6d911-700f-494e-a927-5afc7aa852ef",
+      "client_ms": 100.37
+    },
+    {
+      "phase": "mixed",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "e2d048af-4a32-4f1f-9499-38e08169b544",
+      "client_ms": 111.55
+    },
+    {
+      "phase": "verification",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "000495a3-1803-4c5d-b44c-e21495e73fc6",
+      "client_ms": 22.14
+    },
+    {
+      "phase": "verification",
+      "label": "student-audit-denial",
+      "method": "GET",
+      "status": 403,
+      "expected_status": 403,
+      "error": null,
+      "request_id": "d85466db-4003-45cc-bfa9-109c79ccc257",
+      "client_ms": 16.95
+    },
+    {
+      "phase": "login-form",
+      "label": "login-form",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "cc69ac3f-dcbc-4d1d-b0aa-43a28a1e3548",
+      "client_ms": 53.44
+    },
+    {
+      "phase": "login",
+      "label": "login-post",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "de7d0af3-8e67-4309-a494-b04aff2dd751",
+      "client_ms": 347.1
+    },
+    {
+      "phase": "first-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a94978bc-2130-4039-9e39-1b5c1b6aa622",
+      "client_ms": 29.24
+    },
+    {
+      "phase": "warmup",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "16232c11-ee61-4779-9074-6c6548c06cc0",
+      "client_ms": 29.17
+    },
+    {
+      "phase": "warmup",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "f44b71f8-c08c-4ec7-aed5-4029211eaa7c",
+      "client_ms": 131.32
+    },
+    {
+      "phase": "warmup",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "aac41177-754b-42a9-bf8d-e2acecd481a5",
+      "client_ms": 135.99
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "ca78f728-7f47-4f03-b1ae-9916bae739f3",
+      "client_ms": 50.42
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "bf86a0f5-7ea1-4b43-ac30-90ff94e6e6dc",
+      "client_ms": 104.12
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6cb0dedb-cf72-4463-ade7-c30a8a9864f6",
+      "client_ms": 106.64
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "43fe3d61-1d10-4251-91b1-55559937e5df",
+      "client_ms": 107.98
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "98481ee9-061c-40ab-a554-b4c171053a8e",
+      "client_ms": 116.66
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "8e6f31ca-7415-4481-a9e0-487593eeb28b",
+      "client_ms": 115.23
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "46b00ef8-ea73-46bb-b739-52e0ba627267",
+      "client_ms": 114.14
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "2575070f-8268-49d4-b3df-fc225c296708",
+      "client_ms": 110.66
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "c211eb1c-820c-4d58-8dd2-d5cbccf745ea",
+      "client_ms": 129.41
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "0711e6c7-f094-4153-85b3-3888b828923a",
+      "client_ms": 123.94
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "500bbe42-f8f3-46da-8444-09f25d7b93f1",
+      "client_ms": 121.9
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "ad657e89-b128-4461-86f6-ad8fd874f8c4",
+      "client_ms": 108.43
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "7fd49d87-4547-4791-afed-eb8d3039140a",
+      "client_ms": 112.77
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "61ecb916-36a7-4df4-a993-9338411dc685",
+      "client_ms": 109.31
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9767b443-0385-45a7-8932-9d3370ab5886",
+      "client_ms": 112.03
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "173cb000-8e04-4f22-bd72-14ee18f21b59",
+      "client_ms": 110.73
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "20ce90a9-3269-46c4-9104-97317aad848a",
+      "client_ms": 92.44
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "680d5e3a-9684-455a-82a1-59c578f53bd8",
+      "client_ms": 105.15
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "67b54cb4-05e9-4d88-9a8c-db34d9e51c68",
+      "client_ms": 113.43
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "ad29e4db-0744-43a3-bd32-3bec83e5f069",
+      "client_ms": 97.07
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6f3e480f-9284-47d9-b1bb-9c6733148b73",
+      "client_ms": 112.86
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "0664ad2e-c0f1-4cd2-8d65-16a2665b7aaa",
+      "client_ms": 106.92
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "3c665622-9e83-415f-9c70-98211c4359ba",
+      "client_ms": 89.98
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "7806ffd3-30ce-4805-94e2-dfcd1d3e9b6c",
+      "client_ms": 109.77
+    },
+    {
+      "phase": "mixed",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "19666377-84f8-420f-a75a-32e25012e604",
+      "client_ms": 24.01
+    },
+    {
+      "phase": "mixed",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "bfa8443b-e501-4912-9295-9863d0197f20",
+      "client_ms": 102.83
+    },
+    {
+      "phase": "mixed",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "79a6cee9-4bd9-42b0-9b26-c67eb941b42e",
+      "client_ms": 107.82
+    },
+    {
+      "phase": "mixed",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "b446b722-5c2b-42fc-b634-9ae7734b9cf1",
+      "client_ms": 112.63
+    },
+    {
+      "phase": "mixed",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "c94c3a9a-b32e-4139-9488-b94e347ddc51",
+      "client_ms": 105.26
+    },
+    {
+      "phase": "mixed",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a54fd020-3765-4a83-8dc5-2fb58d84650e",
+      "client_ms": 106.76
+    },
+    {
+      "phase": "mixed",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "f5274b15-483c-48c5-ae98-1e3ef38e7d9f",
+      "client_ms": 107.62
+    },
+    {
+      "phase": "mixed",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "8e685a2f-a192-4054-9499-f6b91758af27",
+      "client_ms": 103.48
+    },
+    {
+      "phase": "mixed",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "59c00905-6e0f-4241-bb80-80d823c4e774",
+      "client_ms": 107.99
+    },
+    {
+      "phase": "login-form",
+      "label": "login-form",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "ab447e53-7d5f-477a-80e7-550d111ab6f9",
+      "client_ms": 41.28
+    },
+    {
+      "phase": "login",
+      "label": "login-post",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "696d7f5b-223d-4602-b095-0300364b620e",
+      "client_ms": 196.74
+    },
+    {
+      "phase": "first-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "1334da70-3f31-48a7-9a5c-34bc18bacbba",
+      "client_ms": 29.39
+    },
+    {
+      "phase": "warmup",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a7e0ffe2-4aae-419c-8ab4-731c131be639",
+      "client_ms": 55.29
+    },
+    {
+      "phase": "warmup",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "0846ff09-1021-4b64-877b-430343f234a0",
+      "client_ms": 125.38
+    },
+    {
+      "phase": "warmup",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "f6acebd9-eae0-48b2-904b-103f62095c35",
+      "client_ms": 147.87
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "edcf4ba3-471c-4efe-8268-338b3b06eef7",
+      "client_ms": 123.14
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "cb1eba59-bd68-40fb-9688-d92f20a8d7f1",
+      "client_ms": 91.74
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "c7111fa3-04d0-4eff-b712-62f6d69e2045",
+      "client_ms": 114.63
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d80a19ec-5f44-413e-ac2e-ac4fbd9a30bb",
+      "client_ms": 112.74
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "62a53f45-6ef3-4e21-9bb2-55c5cbb28fa1",
+      "client_ms": 109.25
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "1a2f2078-aa31-439a-9781-77e55e512ec8",
+      "client_ms": 108.92
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "0d9e1657-995e-428d-bca8-a020ec04c761",
+      "client_ms": 113.3
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "60a2f6ac-a179-434f-9e27-08041377cd5d",
+      "client_ms": 123.38
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "26af1b3f-910c-400b-8efa-5f0fc13153f1",
+      "client_ms": 137.45
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "f14b24c5-6cd3-4d43-b8e5-6cc3006115aa",
+      "client_ms": 128.38
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "c1767223-5b8d-45fb-b2e5-90d57f49fe3a",
+      "client_ms": 100.86
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "43165baf-f522-4774-9476-d43508be51c0",
+      "client_ms": 117.48
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "f6b1687d-ebb6-46c9-98f3-ce900922f29e",
+      "client_ms": 115.54
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "89ed073b-dd33-41b1-9391-5ecda4c7129a",
+      "client_ms": 93.04
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "3f5f8451-067e-4c62-b16c-faa874995714",
+      "client_ms": 114.36
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "56dd808c-4f55-48b8-8b61-ce972451b097",
+      "client_ms": 111.46
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "2bedc26a-ac19-457a-8cfe-4bea129fed1f",
+      "client_ms": 92.56
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "c62f0b4f-5dfc-4536-9869-acee051af1a6",
+      "client_ms": 115.35
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "b20056d6-3dcc-4744-b9f1-19c742e8553f",
+      "client_ms": 108.35
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "634555a6-cabc-475e-9c82-01f8f1ed84cd",
+      "client_ms": 85.71
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "91585a70-118d-41f1-8e26-8644fc2a91b2",
+      "client_ms": 109.07
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "f1f9120d-4886-41dd-bddc-88296506e235",
+      "client_ms": 97.29
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "21e2257c-b10e-43e2-8b8f-ea452fd0c7c8",
+      "client_ms": 96.96
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "5bb2a289-cc6d-4817-b5a0-10a9cccdda4c",
+      "client_ms": 108.97
+    },
+    {
+      "phase": "mixed",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "e98e3f51-76fa-40d6-8606-f2b9723a40c4",
+      "client_ms": 23.36
+    },
+    {
+      "phase": "mixed",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "098182ef-ebd9-49ee-ae0d-8c74eb776431",
+      "client_ms": 103.13
+    },
+    {
+      "phase": "mixed",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "351e3f14-7941-4059-b20d-a6ecf3ff7a56",
+      "client_ms": 108.39
+    },
+    {
+      "phase": "mixed",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "c5a7e90f-733f-4a8d-8d60-bc717ddce0a2",
+      "client_ms": 112.7
+    },
+    {
+      "phase": "mixed",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6819f310-e161-43ee-ae2d-ce17faa536b0",
+      "client_ms": 107.12
+    },
+    {
+      "phase": "mixed",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "7cb5ab07-5de8-40d0-aa7e-077ad4f6109e",
+      "client_ms": 104.29
+    },
+    {
+      "phase": "mixed",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "048585aa-bcee-48f8-a529-05e8de3b1d1e",
+      "client_ms": 107.6
+    },
+    {
+      "phase": "mixed",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "ee1c91e1-c9b2-4400-835d-b8194b0a236d",
+      "client_ms": 103.53
+    },
+    {
+      "phase": "mixed",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d2ff3175-7f46-4558-9bef-e8d17e248887",
+      "client_ms": 108.5
+    },
+    {
+      "phase": "login-form",
+      "label": "login-form",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9fa9b026-7a7f-4787-8b60-68f39adb93ec",
+      "client_ms": 56.19
+    },
+    {
+      "phase": "login",
+      "label": "login-post",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "36a2e7e8-317a-42e3-ab7f-5ccc7f2ed48d",
+      "client_ms": 652.22
+    },
+    {
+      "phase": "first-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "c8449649-ca9c-4b38-b02c-ea7ec0f64547",
+      "client_ms": 50.59
+    },
+    {
+      "phase": "warmup",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "e1404530-6cbc-472e-84b0-1c09fcdff5d9",
+      "client_ms": 54.62
+    },
+    {
+      "phase": "warmup",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9b1d9ea6-c771-42b1-b13c-d944705d13ae",
+      "client_ms": 125.58
+    },
+    {
+      "phase": "warmup",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "eead7098-d746-4e44-93fc-8aa95682c4c7",
+      "client_ms": 147.86
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "f30753a7-2416-4600-adab-cc78aefb70fa",
+      "client_ms": 29.79
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "7aaf340c-642c-4598-a369-d3e321c4335a",
+      "client_ms": 109.17
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "b8c989eb-8ae2-43a5-91b0-120ced51c80f",
+      "client_ms": 97.99
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "4c66df3f-fd92-45db-9bb1-ae585b8bcd49",
+      "client_ms": 112.85
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "b38d8ddd-5cbf-4129-8913-738d23758919",
+      "client_ms": 109.67
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6ee13372-fee9-4bf8-83b9-4a894539de39",
+      "client_ms": 113.28
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "55bc295f-e0ee-4e53-8091-34233c8e2964",
+      "client_ms": 108.1
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "e82b1416-f41d-43b5-b68b-112848779c13",
+      "client_ms": 106.09
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "c812569c-bb9f-46c5-a930-298e3c1a03b5",
+      "client_ms": 135.58
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d26410e5-13c9-4520-8b0c-d82178d9b509",
+      "client_ms": 131.78
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a8cc5d44-182c-4b1f-ad08-7f445b43f1e8",
+      "client_ms": 114.82
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "1cc1185c-9e92-4e74-a8b9-ac0c31dccff6",
+      "client_ms": 113.77
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "29051ebb-afed-4ef0-938c-6063497398d8",
+      "client_ms": 118.66
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "f2303bc5-c303-4891-bf71-30b45a75abf6",
+      "client_ms": 99.83
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "3374efdf-7eb7-4edd-a037-1a73564bc94d",
+      "client_ms": 109.06
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "b1375a76-cf06-439d-9842-0254503c9dc6",
+      "client_ms": 119.04
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "0925ba27-225c-4453-a62d-4b827432f551",
+      "client_ms": 102.64
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "e00cf202-5ad4-4db1-852f-dc07edddfa39",
+      "client_ms": 97.11
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "23306f8b-0514-4bac-b1fa-f1dcfa1b4496",
+      "client_ms": 116.56
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "8bf5dcb5-4ebc-4173-a821-f80d31cc20bf",
+      "client_ms": 100.52
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "69efb039-b150-4a32-ac0f-115742f5300a",
+      "client_ms": 93.86
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "64c800f8-cc93-4a85-b4d6-8a5d7a369980",
+      "client_ms": 106.62
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6f63e426-5c96-4ecf-9ea3-84fe4945d773",
+      "client_ms": 92.87
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "c3966153-6c42-47ac-8a9e-d508d20cbfe4",
+      "client_ms": 96.01
+    },
+    {
+      "phase": "mixed",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "f4e4f8a8-07f9-46b1-91cd-ff2f9e436ecf",
+      "client_ms": 47.23
+    },
+    {
+      "phase": "mixed",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "97ea8c4f-868a-4826-8fe0-5e33ee9f4d5e",
+      "client_ms": 94.13
+    },
+    {
+      "phase": "mixed",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "286fb32e-ff4c-4ef1-8305-e075766b902a",
+      "client_ms": 113.58
+    },
+    {
+      "phase": "mixed",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6535bc79-362c-4a07-86b0-b3ad1ce32524",
+      "client_ms": 112.78
+    },
+    {
+      "phase": "mixed",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "fc2dac6b-d185-4c00-9398-d0875253cc35",
+      "client_ms": 101.99
+    },
+    {
+      "phase": "mixed",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "13721b3f-4691-4fb5-b24c-2d15eca0e7c5",
+      "client_ms": 110.12
+    },
+    {
+      "phase": "mixed",
+      "label": "student-transcript",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "5a6b8936-6ae3-4483-ae8b-407cf5ccc7b9",
+      "client_ms": 106.2
+    },
+    {
+      "phase": "mixed",
+      "label": "student-home",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "65fe34c6-e098-46f5-aa0a-d03c40e2d314",
+      "client_ms": 101.1
+    },
+    {
+      "phase": "mixed",
+      "label": "student-enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "e723146e-8bde-4071-8d02-4d3769f65806",
+      "client_ms": 111.5
+    },
+    {
+      "phase": "login-form",
+      "label": "login-form",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "b0ae8211-7b71-407a-a7b8-aa3f3fc0e4f8",
+      "client_ms": 61.58
+    },
+    {
+      "phase": "login",
+      "label": "login-post",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "fe67049d-a65a-47f2-a990-245b24b8f2c5",
+      "client_ms": 187.52
+    },
+    {
+      "phase": "first-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "491eafac-cebe-4ab9-bbd2-5b701a014c95",
+      "client_ms": 83.07
+    },
+    {
+      "phase": "warmup",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "29a53ea2-2aa5-4e5d-a084-6e978a164b6f",
+      "client_ms": 107.44
+    },
+    {
+      "phase": "warmup",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "de3238c1-451a-4fc5-81d9-a0450b9806f5",
+      "client_ms": 129.96
+    },
+    {
+      "phase": "warmup",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "032a1090-db19-481f-92e6-8efd581458bb",
+      "client_ms": 137.02
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "b6866d15-1655-49a4-a4f5-61c7e2d5a93c",
+      "client_ms": 77.58
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "8b66ca8b-baaa-4be3-a27c-55239efe31fd",
+      "client_ms": 93.48
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "0623a455-4694-40ff-ad4c-9852724a3751",
+      "client_ms": 111.65
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "f08f45c0-c7cd-4f7c-83b5-d4ede53f021e",
+      "client_ms": 109.9
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d72d028d-ddbc-4226-9578-7e0273277040",
+      "client_ms": 114.57
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "7020835e-d643-42db-b274-ab92dfd274a3",
+      "client_ms": 116.68
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "3e0c5f71-e37f-4979-8e8d-2ebb2a28b209",
+      "client_ms": 115.79
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "fafcf296-98a6-4b62-ad75-358b7bc33b09",
+      "client_ms": 105.37
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "70efbb0e-a2f9-4956-aaf9-52cf074c00d8",
+      "client_ms": 130.84
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "af4182c0-014f-4d24-9823-b77c64007307",
+      "client_ms": 133.49
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "4a2ecbe6-2654-4cfb-9140-68118d54f94c",
+      "client_ms": 109.38
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d0d68aa1-5cd2-4546-aad6-db27c4a19c80",
+      "client_ms": 116.61
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "201cc160-ef6c-405d-b77e-44837a51f79b",
+      "client_ms": 111.67
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "511399bf-ad0a-4106-af17-73c8f28db2b9",
+      "client_ms": 100.69
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "c34dbb6a-edc1-4603-affb-c8d779d8c1b3",
+      "client_ms": 109.21
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "946aa8f2-3f5a-497c-92e1-7de1884024af",
+      "client_ms": 116.54
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "295d7e97-9f8a-4b4c-b6f4-0dd91bee35c4",
+      "client_ms": 90.79
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "0043c9b8-c3c8-40b0-b256-9ebcd410d9fe",
+      "client_ms": 107.15
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "953e30d9-d242-4c1d-a541-b6204296889b",
+      "client_ms": 110.77
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "30e8f94b-d3b2-44b6-b560-41abd255313a",
+      "client_ms": 95.31
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "be60069d-ccec-45b5-a3f7-85dfe98c5c35",
+      "client_ms": 104.49
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "69691e80-c74c-44e8-9b56-cc0a39197811",
+      "client_ms": 107.79
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "292e00e2-5a33-44c6-a1e7-1a22b8d8bbb6",
+      "client_ms": 90.61
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "85f2855d-656b-4b6e-8efe-fa11b8513812",
+      "client_ms": 105.85
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-edit",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "0bd5bdd0-1ebf-4073-8f95-982b094328cc",
+      "client_ms": 67.95
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-save",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "3e3a5051-a83e-4489-97fa-8b573109a739",
+      "client_ms": 94.99
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-edit",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "4f6999c3-5674-4641-be14-562d14eb55e3",
+      "client_ms": 116.04
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-save",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "49c41994-f196-42b8-a4c0-e3ec35db9c69",
+      "client_ms": 111.26
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-edit",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "76ef2c97-4425-4325-8952-76cc55ff8aad",
+      "client_ms": 99.02
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-save",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "2778e46a-6c1b-43f1-974b-2e6f13cb3c4b",
+      "client_ms": 112.28
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-edit",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d821f24a-12f1-4916-91c0-bf95406a9375",
+      "client_ms": 104.55
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-save",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "23282cc7-a904-41bb-8012-f5703d969ccb",
+      "client_ms": 100.96
+    },
+    {
+      "phase": "verification",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "cecac5f1-159b-4516-9662-3886de5f1271",
+      "client_ms": 41.21
+    },
+    {
+      "phase": "login-form",
+      "label": "login-form",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "3d562b2f-0878-47c8-be65-9499bb53e234",
+      "client_ms": 44.7
+    },
+    {
+      "phase": "login",
+      "label": "login-post",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "0c2d1f96-7027-4b39-8372-c492bc44c2ff",
+      "client_ms": 511.42
+    },
+    {
+      "phase": "first-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "ca9ff186-42b9-47df-b325-2ec0be113030",
+      "client_ms": 86.38
+    },
+    {
+      "phase": "warmup",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "68715829-ff89-4a73-8653-1c88f1b620d0",
+      "client_ms": 86.33
+    },
+    {
+      "phase": "warmup",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "19555f49-0d23-4572-b49e-90d7bc7f37b5",
+      "client_ms": 115.72
+    },
+    {
+      "phase": "warmup",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "040667fe-6321-49e8-a54b-5fff1e4a6b9a",
+      "client_ms": 148.75
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "336c99f1-30b5-4368-88f7-e282b0fea9e4",
+      "client_ms": 55.16
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "57599b0e-ae17-4f8f-b779-da38f0390077",
+      "client_ms": 100.19
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "ae74d3a8-2782-438a-8f42-323f3ddbcbc9",
+      "client_ms": 125.72
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9c357247-6c6b-4df5-93ed-6430c597c365",
+      "client_ms": 108.18
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d03d6a77-f112-41bb-9692-3ad4c63b1f95",
+      "client_ms": 105.37
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a7d424cc-f823-47b7-9fad-2c4ffcaeeb3e",
+      "client_ms": 125.96
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "89d485dd-dfd7-4f64-8d8e-e918c0d99200",
+      "client_ms": 106.83
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "f6475729-1812-4276-abec-79efa6a48a7a",
+      "client_ms": 105.47
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d4e0f015-cc91-488c-b9ff-d57fa2f36899",
+      "client_ms": 143.15
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "99d7f80a-dfc4-49b4-9ff7-375e4015ad19",
+      "client_ms": 132.74
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "5f4ee27f-9752-472e-ac9b-5dc2df8bfbaa",
+      "client_ms": 96.78
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "841a4375-928a-47ea-8b97-7473a97a5aa3",
+      "client_ms": 126.84
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "b7f67017-b2fb-40c5-b6af-49a963103cf4",
+      "client_ms": 113.19
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "7b25b249-8921-4e85-b70b-92bf914db518",
+      "client_ms": 102.22
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "dcd13513-6e82-4ac7-9c7e-8dc23e0a6012",
+      "client_ms": 115.71
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "018db576-f9bf-41e6-b491-57f23c676ff6",
+      "client_ms": 115.2
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "89e78358-7989-4bc8-a95a-830b128b9bba",
+      "client_ms": 94.33
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "8944d90c-8aad-462b-83f4-fc973acfca24",
+      "client_ms": 117.99
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d5797c6f-4e91-4ae4-85c0-6e48848246a0",
+      "client_ms": 116.99
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "397769d6-e9f0-4c6f-90b1-a1c23224bb78",
+      "client_ms": 95.26
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6ac4dcde-0966-4aeb-b6e9-76503d310ea8",
+      "client_ms": 116.94
+    },
+    {
+      "phase": "warm-reads",
+      "label": "roster",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "55c135f3-5f8b-4f1d-9b4e-011ad92a1d4f",
+      "client_ms": 101.47
+    },
+    {
+      "phase": "warm-reads",
+      "label": "assigned",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "83ae8e4b-abf8-4a59-9b53-3e0005a39a07",
+      "client_ms": 93.38
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9218edeb-8bf7-4649-9f14-2f040677a473",
+      "client_ms": 111.98
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-edit",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "62868837-fed8-459d-8431-f3daa21709b3",
+      "client_ms": 68.71
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-save",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "c5bb454f-bf40-4bbb-8fd1-280d8b8d5b87",
+      "client_ms": 94.7
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-edit",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "3fc4ab66-0bde-46a1-a5db-259f8b87b69d",
+      "client_ms": 114.5
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-save",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "161c55c7-84e9-4d62-875c-bb594cdaee25",
+      "client_ms": 112.72
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-edit",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "794410b8-de90-42ad-9da0-9dbebfac5522",
+      "client_ms": 99.43
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-save",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "c182704a-c4c5-47f3-b8f2-e1565d4c2a75",
+      "client_ms": 111.88
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-edit",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "24ceb8f5-e269-4a97-a439-0c3ee399e476",
+      "client_ms": 103.23
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-save",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "1121c2f1-8a09-4f17-a913-54a4a5b41294",
+      "client_ms": 101.37
+    },
+    {
+      "phase": "verification",
+      "label": "grade-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "999f380f-905d-4a69-a5a1-8b46fd0c2acc",
+      "client_ms": 21.5
+    },
+    {
+      "phase": "login-form",
+      "label": "login-form",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "40a2e3d9-04c8-4e09-b477-44b339886ad4",
+      "client_ms": 58.41
+    },
+    {
+      "phase": "login",
+      "label": "login-post",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "67da42bd-3906-4f19-b45f-f9fda9d475e8",
+      "client_ms": 498.21
+    },
+    {
+      "phase": "first-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "19f0a411-534c-4e1c-a52f-14701f86890a",
+      "client_ms": 105.06
+    },
+    {
+      "phase": "warmup",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "dc137d23-476c-4a5d-81b7-58b28154c925",
+      "client_ms": 76.68
+    },
+    {
+      "phase": "warmup",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "feace3bd-6a5e-4a42-9e52-4817794278c4",
+      "client_ms": 137.39
+    },
+    {
+      "phase": "warmup",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "f83f0eff-e9f4-4e27-926c-a8e59f2e6296",
+      "client_ms": 144.76
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "abc479a1-9177-438f-ae36-735fe67af26f",
+      "client_ms": 96.9
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "e57abfad-1342-4a8d-a24f-27ae98e4fef8",
+      "client_ms": 100.44
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "79a41215-0ee8-4403-9281-1e4d0e7c6f9d",
+      "client_ms": 111.1
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "95085080-3e0e-4f87-b3ca-6a0b481518cd",
+      "client_ms": 109.65
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "454a51bd-7ed8-41a0-855f-bbc5d674cc97",
+      "client_ms": 115.89
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "e71cf6ae-48b8-433f-b76f-d977bb6e0de5",
+      "client_ms": 116.22
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "798d45d6-34ab-455a-9376-472a3754ea34",
+      "client_ms": 105.46
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "4fcbe5a2-de14-41f4-af36-d915eebd1ddd",
+      "client_ms": 120.93
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "eb3762d4-303a-4a50-af50-685e107f5168",
+      "client_ms": 129.24
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a700f987-7ae5-4ec1-a5a5-bd074c4d7734",
+      "client_ms": 124.02
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "dcf5fd7a-586d-413e-a419-e723cfa807c7",
+      "client_ms": 102.91
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "eb1464c4-8796-4862-a9fa-1f7712e2ceb1",
+      "client_ms": 127.37
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "15b5da91-d767-4298-b1ac-deea66f229af",
+      "client_ms": 104.25
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9951e9e8-aca3-4701-babf-b2e6762148c9",
+      "client_ms": 107.74
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "e1c63cdd-6799-45a0-977e-da4e3467b240",
+      "client_ms": 112.67
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "34794ad4-e759-4751-8a3b-f70dad547477",
+      "client_ms": 110.51
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "e7885c63-50ab-43e3-b068-e4460e51c4bb",
+      "client_ms": 94.47
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "989ed3e1-5080-4f8e-9c92-b71be5a5336e",
+      "client_ms": 112.66
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d7ade96f-8076-47d0-8715-f931d85df6e7",
+      "client_ms": 98.23
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "e0eee933-3d4b-4bd4-bcd5-082815d10d2c",
+      "client_ms": 101.51
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "af0bad72-5975-4f66-bae5-9195673644fc",
+      "client_ms": 104.08
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "51411aaa-b8ce-4729-8c10-6f4b6e3b501d",
+      "client_ms": 99.35
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "ffa8557f-cdb6-45a5-b1b2-cda9e8d1f889",
+      "client_ms": 99.41
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "dafcc4be-183f-4882-9260-5d9d0bfba090",
+      "client_ms": 105.05
+    },
+    {
+      "phase": "mixed",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "1f8423cb-d08d-48bf-a0b9-bb915035961c",
+      "client_ms": 86.14
+    },
+    {
+      "phase": "mixed",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9557c375-9241-4085-ac6b-27face2e18c2",
+      "client_ms": 102.53
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6a05db94-c2cd-43aa-a32b-a3cf52a57221",
+      "client_ms": 118.23
+    },
+    {
+      "phase": "mixed",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "61cb158f-9b94-42a3-b3cb-4714b3083abd",
+      "client_ms": 102.61
+    },
+    {
+      "phase": "mixed",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "97d40215-c82f-4c96-ac9b-7444c7c6c391",
+      "client_ms": 104.94
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "b29486c7-7fb6-4265-81f9-5eb18d7e6a0e",
+      "client_ms": 113.91
+    },
+    {
+      "phase": "mixed",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "14572e08-d30f-4fa5-a74a-3ead56e9ede1",
+      "client_ms": 95.93
+    },
+    {
+      "phase": "mixed",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "36ad1b88-0cff-4925-88c5-050ae478cdff",
+      "client_ms": 108.75
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "4571c09b-14d5-4f1e-a547-6ceabe1d6602",
+      "client_ms": 90.07
+    },
+    {
+      "phase": "login-form",
+      "label": "login-form",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "de9e472e-2a16-48ce-8400-5882976abe50",
+      "client_ms": 65.4
+    },
+    {
+      "phase": "login",
+      "label": "login-post",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "ab59905b-22a2-4557-84cb-517dbe53f85a",
+      "client_ms": 801.0
+    },
+    {
+      "phase": "first-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "1d8b777e-1233-467c-a873-8331674e69ac",
+      "client_ms": 104.68
+    },
+    {
+      "phase": "warmup",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "3fd71d3b-ade5-4208-8150-bb4042aede2f",
+      "client_ms": 106.56
+    },
+    {
+      "phase": "warmup",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "83310d31-1959-4793-9d30-e9311ba7b246",
+      "client_ms": 130.1
+    },
+    {
+      "phase": "warmup",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "40ddb233-b46b-499f-bfac-5ee917fe461d",
+      "client_ms": 153.3
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "149591e9-6261-4db3-9e3a-f7df4915013b",
+      "client_ms": 101.65
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "636c5633-a894-4618-8891-b869f189357b",
+      "client_ms": 104.24
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "bb20eaa6-451a-416a-8748-308cc54356c1",
+      "client_ms": 118.79
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9caddaaf-866c-4516-aa2b-37c6a0bf1903",
+      "client_ms": 112.66
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "893777a3-e56d-4297-9e0f-7366b05f12f8",
+      "client_ms": 113.83
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "e4e80e5a-eeef-4f86-8f25-965901e1caa1",
+      "client_ms": 124.09
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "f10a636b-bba2-4534-b3ee-07fea4d3a202",
+      "client_ms": 96.73
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "36b1e160-ad69-4372-b401-a73d6fdeff8f",
+      "client_ms": 121.16
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "85a33958-ff96-4eb0-9c91-41fa42e1310c",
+      "client_ms": 135.91
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d096dca2-d67c-4142-8d83-3f4bc596191d",
+      "client_ms": 122.13
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "cb19dd49-451d-497b-819e-165dfda103cf",
+      "client_ms": 108.61
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "cca1d946-d85b-44e1-bafa-c7813ec1de1b",
+      "client_ms": 119.41
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a48c48b3-f4a0-4154-b573-90326f5d8e1a",
+      "client_ms": 104.35
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "af4e05ac-ace7-4e15-9864-0c125da59637",
+      "client_ms": 116.93
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "73c463d9-1ff6-46a3-9264-de2b6d1b9096",
+      "client_ms": 111.86
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "4fce5a28-5647-4817-b059-dfa15ea22394",
+      "client_ms": 103.44
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "17669550-94d2-4330-8195-fd10f31220b4",
+      "client_ms": 109.52
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "c9ab1648-84f6-429c-b7de-244b45c52fc9",
+      "client_ms": 109.46
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a6d82714-ba69-4b0f-88a7-217610400f02",
+      "client_ms": 113.17
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "191cef6c-ec79-45e9-952c-2e8da03e5f80",
+      "client_ms": 105.61
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "eb87a518-0c6f-4eb6-b6fe-63f9d4d089a7",
+      "client_ms": 108.6
+    },
+    {
+      "phase": "warm-reads",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "48a162cb-999d-422d-9fa5-c1c2034c7ea8",
+      "client_ms": 94.3
+    },
+    {
+      "phase": "warm-reads",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "185bf46c-f90f-4f30-914f-5113a473f847",
+      "client_ms": 104.62
+    },
+    {
+      "phase": "warm-reads",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "1840d70a-3107-4a2b-9d1f-f3f03498444f",
+      "client_ms": 94.99
+    },
+    {
+      "phase": "mixed",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "5504dee5-a271-42d8-8d2e-9aa0e6e2c425",
+      "client_ms": 84.17
+    },
+    {
+      "phase": "mixed",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "b9f8ec34-e7ca-4a5f-a829-d012e9b2c73c",
+      "client_ms": 104.14
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "556bbaaf-2ccd-4d1c-9194-8dffe908ad74",
+      "client_ms": 118.18
+    },
+    {
+      "phase": "mixed",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "8de98364-6e09-453b-87b3-46dd6c1148c8",
+      "client_ms": 104.94
+    },
+    {
+      "phase": "mixed",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "1e5fab2f-6e7a-424e-a7c7-6273d19df7eb",
+      "client_ms": 103.22
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "da3047d3-1b64-4b0b-8fb4-d115b0537ad2",
+      "client_ms": 114.03
+    },
+    {
+      "phase": "mixed",
+      "label": "student-records",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a974c33a-b075-4c64-9e49-80e9321ab0d4",
+      "client_ms": 94.91
+    },
+    {
+      "phase": "mixed",
+      "label": "enrollments",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "61a15aa9-0b14-4bbf-9073-7eb83f4abb73",
+      "client_ms": 109.62
+    },
+    {
+      "phase": "mixed",
+      "label": "grade-register",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "65cfffab-7718-423a-991f-3e39a2a6825c",
+      "client_ms": 99.94
+    },
+    {
+      "phase": "login-form",
+      "label": "login-form",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6ac01ac4-db10-4852-85c7-658f8d25677c",
+      "client_ms": 61.64
+    },
+    {
+      "phase": "login",
+      "label": "login-post",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "dc46e5a1-b99b-44eb-9d6f-4e7b3fce7e01",
+      "client_ms": 662.68
+    },
+    {
+      "phase": "first-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6ca8ea43-987c-46f9-9d36-88bd297962de",
+      "client_ms": 136.85
+    },
+    {
+      "phase": "warmup",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "80ec7f41-ecd8-40de-a345-e212436d217c",
+      "client_ms": 139.59
+    },
+    {
+      "phase": "warmup",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a4d7334a-64d8-4a63-a8d0-4c24ec752d86",
+      "client_ms": 130.55
+    },
+    {
+      "phase": "warmup",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "b449625e-d9f3-4fe6-8229-bc3f6f56a97b",
+      "client_ms": 130.06
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9fa0317b-4930-48a2-bbed-e501d1118dcc",
+      "client_ms": 82.87
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "25aae2a3-57b5-4bca-bfc4-2b7e9c48f3c1",
+      "client_ms": 97.35
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "00bc1fa4-cf34-431a-975b-ead09aefaacf",
+      "client_ms": 118.95
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "ef056d6e-c379-4e3a-97d4-99574e85e280",
+      "client_ms": 117.07
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "ba3c9c2b-d290-4b52-a044-98b4efa9d337",
+      "client_ms": 107.6
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "318ede0c-8a07-4a83-99a3-96175f16cbf4",
+      "client_ms": 113.77
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "eff17946-9082-41f5-b33c-ffd12f8049ff",
+      "client_ms": 116.21
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "1cf132ee-3325-4def-81c6-d4b05e6a4041",
+      "client_ms": 106.87
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "ccfc1bfe-826b-4787-8759-292c15d8c18e",
+      "client_ms": 135.77
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6d5a4cf2-d04c-49f1-89dd-16eb6a3747e3",
+      "client_ms": 141.02
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "5f10994e-1f0b-478a-b3ef-ad4e7a77d3db",
+      "client_ms": 109.37
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "0d8032b2-4d84-4fdc-bda0-fbc4007acc63",
+      "client_ms": 105.69
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "4d181782-6ce8-4d43-aa4a-48fa612bdd05",
+      "client_ms": 121.62
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "b84e9d4c-b044-4a66-9c15-af35cb5993b8",
+      "client_ms": 98.4
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "8fc815d9-39b6-4bf5-898d-73fa1e97028b",
+      "client_ms": 108.6
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9c3ab1e1-d98b-454e-ade2-3add0de268f7",
+      "client_ms": 117.92
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6ba1d7e1-3e7d-41fb-89b5-81c4c64ef560",
+      "client_ms": 100.99
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "61c1ae8b-43c2-4386-8030-9213c7ed6416",
+      "client_ms": 108.83
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "7729befe-dbaf-43b5-aa15-2aa697c79737",
+      "client_ms": 121.82
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "862b1ec3-edd0-4404-ab8a-9c57ffdba48c",
+      "client_ms": 96.47
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "95540a3a-75b9-46be-895c-1667717ccacb",
+      "client_ms": 109.81
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "86c6916f-33be-4e65-9c7c-963f51e9e0ba",
+      "client_ms": 111.32
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a794e0b3-b6ef-43b1-a1f9-b9e5283e7694",
+      "client_ms": 96.35
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "62a9b781-f4c7-428e-8564-819b77798013",
+      "client_ms": 100.39
+    },
+    {
+      "phase": "mixed",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "4f4331a2-d234-4b53-8cd6-d3765d84f552",
+      "client_ms": 111.27
+    },
+    {
+      "phase": "mixed",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6c724a50-7c72-4710-b05d-4011cad6d276",
+      "client_ms": 102.04
+    },
+    {
+      "phase": "mixed",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "fca15fe9-5c7a-41db-97ba-0f90d300f9a3",
+      "client_ms": 112.28
+    },
+    {
+      "phase": "mixed",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "56f47b3a-0db2-4eaa-bf52-8519d1e18bb3",
+      "client_ms": 112.72
+    },
+    {
+      "phase": "mixed",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "470c79bb-51d0-40c8-990b-536b7ef90780",
+      "client_ms": 100.63
+    },
+    {
+      "phase": "mixed",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "66932b29-010a-4e28-80bc-489f2d6e5b50",
+      "client_ms": 106.4
+    },
+    {
+      "phase": "mixed",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "1d29e270-09a1-4501-80c1-20b259d84815",
+      "client_ms": 105.76
+    },
+    {
+      "phase": "mixed",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "28f3ff90-0fe3-455c-8088-a08b68b9c3d7",
+      "client_ms": 106.47
+    },
+    {
+      "phase": "mixed",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "5e135d48-9ffc-499a-9efd-0f1a4b55b0a1",
+      "client_ms": 95.4
+    },
+    {
+      "phase": "login-form",
+      "label": "login-form",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9aa6a5eb-90d1-4101-9b6a-eda304939a84",
+      "client_ms": 48.03
+    },
+    {
+      "phase": "login",
+      "label": "login-post",
+      "method": "POST",
+      "status": 302,
+      "expected_status": 302,
+      "error": null,
+      "request_id": "5e7d0270-b63e-444c-bc9e-fb4aaae1bc55",
+      "client_ms": 808.11
+    },
+    {
+      "phase": "first-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "0c85b4c3-7b69-4b94-9b0e-0a33cdf84942",
+      "client_ms": 138.16
+    },
+    {
+      "phase": "warmup",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "2a9ac696-71f4-472d-803e-18e377b79ab6",
+      "client_ms": 138.78
+    },
+    {
+      "phase": "warmup",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a665bd1b-2fbf-47a5-ba31-3aa117f486dc",
+      "client_ms": 130.8
+    },
+    {
+      "phase": "warmup",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "be3335a0-4f89-4eca-840c-355dc3022bf9",
+      "client_ms": 145.31
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "4bff0596-a5c6-4698-ba10-ce23f42bfe7b",
+      "client_ms": 122.88
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "ad304ca8-ff2a-4c18-a4d8-ae6e126fd749",
+      "client_ms": 111.01
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "62449a93-6273-4f08-8540-27f376f517c2",
+      "client_ms": 108.23
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "c4643420-20e4-4119-935a-d242eba3842c",
+      "client_ms": 126.35
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "ce9238da-6eec-488f-a08f-652022f2b971",
+      "client_ms": 108.56
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "0693d9ea-664b-4a45-98cf-538c78f08e67",
+      "client_ms": 114.95
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "7106cf6e-42cc-48d1-95bd-5539c95a2e22",
+      "client_ms": 107.75
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "de669aff-6f52-4eac-ac74-4db2e774540e",
+      "client_ms": 131.18
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "0d5f4d80-3c30-4878-98ee-9acce46dd55e",
+      "client_ms": 123.41
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a4802ea7-352f-4357-bc19-64c9665b9250",
+      "client_ms": 133.2
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "2e21bb36-a770-45d3-aaad-6df92a6e9bb8",
+      "client_ms": 124.21
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "ee794f18-a3a6-4b82-831b-c8b523e1f3e7",
+      "client_ms": 107.41
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "996ed5a3-0c4e-4178-86c0-6759deba1878",
+      "client_ms": 110.81
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "e75c4355-6933-4800-b708-6e09b408051a",
+      "client_ms": 106.01
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "11116e25-e62a-4af1-98f9-6fd084849399",
+      "client_ms": 110.56
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a7f0680e-0989-4675-a19d-e40068cecd5a",
+      "client_ms": 109.46
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "788b90ba-3748-44a3-9d1c-322c248e3314",
+      "client_ms": 120.4
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9afe0d91-521e-4464-a516-da81c6260a8a",
+      "client_ms": 105.63
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "d43bae8c-0bd5-476c-9700-3c32f9f1b6b0",
+      "client_ms": 103.91
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "7a87e724-bb9b-4c77-95a9-8e49b9ff09e8",
+      "client_ms": 115.01
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "7b7798ae-0533-4e42-b77a-33a4444a2478",
+      "client_ms": 97.04
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "51daffd5-3b5a-4e56-88f2-58cd21b2042d",
+      "client_ms": 100.74
+    },
+    {
+      "phase": "warm-reads",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "0a9f0e12-3d97-4ff9-ab45-975f8bc767e1",
+      "client_ms": 107.59
+    },
+    {
+      "phase": "warm-reads",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "eca8d8d5-0af9-46c7-8175-f4a5f3c9ef00",
+      "client_ms": 55.75
+    },
+    {
+      "phase": "mixed",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "b90f4b49-f72e-4dad-bd60-22424adfb508",
+      "client_ms": 111.43
+    },
+    {
+      "phase": "mixed",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "2af959ca-36c8-49d3-845a-4e15922824a8",
+      "client_ms": 102.02
+    },
+    {
+      "phase": "mixed",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "a6a60c8a-4fa8-474e-80a8-7c48a6e390a3",
+      "client_ms": 112.37
+    },
+    {
+      "phase": "mixed",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "f13b2273-85f5-4717-8f63-8195d676cd98",
+      "client_ms": 110.05
+    },
+    {
+      "phase": "mixed",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "6ff6a2cf-9748-4974-ba76-0f02444ad64c",
+      "client_ms": 102.66
+    },
+    {
+      "phase": "mixed",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "9096ae1f-61b4-4db6-bee9-8950599ca7c8",
+      "client_ms": 107.16
+    },
+    {
+      "phase": "mixed",
+      "label": "audit-history",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "2b6d128e-78fc-4d36-a11f-f5812e573d18",
+      "client_ms": 105.64
+    },
+    {
+      "phase": "mixed",
+      "label": "audit-filter",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "3910abcd-ed57-42f2-b395-b8c79d66af80",
+      "client_ms": 106.45
+    },
+    {
+      "phase": "mixed",
+      "label": "policy",
+      "method": "GET",
+      "status": 200,
+      "expected_status": 200,
+      "error": null,
+      "request_id": "708f991c-5318-4143-a694-1ba2f128c024",
+      "client_ms": 86.51
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+    i New version 1.30.0 available (installed version is 1.28.0) at https://github.com/docker/scout-cli
+    ...Storing image for indexing
+    v Image stored for indexing
+    ...Indexing
+    v Indexed 173 packages
+    v No vulnerable package detected
+
+
+## Overview
+
+                   │                   Analyzed Image                   
+───────────────────┼────────────────────────────────────────────────────
+ Target            │  local://urs-stage-u5-verified-proxy:latest        
+   digest          │  a3bf93dea3e2                                      
+   platform        │ linux/amd64                                        
+   provenance      │ https://github.com/nginx/docker-nginx-unprivileged 
+                   │  https://github.com/nginx/docker-nginx-unprivileged/blob/a7b20d4b8f93d75a4fe0db4d7fa689127d348ca2          
+   vulnerabilities │    0C     0H     0M     0L                         
+   size            │ 64 MB                                              
+   packages        │ 173                                                
+
+
+## Packages and Vulnerabilities
+
+  No vulnerable packages detected
+

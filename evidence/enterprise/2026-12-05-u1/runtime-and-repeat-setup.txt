@@ -1,0 +1,11 @@
+Before setup users|students|enrollments|grades|audit events: 10|3|4|8.25,7.50,8.60|20
+ Container urs-enterprise-u1-setup-run-630b1033ecdb Creating
+ Container urs-enterprise-u1-setup-run-630b1033ecdb Created
+Operations to perform:
+  Apply all migrations: auth, contenttypes, sessions, urs
+Running migrations:
+  No migrations to apply.
+URS setup finished.
+After setup users|students|enrollments|grades|audit events: 10|3|4|8.25,7.50,8.60|20
+Runtime | PostgreSQL | database CREATE | TEMP | audit column UPDATE | audit INSERT
+urs_app | 16.16 (Debian 16.16-1.pgdg13+1) | False | False | False | True

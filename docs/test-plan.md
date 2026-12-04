@@ -61,3 +61,5 @@ Run against a disposable PostgreSQL test database. S1/S2 are two students, L1 te
 T04 verifies deletion in the server store instead of resubmitting a session token. T18 checks a quoted literal through the authentication query. T19 checks literal HTML rendering and CSP in Microsoft Edge or Chromium. The assignment's literal injection-string and executable script inputs were not exercised. T22 and T33 use PostgreSQL privilege metadata to verify disallowed operations.
 
 The separate Compose browser acceptance run uses a fresh synthetic account and all five role workspaces from account creation through withdrawal, credential rotation, disable/re-enable, active-role switching and audit inspection. It also checks the login screen at 375 pixels.
+
+The [U6 regression evidence](../evidence/enterprise/README.md#u6) covers the original suite, enterprise tests, selected accessibility and staging workload. The [assignment test comparison](traceability.md#mandatory-test-comparison) tracks exact and partial coverage for the original mandatory scenarios separately from pytest status.

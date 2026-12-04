@@ -1,0 +1,126 @@
+{
+  "workload_seeded": true,
+  "runtime": "urs_app",
+  "database_bytes": 11615255,
+  "students": 242,
+  "enrollments": 1443,
+  "audit_events": 4364,
+  "counts": {
+    "students": 5,
+    "students-one": 5,
+    "enrollments": 5,
+    "grade-register": 5,
+    "audit": 6,
+    "roster": 6
+  },
+  "plans": {
+    "audit-timeline": {
+      "nodes": [
+        [
+          "Limit",
+          null
+        ],
+        [
+          "Sort",
+          null
+        ],
+        [
+          "Bitmap Heap Scan",
+          "urs_audit"
+        ],
+        [
+          "Bitmap Index Scan",
+          "urs_audit_event_0e62de8d_like"
+        ]
+      ],
+      "execution_ms": 2.03,
+      "rows": 20,
+      "shared_hits": 83,
+      "shared_reads": 0
+    },
+    "assigned-roster": {
+      "nodes": [
+        [
+          "Limit",
+          null
+        ],
+        [
+          "Sort",
+          null
+        ],
+        [
+          "Hash Join",
+          null
+        ],
+        [
+          "Nested Loop",
+          null
+        ],
+        [
+          "Nested Loop",
+          null
+        ],
+        [
+          "Index Scan",
+          "urs_course_pkey"
+        ],
+        [
+          "Seq Scan",
+          "urs_academicterm"
+        ],
+        [
+          "Nested Loop",
+          null
+        ],
+        [
+          "Hash Join",
+          null
+        ],
+        [
+          "Seq Scan",
+          "urs_grade"
+        ],
+        [
+          "Hash",
+          null
+        ],
+        [
+          "Bitmap Heap Scan",
+          "urs_enrollment"
+        ],
+        [
+          "Bitmap Index Scan",
+          "urs_enrollment_course_id_c529ef19"
+        ],
+        [
+          "Materialize",
+          null
+        ],
+        [
+          "Nested Loop",
+          null
+        ],
+        [
+          "Index Only Scan",
+          "urs_course_pkey"
+        ],
+        [
+          "Index Only Scan",
+          "one_teaching_assignment"
+        ],
+        [
+          "Hash",
+          null
+        ],
+        [
+          "Seq Scan",
+          "urs_student"
+        ]
+      ],
+      "execution_ms": 0.987,
+      "rows": 20,
+      "shared_hits": 39,
+      "shared_reads": 0
+    }
+  }
+}

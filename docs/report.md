@@ -1,119 +1,121 @@
 # University Records System
-
 ## Design, Implement, and Audit Secure Access Control
 
-Faculty of Information Technology · Group assignment · Academic year 2026–2027
+Information Security Group Assignment | Faculty of Information Technology | Academic year 2026-2027
 
-| Submission information | Current entry |
-|---|---|
-| Class ID / group ID | Pending team confirmation |
-| Student names and IDs | Pending team confirmation |
-| Development repository | bahungTDTU/BMTT-Assignment |
-| Stack approval | Django and PostgreSQL selected provisionally. Instructor approval pending. |
+Group submission identifiers and the names of Students A, B and C await team confirmation. Report and local review date: 5 December 2026.
 
 ## System overview
 
-The University Records System stores account identities, student profiles, course assignments, enrollments, grades and security events. Students see their own records. Lecturers begin from assigned course rosters. Registrars manage student records and enrollments. Security Auditors inspect audit history and the permission configuration. System Administrators manage accounts and role memberships.
+URS records university accounts, student profiles, courses, enrollments, marks and security audit events. Students see their own records. Lecturers manage marks for their assigned classes. Registrars maintain profiles and enrollments and read marks. Security Auditors inspect event metadata and access policies. System Administrators maintain accounts and memberships.
 
-The application uses Python 3.12, Django 5.2 server-rendered pages and PostgreSQL 16. A PostgreSQL principal dedicated to the web process has a narrower set of grants than the trusted setup principal. The demo uses synthetic identities and binds to loopback.
+The implementation uses Python 3.12, Django 5.2, PostgreSQL 16, server-rendered templates and Docker Compose. The stack remains provisional pending instructor approval. All recorded verification uses synthetic records and local services.
 
-The release also includes searchable worklists, a self-service password change, administrator disable/re-enable, sign-in attempt limits and a trusted tool for maintaining courses and teaching assignments.
+## Objectives and scope
 
-## Objectives
+- Enforce default-deny authorization with one active role and explicit record scope.
+- Preserve grade and enrollment history while handling conflicting writes.
+- Make security events reviewable without revealing credentials or academic values.
+- Provide repeatable tests, sanitized evidence and a verified recovery procedure.
 
-- Enforce separation of duties and record-level policy on the server.
-- Maintain grade and enrollment integrity through database constraints and transactional writes.
-- Record sensitive actions and denied attempts with enough context for security review.
-- Provide reproducible verification, source and evidence for the group assessment.
+The academic upgrade adds dated offerings, grade revisions and private transcripts. The security upgrade adds bounded sessions, session revocation, trusted recovery and filtered audit history. A separate HTTPS profile supports local operating and performance checks.
+
+## Evidence status
+
+The final U6 regressions passed 89/89 on each of Windows/Edge and Docker/Chromium. The suite retains all 53 original test IDs. The test section identifies where original requests were covered by a narrower verification method. The package checklist tracks the instructor approval, official identifiers, contribution PDFs and video that remain open.
 
 ---
 
 # Security architecture
 
-The main trust boundaries are the browser-to-application boundary, the application-to-data boundary and the separation of trusted setup from the web runtime. The browser carries form values and an opaque session cookie. Django validates credentials, CSRF and current role membership before any protected operation uses its data scope.
+Staging places the browser, the local application services and PostgreSQL on distinct trust boundaries. The browser sends credentials and form values over loopback HTTPS. Nginx terminates TLS and forwards requests to Gunicorn through a shared Unix socket. Django validates sessions, CSRF, current roles and record scope before processing protected operations.
 
 [[dfd]]
 
-## Data and ownership
+Figure 1. Local staging data flows. The assignment demo has a separate loopback HTTP entry point. PostgreSQL has no published staging port. Setup reaches PostgreSQL under the trusted owner identity.
 
-One account can have one profile and multiple role-membership rows. A teaching assignment joins a lecturer to a course. An enrollment joins an existing profile with a course and may have one grade. Audit events reference an actor when known, with a target type and numeric identifier plus event, result, reason and UTC time.
+## Data model and ownership
 
-The deployment process creates schema and fixtures using the trusted identity. The web process receives runtime credentials only. The trusted catalog command maintains course inventory and teaching assignments. The web connection reads those records and applies them as part of its authorization scope.
+An account may have one student profile and several memberships. An offering links to a catalog entry and term, and an assignment links an offering to a lecturer. An enrollment connects a student with an offering and may have one current grade. Grade revisions preserve earlier values in academic scope. Audit rows store typed events and opaque targets. The Auditor receives metadata in the audit and policy views.
+
+## Deployment and trust decisions
+
+A modular monolith keeps role checks, writes and audit events in the same application transaction boundary. The web process connects as urs_app, and the separate setup process uses urs_owner. The staging profile runs non-root services and isolates the private data network. The runbook documents trusted setup, TLS, backup, restore and credential rotation.
 
 ---
 
 # Threat model
 
-The assets are passwords and hashes, session identifiers, role and account state, student information, enrollment, grades, audit history and database credentials. Actors include all five application roles, anonymous visitors, compromised user accounts, trusted setup operators and infrastructure administrators.
+Assets include credentials, sessions, role membership, academic records, security events, backup archives and database credentials. Actors include visitors, the five application roles, compromised accounts, trusted operators and infrastructure owners. Figure 1 shows the browser, application, database and operator boundaries.
 
-| Threat and entry point | Potential impact | Implemented control |
-|---|---|---|
-| Account compromise at sign-in | Stolen credentials permit access in that account's scope | Argon2id, generic errors, bounded sessions, disabled-account checks and fixed-window request limits |
-| Privilege escalation via a role or form | Unintended academic or account-management rights | Named permissions, one active role, membership recheck and explicit fields |
-| Insecure direct object references | Another student's private records or grades may be exposed | Ownership or teaching-assignment predicates before page output or mutation |
-| SQL injection in form or filter values | Unsafely composed queries could disclose or alter records | Django ORM, bound values and separate database grants |
-| Cross-site scripting from stored text | Browser execution could compromise an authenticated session | Template auto-escaping, restrictive CSP and no runtime scripts |
-| Unauthorized grade update | Loss of academic integrity | Assigned active enrollment, database range constraint and audit transaction |
-| Audit-log tampering | Loss of accountability and evidence | Runtime INSERT/SELECT, no audit mutation grants and read-only Auditor UI |
-| Credentials or records leaked through responses/logs | Disclosure to unauthorized readers | Scoped responses, external secrets, safe error pages and typed event details |
-| Cross-site request forgery | Unwanted action using an authenticated browser | CSRF middleware, POST-only mutation and SameSite cookies |
-| Stale access after revocation | Continued access beyond granted authority | Session deletion at logout and current account/role checks |
+| Threat | Potential impact | Implemented control | Verification |
+|---|---|---|---|
+| Account compromise | Access within the victim's role | Argon2id, generic failures, quotas, session bounds and revocation | T02-T05, T26, T44-T50, U4 |
+| Privilege escalation | Unauthorized record or role changes | Explicit permissions, one active role, account recheck and limited write fields | T08, T13-T17, T23-T27, T50 |
+| Direct object access | Exposure of a student's data or roster | Ownership and teaching predicates in lookups | T06-T11, T37, T51 |
+| Unsafe query construction | Database disclosure or changes | Django ORM, bound SQL and restricted grants | T18 literal-input variant, T22, T33, T51 |
+| Script injection in stored text | Browser execution and session exposure | Template escaping and restrictive content policy | T19 benign-markup variant, browser checks |
+| Unauthorized or stale grade edit | Loss of grading integrity | Assigned active enrollment, row lock, revision check and range constraint | T10-T11, T13, T21, T28, U3 race checks |
+| Audit tampering | Loss of evidence | Runtime append privileges and read-only Auditor | T22, T36, T39, U5 denied writes |
+| Credential or record leakage | Exposure through logs and responses | Typed metadata, generic errors, no-store and generated credentials | T30, T32, T34, U4 and U5 |
+| Cross-site request forgery | Unwanted authenticated action | CSRF validation and POST for sensitive operations | T25 and U4 session checks |
+| Recovery or grant drift | Missing data or elevated runtime rights | Checksum, empty-target restore, data comparison and setup grants | U3/U4 migration and U5 restore |
 
-The full threat table with test mappings appears in `docs/threat-model.md`. The risk review covers privileged maintenance, credential theft, role delegation and deployment.
+The detailed threat model and release checklist identify residual risks that require deployment or operator decisions.
 
 ---
 
 # Access-control matrix
 
-OWN uses the stored account-to-profile relation. ASSIGNED uses the teaching assignment for the enrollment's course. A dash marks a prohibited operation.
+Own uses the stored account-to-profile relation. Assigned requires current teaching assignment. A grade write also needs an active enrollment. Deny means the current role lacks permission.
 
-| Action | Student | Lecturer | Registrar | Auditor | Administrator |
+| Resource or operation | Student | Lecturer | Registrar | Security Auditor | System Administrator |
 |---|---|---|---|---|---|
-| Read profile | OWN | — | All | — | — |
-| Read enrollment / courses | OWN | ASSIGNED | All | — | — |
-| Read roster | — | ASSIGNED | — | — | — |
-| Update contact | OWN | — | All | — | — |
-| Create or edit student record | — | — | All | — | — |
-| Manage enrollments | — | — | All | — | — |
-| Read grades | OWN | ASSIGNED | All | — | — |
-| Write grade | — | ASSIGNED + active | — | — | — |
-| Read logs / policy | — | — | — | Read only | — |
-| Create, disable, re-enable and manage roles | — | — | — | — | Subject to self-management guard |
-| Hard-delete records or edit logs, courses, assignments or policy | — | — | — | — | — |
+| Student profile | Own | Deny | All | Deny | Deny |
+| Enrollment and course information | Own | Assigned | All | Deny | Deny |
+| Roster | Deny | Assigned | Deny | Deny | Deny |
+| Update contact information | Own | Deny | Via record edit | Deny | Deny |
+| Create or edit student record | Deny | Deny | Eligible create; edit records | Deny | Deny |
+| Create or change enrollment | Deny | Deny | All | Deny | Deny |
+| Read current grades or revisions | Own | Assigned | All | Deny | Deny |
+| Create or update a grade | Deny | Assigned and active | Deny | Deny | Deny |
+| Private transcript | Own | Deny | All | Deny | Deny |
+| Audit events and access policy | Deny | Deny | Deny | Read only | Deny |
+| Accounts, status and roles | Deny | Deny | Deny | Deny | List all; manage others |
+| Delete records or edit catalog, policy or audit over the web | Deny | Deny | Deny | Deny | Deny |
 
 ## Policy explanation
 
-**Default deny and least privilege.** Every protected request checks an explicitly named action against the current role. Queries apply record scope. The runtime database identity receives grants needed by the application, and the auditor configuration is read-only.
+Default denial comes from the action-to-role policy. Record selectors apply least privilege to each lookup. Registrars maintain enrollments with grade-read access. Administrators manage other accounts and gain academic permissions only by selecting a separately assigned role.
 
-**Separation, conflicts and multiple roles.** An enabled account can hold several memberships but selects one active role. The Registrar role is denied grade writes. The Administrator role has no academic permissions. A dual Administrator/Lecturer can grade only after choosing Lecturer and only within its course scope. The administrator cannot self-disable or change its own roles.
-
-**Ownership and course assignment.** Student scope follows the stored profile/account relation. Teaching scope follows the course assignment and enrollment. A lecturer write requires an active enrollment and locks its row. Scope misses return 404 and an unauthorized role returns 403.
+One session uses one active role. Membership, account and session state are checked on protected requests. Ownership uses the linked profile account. Teaching scope follows the offering assignment. The grade transaction rechecks enrollment status and the submitted revision. Scope misses return 404 and disallowed roles receive 403. Common account settings apply to the current user.
 
 ---
 
-# Implementation and database controls
+# Security implementation
 
-## Authentication and input handling
+## Accounts and sessions
 
-Django verifies username and password with Argon2id as the preferred hasher. Failure responses are generic for unknown, disabled and incorrect-password cases. A successful login rotates the session key. Logout removes the server session. Session expiration is 30 minutes. Role selection runs through a CSRF-protected POST and revalidates membership.
+Django uses Argon2id as its primary password hasher. Incorrect, disabled and unknown logins receive the same general failure. The local five-minute quota allows eight attempts per source and username and 48 per source. Successful login rotates the session key. Sessions expire after 30 minutes of recorded inactivity or eight hours from sign-in. Logout removes the server session.
 
-Sign-in limits are eight attempts per source and username and 48 total attempts per source in a five-minute window. A blocked request receives a generic 429 and Retry-After. Disabling an account changes its session validity counter, so re-enabling it preserves revocation of previous sessions. Changing a password keeps the current session through a key rotation and invalidates other sessions.
+Password changes keep the current browser and invalidate other sessions. Account disabling invalidates existing sessions, including after re-enabling. Users can revoke other sessions from their account. An interactive owner command resets an enabled account's password and revokes all sessions.
 
-Forms validate range, precision, type, size and explicit fields. Template escaping treats user-entered contact data as text. The application serves generic errors, refuses invalid CSRF tokens and limits client-side resources through CSP. Secrets are read from local environment values.
+## Validation and database privileges
 
-## Database privileges and integrity
+Forms allow explicit fields and validate range, precision and type. Django ORM and bound SQL handle database values. Template encoding keeps stored text inert. HTTP mutations require CSRF protection, and safe error pages omit internal details.
 
-| Principal | Permission |
+| Identity or resource | Effective scope |
 |---|---|
-| urs_owner | Trusted migrations, role setup and initial demo records |
-| urs_app | CONNECT, schema USAGE and selected table, column and ID-sequence grants |
-| urs_app on audit history | SELECT and INSERT only |
+| urs_owner | Trusted migrations, role provisioning, catalog maintenance and account recovery |
+| urs_app | Connection and schema usage plus scoped table, column and sequence privileges |
+| Audit and grade revisions | Runtime SELECT and INSERT; no runtime UPDATE or DELETE |
+| Academic integrity | Unique student/offering enrollments and revision numbers; marks from 0.00 to 10.00 |
 
-PostgreSQL constrains grades to 0.00–10.00, keeps one enrollment per student/course pair, prevents duplicate role memberships and allows only one grade per enrollment. The runtime profile update grant excludes the user foreign key. Withdrawn enrollments retain their history and cannot receive further grade updates.
+Grade writes lock the enrollment. A stale version returns 409. Withdrawal retains the enrollment and mark and prevents further grade changes while withdrawn. Transaction tests verify grade rollback when required audit insertion fails.
 
-## Audit transactions
+## Audit events
 
-Successful and failed sign-in, sign-out, password and account changes, role assignment/removal, successful grade changes and important denials are logged. Each row has UTC time, actor where known, target, type, result and controlled reason metadata. Successful sensitive writes commit with their events. A denied write rolls back before its denial event is appended. Tests verify that a failed audit insert rolls back the corresponding grade change.
+The log includes sign-in success/failure and logout, account creation and disabling, role assignment and removal, grade creation and changes, denied grade writes and out-of-scope record access. Events carry time, actor when known, type, target, result and safe reason metadata. HTTP events have a server-generated request ID. Success events commit with protected changes. Denial events are recorded after the rejected transaction ends.
 
 ---
 
@@ -121,44 +123,70 @@ Successful and failed sign-in, sign-out, password and account changes, role assi
 
 [[results]]
 
-Testing used Django's HTTP client with CSRF checks, Playwright for stored-text rendering, a disposable PostgreSQL test database and a separate runtime identity for privilege checks. The separate browser acceptance flow starts from a new student account and progresses through Administrator, Registrar, Lecturer, Student and Security Auditor views against the regular web service.
+Linux with Chromium also passed 89/89. Pytest runs on disposable PostgreSQL. Integration tests verify scope and CSRF, while a dedicated runtime connection checks database privileges. The five-role browser workflow runs against the normal web service.
 
-| Area | Representative outcomes |
+| Assignment case range | Verified behavior and scope |
 |---|---|
-| Authentication | Invalid and disabled logins use the same message. Logout deletes the server session. Password rotation, disable/re-enable and login quotas have dedicated checks. |
-| Authorization | Student ownership and lecturer scope are enforced. Registrar and Auditor are blocked from forbidden writes. Dual roles do not combine. |
-| Validation and rendering | Invalid scores fail both form and database checks. A quoted literal is treated as username data. Browser rendering preserves benign markup as literal text. |
-| Audit and database | Required events persist, denied scores stay unchanged, and runtime grants are restricted. Audit logs exclude passwords and sessions. |
+| T01-T05 | Valid, incorrect and disabled logins, logout and password storage. T04 verifies session-row deletion and a denied protected request after logout. |
+| T06-T13 | Student self-access and denial; Lecturer assigned roster and grade changes; denied writes preserve grades; Registrar enrollment and grade-write denial. |
+| T14-T17 | Auditor read-only scope, Administrator role assignment and Administrator grade-access denial. |
+| T18-T19 | Defensive variants cover bound literal login input and harmless markup encoded as text. |
+| T20 | A denied privileged operation appears in the security log with a controlled reason. |
 
-T18 and T19 cover defensive input variants. The assignment's literal injection-string and executable script inputs were not run. T04 verifies the deleted session row and protected access after logout without resubmitting a session token. PostgreSQL privilege metadata establishes the absent audit mutation grants.
+## Scope of mandatory scenarios
 
-The evidence directory includes the console, JUnit output, redacted password samples, runtime grants and browser captures. The per-case result sheet and test plan are in `docs/test-results.md` and `docs/test-plan.md`. The evidence index records the native and container checks separately.
+T04 does not resubmit a previous session identifier. T18 does not use the assignment's active injection input. T19 uses benign markup instead of executable stored content. These cases are partial matches to the original scenarios although their implemented tests pass.
+
+T21-T53 are 33 original additional cases covering grade and field validation, safe filters, database constraints and audit isolation, account lifecycle and rollback. The category table in docs/traceability.md maps the five authentication, ten authorization, three injection or validation and two audit-log minimums separately from the three partially matched scenarios.
+
+The test plan specifies role, setup, action, expected and actual behavior. The evidence indexes connect case IDs to source, JUnit and screenshots of created users, allowed and denied actions, masked hash evidence and audit entries.
+
+---
+
+# Operational validation
+
+## Setup, migration and recovery
+
+U3 and U4 migrated an isolated baseline fixture. All eight group digests matched across the migration and repeated setup. Historical records retained IDs, grades, enrollment and audit data. Baseline revisions represent the last known marks.
+
+U5 used an independent PostgreSQL source and empty destination. The 70,494-byte backup took 0.45 seconds. Restore and database startup took 4.53 seconds. HTTPS login and protected routes were verified in 16.06 seconds from destination startup. All 13 persistent table digests matched. Trusted setup recreated runtime access. The tool refused an invalid checksum and an occupied destination.
+
+## Staging workload and accessibility
+
+| Verification | Actual U6 result |
+|---|---|
+| Fixture and load | 1,000 synthetic students, 50 lecturers, 100 offerings, 5,000 enrollments and 15,020 illustrative audit rows; 10 simultaneous actors |
+| Warm reads | 240 requests, 90.09 requests/s, Django p95 27.95 ms and client p95 130.84 ms |
+| Mixed reads and writes | 88 requests, including eight grade saves with eight matched audit events and the expected revisions |
+| Login and errors | Ten-login client p95 808.11 ms; no unexpected responses or HTTP 5xx across 392 requests |
+| Accessibility | 40 desktop/mobile pairs with zero axe violations after the target-size fix; 16 companion checks passed |
+
+During a controlled PostgreSQL stop, staging returned HTTP 200 for liveness and HTTP 503 for readiness. Readiness and sign-in recovered after restart. Accessibility checks used browser viewports and selected criteria. The workload was a short same-host measurement.
 
 ---
 
 # Remaining risks and conclusion
 
-Risk rates combine likelihood and impact under a typical institutional deployment. The verified setup is local and synthetic. The detailed ratings and controls are in `docs/security-review.md`.
+Ratings estimate likelihood and impact for institutional deployment. Verification used synthetic data on a local environment.
 
-| Remaining limitation | Likelihood / Impact / Risk | Improvement and status |
+| Remaining limitation | Likelihood / impact / risk | Recommended improvement and status |
 |---|---|---|
-| No MFA for privileged accounts | Medium / High / High | Add phishing-resistant verification. Pending. |
-| Quotas share a source address and distributed attempts can take multiple quotas | Medium / Medium / High | Add a trusted gateway policy and monitoring. Local fixed-window limits are implemented. |
-| Privileged database operators can change historical audit rows | Low / High / Medium | Add an independent audit sink and integrity verification. Pending. |
-| Admin can delegate high-risk roles to another account | Medium / High / High | Add independent approval. Self-management prevention and audit are implemented. |
-| Only loopback HTTP was exercised | Low / High / Medium | Validate trusted HTTPS termination and secure cookies. Pending. |
-| Backup and recovery remain unverified | Medium / High / High | Add encrypted backups and a restore exercise. Pending. |
+| Privileged accounts use passwords only | Medium / High / High | Add phishing-resistant MFA. Deferred. |
+| Privileged database owners can alter audit records | Low / High / Medium | Use an independent audit sink. Runtime protection verified; external sink pending. |
+| Backups are local and manual | Medium / High / High | Schedule encrypted retention and restores. Isolated restore verified; operational controls pending. |
+| Login quotas can aggregate proxy traffic | Medium / Medium / Medium | Review gateway quotas and monitoring. Local quotas implemented. |
+| Public TLS and operational ownership are open | Medium / High / High | Provision an approved domain and operational ownership. Loopback TLS verified. |
+| PostgreSQL image report flags an upstream gosu layer | Low / Medium / Medium | Review base-image distribution. Runtime binary removed and non-root operation verified. |
 
-## Conclusion
+## Conclusion and individual contributions
 
-The system enforces role and object scope before access, keeps protected state intact when writes are denied, and records sensitive activity through a runtime identity with limited database privileges. The group must confirm stack approval, validate the final submission name, review actual individual contributions and record the demonstration.
+The local review demonstrates scoped roles, controlled grade history, append-only runtime auditing and verified recovery. Instructor approval, official identifiers, contribution PDFs and the video are still required for submission.
 
-## Individual contribution summary
-
-The assignment assigns A to threat/design, B to authentication/implementation, and C to database/testing/audit. Member identities, actual work, hours, commit references and peer review remain pending team input. The repo includes an editable statement template.
+The assignment allocates A to threat modeling and policy, B to implementation and C to database, audit and testing. Actual tasks, hours, decisions, commits and peer contributions await the three members' confirmation.
 
 ## References
 
-- Faculty of Information Technology, Information Security Group Assignment, 2026–2027, pp. 1–8.
-- Django 5.2 documentation, Using the Django authentication system. https://docs.djangoproject.com/en/5.2/topics/auth/default/
-- PostgreSQL 16 documentation, Privileges. https://www.postgresql.org/docs/16/ddl-priv.html
+- Faculty of Information Technology, Information Security Group Assignment, 2026-2027, pp. 1-8.
+- Django 5.2 deployment checklist. https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
+- PostgreSQL 16 privileges. https://www.postgresql.org/docs/16/ddl-priv.html
+- W3C Web Content Accessibility Guidelines (WCAG) 2.2. https://www.w3.org/TR/WCAG22/

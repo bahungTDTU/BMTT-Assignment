@@ -17,7 +17,7 @@ def target(name, record):
 
 
 def change_grade(client, grade, score="9.30"):
-    return post(client, target("edit_grade", grade), {"score": score})
+    return post(client, target("edit_grade", grade), {"score": score, "revision": grade.revision})
 
 
 def unchanged(grade):

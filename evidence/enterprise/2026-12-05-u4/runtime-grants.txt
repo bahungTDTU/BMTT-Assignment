@@ -1,0 +1,3 @@
+Runtime role: urs_app
+{'audit insert': True, 'audit update': False, 'audit delete': False, 'revision insert': True, 'revision update': False, 'revision delete': False, 'catalog insert': False, 'term update': False}
+Repeat setup counts (accounts, students, enrollments, grades, revisions, audit): [9, 2, 3, 2, 2, 0]

@@ -1,0 +1,3 @@
+E           django.db.utils.DataError: role "urs_app" does not exist
+FAILED tests/test_enterprise_identity_audit.py::test_E_ID_10_recovery_rejects_disabled_user_and_runtime_connection
+======================== 1 failed, 88 passed in 17.12s =========================

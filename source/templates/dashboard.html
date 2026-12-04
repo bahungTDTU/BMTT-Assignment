@@ -2,15 +2,15 @@
 {% block title %}Workspace{% endblock %}
 {% block main %}
 <div class="workspace-head">
-  <span class="eyebrow">{{ request.role_label }}</span>
   <h1>Your workspace</h1>
+  {% if summary_period %}<p class="muted">{{ summary_period }}</p>{% endif %}
 </div>
-<div class="workspaces">
-  {% for title, detail, route in workspaces %}
-  <a class="workspace" href="{% url route %}">
-    <span class="workspace-title">{{ title }} <span aria-hidden="true">↗</span></span>
-    <span class="muted">{{ detail }}</span>
-  </a>
+<dl class="workspace-metrics" aria-label="Workspace summary">
+  {% for label, value in metrics %}
+    <div class="panel metric">
+      <dt>{{ label }}</dt>
+      <dd>{{ value }}</dd>
+    </div>
   {% endfor %}
-</div>
+</dl>
 {% endblock %}

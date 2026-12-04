@@ -1,0 +1,66 @@
+# Enterprise verification evidence
+
+All runs below used generated synthetic records. The [original assignment evidence](../evidence-index.md) remains separate. Dates use the Asia/Saigon workspace timezone.
+
+## U0
+
+Run date 2026-12-05. Application revision `352a4dc8b71303263a8a98868408dadb611068e1`.
+
+- Windows with PostgreSQL 16.14 and Edge. [Collected IDs](2026-12-05-u0/collection.txt), [53/53 pytest](2026-12-05-u0/native-pytest.txt), [JUnit](2026-12-05-u0/native-junit.xml)
+- Linux with PostgreSQL 16 and Chromium in the isolated Compose project `urs-enterprise-u0`. Logs retain the test output and smoke milestones. [53/53 pytest](2026-12-05-u0/compose-pytest.txt), [five-role smoke](2026-12-05-u0/compose-smoke.txt)
+
+## U1
+
+Run date 2026-12-05. Working changes on `upgrade/urs-enterprise` applied to the U0 commit.
+
+- [Seven failures on baseline application code](2026-12-05-u1/red.txt) and [seven passing focused checks after correction](2026-12-05-u1/focused.txt).
+- [60/60 Windows](2026-12-05-u1/native-pytest.txt), [JUnit](2026-12-05-u1/native-junit.xml) and [60/60 Compose](2026-12-05-u1/compose-pytest.txt). The Compose test service reused the baseline browser/dependency image with source and tests mounted read-only.
+- [Five-role smoke with the actual web runtime](2026-12-05-u1/compose-smoke.txt) and [repeat setup and runtime grant verification](2026-12-05-u1/runtime-and-repeat-setup.txt) on the isolated U1 project.
+
+## U2
+
+Run date 2026-12-05. U2 working changes on `upgrade/urs-enterprise` applied to the U0 commit.
+
+- [70/70 Windows](2026-12-05-u2/native-pytest.txt), [JUnit](2026-12-05-u2/native-junit.xml) and [70/70 Compose](2026-12-05-u2/compose-pytest.txt). Focused workspace tests passed 10/10 on [Windows](2026-12-05-u2/focused-windows.txt) and in [Compose](2026-12-05-u2/focused-compose.txt).
+- [Five-role smoke](2026-12-05-u2/compose-smoke.txt) used the rebuilt web container with real runtime grants.
+- [Registrar overview at 1440×900](2026-12-05-u2/screenshots/registrar-workspace-1440x900.png) and [Registrar records at 390×844](2026-12-05-u2/screenshots/registrar-records-390x844.png) were captured by Edge with synthetic records. [Selected palette contrast calculations](2026-12-05-u2/contrast.txt)
+
+## U3
+
+Run date 2026-12-05. [Stage commands and results](2026-12-05-u3/stage-results.txt), [legacy checksums before](2026-12-05-u3/legacy-before.txt) and [after U3](2026-12-05-u3/legacy-after-u3.txt).
+
+- The stage test run passed [76/76 Windows](2026-12-05-u3/native-junit.xml) and 76/76 Linux Compose. A fresh five-role Chromium workflow verified the scheduled offering, grade history and private transcript.
+- The final regression under U4 additionally verifies the withdrawal-versus-grade write race. The test accepts both valid lock orders and checks the resulting history.
+
+## U4
+
+Run date 2026-12-05. [86/86 Windows](2026-12-05-u4/native-pytest.txt), [Windows JUnit](2026-12-05-u4/native-junit.xml) and [86/86 Linux Compose](2026-12-05-u4/compose-pytest.txt). Both pass all 53 original assignment cases.
+
+- [Fresh five-role Chromium smoke](2026-12-05-u4/compose-smoke.txt) verified the dated offering, second-browser session revocation and the Auditor workflow. [Interactive owner recovery](2026-12-05-u4/recovery.txt) verified the two hidden prompts and invalidation of the old sign-in.
+- [Repeated fresh setup](2026-12-05-u4/repeat-setup.txt), [runtime grants and seed counts](2026-12-05-u4/runtime-grants.txt), [typed provisioning events](2026-12-05-u4/provisioning.txt), and [unchanged legacy fixture checksums](2026-12-05-u4/legacy-after-u4.txt).
+
+## U5
+
+Run date 2026-12-05. Local Windows/Docker Desktop staging with PostgreSQL 16.16, Gunicorn 27.0.1, Nginx 1.30.8 and generated loopback TLS.
+
+- [Recovery timings and refusal of a populated target](2026-12-05-u5/recovery-timing.txt), [source snapshot](2026-12-05-u5/source-snapshot.txt), [target snapshot](2026-12-05-u5/restored-snapshot.txt) and [corrupt archive refusal](2026-12-05-u5/checksum-refusal.txt).
+- [Topology and TLS package versions](2026-12-05-u5/topology.txt), [HTTPS checks](2026-12-05-u5/restored-https.txt), [runtime grants](2026-12-05-u5/restored-grants.txt), [actual denied audit writes](2026-12-05-u5/runtime-denied-writes.txt), [database outage and recovery](2026-12-05-u5/database-outage.txt), [five-role restored browser smoke](2026-12-05-u5/restored-smoke.txt) and [Django deployment checks](2026-12-05-u5/deploy-check.txt).
+- [89/89 Windows](2026-12-05-u5/native-pytest.txt), [Windows JUnit](2026-12-05-u5/native-junit.xml) and [89/89 Linux Compose](2026-12-05-u5/compose-pytest.txt). Both suites retain all 53 original tests.
+- [Image and dependency scan scope](2026-12-05-u5/security-scan.md). Archive files, credentials and private keys remain in ignored local storage.
+
+## U6
+
+Run date 2026-12-05. Source changes and evidence are local. The [environment record](2026-12-05-u6/environment.json) identifies the base commit, hardware and measured source hashes.
+
+- [89/89 Windows Edge](2026-12-05-u6/native-pytest.txt), [Windows JUnit](2026-12-05-u6/native-junit.xml), [89/89 Linux Chromium](2026-12-05-u6/compose-pytest.txt) and [five-role HTTPS smoke](2026-12-05-u6/staging-smoke.txt).
+- [Initial axe findings](2026-12-05-u6/accessibility-before.json) and [final axe and companion checks](2026-12-05-u6/accessibility-after.json). Screens were reviewed at desktop and mobile widths, with additional 320 px checks. [Student records desktop](2026-12-05-u6/screenshots/students-1440.png), [student records mobile](2026-12-05-u6/screenshots/students-390.png) and [grade validation error mobile](2026-12-05-u6/screenshots/grade-error-390.png).
+- [Fixture manifest](2026-12-05-u6/fixture.json), [performance summary](2026-12-05-u6/performance.json), [raw client measurements](2026-12-05-u6/measurements.json), [correlated server events](2026-12-05-u6/server-timings.jsonl) and [eight verified grade-write audit events](2026-12-05-u6/mixed-integrity.json).
+- [Small query profile](2026-12-05-u6/queries-small.json), [intermediate query profile](2026-12-05-u6/queries-intermediate.json) and [full query profile](2026-12-05-u6/queries-full.json).
+
+## U7
+
+Run date 2026-12-05. [Clean verification method](2026-12-05-u7/review-method.md) · [Assignment traceability](../../docs/traceability.md) · [Release checklist](../../docs/upgrade/release-checklist.md).
+
+- [First clean run failure](2026-12-05-u7/clean-first-failure.txt) and [focused fresh-role retest](2026-12-05-u7/clean-fixture-retest.txt) retain the original failure and the successful verification after fixing the fixture.
+- [Clean demo startup](2026-12-05-u7/clean-demo-start.txt), [89/89 Linux regression from the extracted source](2026-12-05-u7/clean-docker-pytest.txt), [five-role browser acceptance](2026-12-05-u7/clean-browser-smoke.txt), and [clean staging HTTPS verification](2026-12-05-u7/clean-staging-https.txt).
+- [89/89 native regression](2026-12-05-u7/native-pytest.txt), [native JUnit](2026-12-05-u7/native-junit.xml), and [rendered overview of all eight report pages](2026-12-05-u7/report-pages.png).

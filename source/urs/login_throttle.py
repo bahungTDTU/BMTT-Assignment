@@ -25,7 +25,9 @@ def retry_after(request, username):
     interval = settings.URS_LOGIN_WINDOW_SECONDS
     end = (now // interval + 1) * interval
     expires_at = datetime.fromtimestamp(end, tz=UTC)
-    source = request.META.get("REMOTE_ADDR") or "unknown"
+    source_field = ("HTTP_X_URS_CLIENT_IP" if getattr(settings, "URS_TRUST_LOCAL_PROXY", False)
+                    else "REMOTE_ADDR")
+    source = request.META.get(source_field) or "unknown"
     source_key = salted_hmac("urs.login.source", f"{end}|{source}", algorithm="sha256").hexdigest()
     if not take_slot(source_key, expires_at, settings.URS_LOGIN_SOURCE_LIMIT):
         return end - now

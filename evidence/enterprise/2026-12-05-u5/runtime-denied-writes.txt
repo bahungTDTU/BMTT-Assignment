@@ -1,0 +1,2 @@
+UID 10001 uses only urs_app, without owner/demo credentials, elevated flags, membership, schema CREATE or database TEMP.
+Restored app reads grade history and audit, and can append both. Audit UPDATE/DELETE were refused (SQLSTATE 42501); TRUNCATE grant is absent.

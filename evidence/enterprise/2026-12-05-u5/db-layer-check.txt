@@ -1,0 +1,3 @@
+Runtime PostgreSQL UID: 999
+gosu absent from the running filesystem
+postgres (PostgreSQL) 16.16 (Debian 16.16-1.pgdg13+1)

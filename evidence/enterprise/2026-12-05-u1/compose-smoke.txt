@@ -1,0 +1,8 @@
+Administrator provisions a Student account and receives HTTP 403 on the grade register.
+Registrar provisions a profile and enrollment, Lecturer grades it, Registrar reads the grade.
+Student reads their grade, updates contact details and changes their password.
+Withdrawal retains the grade and displays the updated enrollment status.
+Disabling and re-enabling an account invalidates the old session and allows a fresh sign-in.
+Dual-role account switches between separate Lecturer and Administrator workspaces.
+Auditor reads the application event trail through read-only filters.
+Mobile sign-in is visible at 375 px without horizontal overflow.

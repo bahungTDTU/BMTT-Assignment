@@ -14,6 +14,51 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Validate Python dependency advisories
+        run: |
+          python3 -m venv .local/audit
+          .local/audit/bin/python -m pip install pip-audit==2.10.1
+          .local/audit/bin/pip-audit --strict -r source/requirements-staging.txt
+      - name: Verify staging settings and HTTPS
+        run: |
+          set -o pipefail
+          python3 scripts/new_demo_env.py .local/ci-stage.env --staging --tls-dir .local/ci-stage-tls --port 8443
+          docker compose -f compose.staging.yaml --env-file .local/ci-stage.env -p urs-stage-ci config -q
+          docker compose -f compose.staging.yaml --env-file .local/ci-stage.env -p urs-stage-ci up -d --build --wait proxy
+          docker compose -f compose.staging.yaml --env-file .local/ci-stage.env -p urs-stage-ci exec -T web python source/manage.py check --deploy 2>&1 | tee .local/staging-deploy.txt
+          # Loopback has neither delegated subdomains nor an eligible public HSTS preload domain.
+          if grep -E '\([a-zA-Z0-9_]+\.W[0-9]+\)' .local/staging-deploy.txt | grep -Ev '\(security\.W(005|021)\)'; then
+            exit 1
+          fi
+          docker compose -f compose.staging.yaml --env-file .local/ci-stage.env -p urs-stage-ci exec -T web python source/manage.py makemigrations --check --dry-run
+          python3 scripts/check_staging_https.py 8443 .local/ci-stage-tls/loopback.crt
+      - name: Restore a genuine archive into an empty database
+        run: |
+          python3 scripts/new_demo_env.py .local/ci-restore.env --staging --tls-dir .local/ci-restore-tls --port 8444
+          docker compose -f compose.staging.yaml --env-file .local/ci-stage.env -p urs-stage-ci stop proxy web
+          python3 scripts/local_recovery.py --project urs-stage-ci --env-file .local/ci-stage.env snapshot > .local/staging-before.txt
+          python3 scripts/local_recovery.py --project urs-stage-ci --env-file .local/ci-stage.env backup .local/ci-check.dump
+          python3 scripts/local_recovery.py --project urs-stage-ci-restore --env-file .local/ci-restore.env restore .local/ci-check.dump
+          python3 scripts/local_recovery.py --project urs-stage-ci-restore --env-file .local/ci-restore.env snapshot > .local/staging-after.txt
+          diff -u .local/staging-before.txt .local/staging-after.txt
+          docker compose -f compose.staging.yaml --env-file .local/ci-restore.env -p urs-stage-ci-restore up -d --build --wait proxy
+          python3 scripts/check_staging_https.py 8444 .local/ci-restore-tls/loopback.crt
+      - name: Stop the ephemeral staging stack
+        if: always()
+        run: |
+          if test -f .local/ci-restore.env; then
+            docker compose -f compose.staging.yaml --env-file .local/ci-restore.env -p urs-stage-ci-restore down --volumes
+          fi
+          if test -f .local/ci-stage.env; then
+            docker compose -f compose.staging.yaml --env-file .local/ci-stage.env -p urs-stage-ci down --volumes
+          fi
   compose:
     runs-on: ubuntu-latest
     timeout-minutes: 20

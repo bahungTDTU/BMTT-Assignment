@@ -1,0 +1,7 @@
+ Container urs-enterprise-u34-final-setup-run-8ee5151613a2 Creating 
+ Container urs-enterprise-u34-final-setup-run-8ee5151613a2 Created 
+Operations to perform:
+  Apply all migrations: auth, contenttypes, sessions, urs
+Running migrations:
+  No migrations to apply.
+URS setup finished.

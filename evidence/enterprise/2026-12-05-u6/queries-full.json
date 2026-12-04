@@ -1,0 +1,118 @@
+{
+  "workload_seeded": true,
+  "runtime": "urs_app",
+  "database_bytes": 16268311,
+  "students": 1002,
+  "enrollments": 5003,
+  "audit_events": 15026,
+  "counts": {
+    "students": 5,
+    "students-one": 5,
+    "enrollments": 5,
+    "grade-register": 5,
+    "audit": 6,
+    "roster": 6
+  },
+  "plans": {
+    "audit-timeline": {
+      "nodes": [
+        [
+          "Limit",
+          null
+        ],
+        [
+          "Index Scan",
+          "audit_event_timeline_idx"
+        ]
+      ],
+      "execution_ms": 0.034,
+      "rows": 20,
+      "shared_hits": 4,
+      "shared_reads": 0
+    },
+    "assigned-roster": {
+      "nodes": [
+        [
+          "Limit",
+          null
+        ],
+        [
+          "Sort",
+          null
+        ],
+        [
+          "Nested Loop",
+          null
+        ],
+        [
+          "Nested Loop",
+          null
+        ],
+        [
+          "Seq Scan",
+          "urs_course"
+        ],
+        [
+          "Seq Scan",
+          "urs_academicterm"
+        ],
+        [
+          "Nested Loop",
+          null
+        ],
+        [
+          "Hash Join",
+          null
+        ],
+        [
+          "Seq Scan",
+          "urs_grade"
+        ],
+        [
+          "Hash",
+          null
+        ],
+        [
+          "Hash Join",
+          null
+        ],
+        [
+          "Seq Scan",
+          "urs_student"
+        ],
+        [
+          "Hash",
+          null
+        ],
+        [
+          "Bitmap Heap Scan",
+          "urs_enrollment"
+        ],
+        [
+          "Bitmap Index Scan",
+          "urs_enrollment_course_id_c529ef19"
+        ],
+        [
+          "Materialize",
+          null
+        ],
+        [
+          "Nested Loop",
+          null
+        ],
+        [
+          "Seq Scan",
+          "urs_course"
+        ],
+        [
+          "Seq Scan",
+          "urs_teaching"
+        ]
+      ],
+      "execution_ms": 1.489,
+      "rows": 20,
+      "shared_hits": 96,
+      "shared_reads": 0
+    }
+  }
+}

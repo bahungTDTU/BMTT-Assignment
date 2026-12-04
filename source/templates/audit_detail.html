@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Audit event {{ item.pk }}{% endblock %}
+{% block main %}
+<a class="back" href="{% url 'audit_log' %}">← Audit history</a>
+<div class="page-head"><h1>{{ item.get_event_display }}</h1></div>
+<section class="panel">
+  <dl>
+    <dt>Event ID</dt><dd>{{ item.pk }}</dd>
+    <dt>Event code</dt><dd>{{ item.event }}</dd>
+    <dt>Time (UTC)</dt><dd>{{ item.occurred_at|date:"Y-m-d H:i:s" }}</dd>
+    <dt>Category</dt><dd>{{ category }}</dd>
+    <dt>Severity</dt><dd>{{ severity }}</dd>
+    <dt>Actor ID</dt><dd>{{ item.actor_id|default_if_none:"—" }}</dd>
+    <dt>Active role</dt><dd>{{ item.get_role_display|default:"—" }}</dd>
+    <dt>Target</dt><dd>{{ target }}</dd>
+    <dt>Result</dt><dd>{{ item.get_result_display }}</dd>
+    <dt>Reason</dt><dd>{{ item.reason|default:"—" }}</dd>
+    <dt>Request ID</dt><dd>{{ item.correlation_id|default_if_none:"—" }}</dd>
+  </dl>
+</section>
+{% endblock %}

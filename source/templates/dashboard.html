@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Workspace{% endblock %}
+{% block main %}
+<div class="workspace-head">
+  <span class="eyebrow">{{ request.role_label }}</span>
+  <h1>Your workspace</h1>
+</div>
+<div class="workspaces">
+  {% for title, detail, route in workspaces %}
+  <a class="workspace" href="{% url route %}">
+    <span class="workspace-title">{{ title }} <span aria-hidden="true">↗</span></span>
+    <span class="muted">{{ detail }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

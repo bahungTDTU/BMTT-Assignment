@@ -1,0 +1,133 @@
+from functools import wraps
+
+from django.contrib.auth import logout
+from django.db import transaction
+from django.shortcuts import redirect, render
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_http_methods
+
+from .models import Audit, Event, Result, Role, User
+from .policy import allowed, role_ids
+
+
+def security_headers(get_response):
+    def middleware(request):
+        response = get_response(request)
+        response.headers.setdefault("Content-Security-Policy",
+                                    "default-src 'none'; style-src 'self'; form-action 'self'; "
+                                    "base-uri 'none'; frame-ancestors 'none'")
+        return response
+    return middleware
+
+
+def error(request, status):
+    messages = {
+        400: ("Request could not be processed", "Check the submitted information and try again."),
+        403: ("Access denied", "Your session does not allow this action."),
+        404: ("Page or record unavailable", "Check the address or return to your workspace."),
+        409: ("The record changed", "Refresh the page and try again."),
+        500: ("Service temporarily unavailable", "Try again in a moment."),
+    }
+    title, detail = messages[status]
+    return render(request, "error.html", {"title": title, "detail": detail, "status": status},
+                  status=status)
+
+
+def bad_request(request, exception):
+    return error(request, 400)
+
+
+def permission_denied(request, exception):
+    return error(request, 403)
+
+
+def not_found(request, exception):
+    return error(request, 404)
+
+
+def server_error(request):
+    return error(request, 500)
+
+
+def csrf_failure(request, reason=""):
+    match = request.resolver_match
+    if request.method == "POST" and match and request.user.is_authenticated:
+        grade_targets = {"edit_grade": "grade", "new_grade": "enrollment"}
+        target = grade_targets.get(match.url_name)
+        if target:
+            audit(request, Event.GRADE_MODIFICATION_DENIED, target, match.kwargs["pk"],
+                  result=Result.DENIED, reason="CSRF_FAILED")
+    return error(request, 403)
+
+
+class Denial(Exception):
+    def __init__(self, reason, status=403):
+        self.reason = reason
+        self.status = status
+
+
+def audit(request, event, target, target_id=None, *, result=Result.SUCCESS, reason=""):
+    return Audit.objects.create(actor_id=request.user.pk, event=event, target=target,
+                                target_id=target_id, result=result,
+                                role=getattr(request, "active_role", ""), reason=reason)
+
+
+def account_state(request, lock_user_ids=()):
+    if lock_user_ids:
+        users = User.objects.filter(pk__in=lock_user_ids).order_by("pk").select_for_update()
+        current = next((user for user in list(users) if user.pk == request.user.pk), None)
+    else:
+        current = request.user
+    if current is None or not current.is_authenticated or not current.is_active:
+        if request.session.session_key is not None:
+            logout(request)
+        return False
+    request.user = current
+    request.role_choices = role_ids(current)
+    selected = request.session.get("active_role")
+    request.active_role = selected if selected in request.role_choices else ""
+    request.role_label = Role(request.active_role).label if request.active_role else ""
+    return True
+
+
+def protected(action=None, *, methods=("GET",), target="workspace",
+              denied=Event.PRIVILEGED_ACTION_DENIED):
+    def decorate(view):
+        def dispatch(request, **kwargs):
+            if request.method == "POST" and request.user.is_authenticated:
+                user_ids = [request.user.pk]
+                if target == "user" and "pk" in kwargs:
+                    user_ids.append(kwargs["pk"])
+                with transaction.atomic():
+                    return authorize(request, user_ids, kwargs)
+            return authorize(request, (), kwargs)
+
+        def authorize(request, user_ids, kwargs):
+            if not account_state(request, user_ids):
+                return redirect("login")
+            if action is not None and not allowed(request.active_role, action):
+                raise Denial("ROLE_NOT_ALLOWED" if request.active_role else "SELECT_ACTIVE_ROLE")
+            return view(request, **kwargs)
+
+        @wraps(view)
+        @never_cache
+        @require_http_methods(methods)
+        def wrapped(request, **kwargs):
+            try:
+                return dispatch(request, **kwargs)
+            except Denial as exc:
+                event = denied
+                if denied == Event.GRADE_MODIFICATION_DENIED and request.method != "POST":
+                    event = Event.RECORD_ACCESS_DENIED
+                audit(request, event, target, kwargs.get("pk"), result=Result.DENIED,
+                      reason=exc.reason)
+                return error(request, exc.status)
+        return wrapped
+    return decorate
+
+
+def scoped(queryset, pk):
+    record = queryset.filter(pk=pk).first()
+    if record is None:
+        raise Denial("OUT_OF_SCOPE_OR_MISSING", 404)
+    return record

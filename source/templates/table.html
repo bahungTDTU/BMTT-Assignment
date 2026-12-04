@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block main %}
+<a class="back" href="{% url 'dashboard' %}">← Workspace</a>
+<div class="page-head">
+  <h1>{{ title }}</h1>
+  {% if action %}<a class="button" href="{{ action.1 }}">{{ action.0 }}</a>{% endif %}
+</div>
+{% if filters %}<form method="get" class="filters panel" aria-label="Filter audit history">
+  {{ filters.as_div }}<button class="button">Apply filters</button>
+</form>{% endif %}
+<div class="table-wrap" role="region" aria-label="{{ title }}" tabindex="0">
+<table aria-label="{{ title }}">
+  <thead><tr>{% for header in headers %}<th scope="col">{{ header }}</th>{% endfor %}<th scope="col">Actions</th></tr></thead>
+  <tbody>
+  {% for cells, actions in rows %}
+    <tr>{% for cell in cells %}<td>{{ cell }}</td>{% endfor %}
+      <td class="row-actions">{% for label, url in actions %}<a href="{{ url }}">{{ label }}</a>{% empty %}—{% endfor %}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="{{ headers|length|add:1 }}" class="muted">No records to display.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% include "pagination.html" %}
+{% endblock %}

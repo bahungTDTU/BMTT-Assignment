@@ -1,0 +1,56 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- D:\BMTT_ASSIGNMENT\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+django: version: 5.2.20, settings: config.settings (from ini)
+rootdir: D:\BMTT_ASSIGNMENT
+configfile: pytest.ini
+testpaths: tests
+plugins: django-4.14.0
+collecting ... collected 43 items
+
+tests/test_security.py::test_T01_enabled_account_can_sign_in PASSED      [  2%]
+tests/test_security.py::test_T02_incorrect_password_uses_generic_error PASSED [  4%]
+tests/test_security.py::test_T03_disabled_account_cannot_sign_in PASSED  [  6%]
+tests/test_security.py::test_T04_logout_removes_server_side_session PASSED [  9%]
+tests/test_security.py::test_T05_user_rows_use_salted_argon2id PASSED    [ 11%]
+tests/test_security.py::test_T06_student_sees_own_grade PASSED           [ 13%]
+tests/test_security.py::test_T07_student_detail_is_scoped_to_owner PASSED [ 16%]
+tests/test_security.py::test_T08_student_grade_write_denied PASSED       [ 18%]
+tests/test_security.py::test_T09_lecturer_roster_is_assigned_and_scoped PASSED [ 20%]
+tests/test_security.py::test_T10_grade_change_commits_with_audit PASSED  [ 23%]
+tests/test_security.py::test_T11_unassigned_grade_unchanged PASSED       [ 25%]
+tests/test_security.py::test_T12_registrar_creates_enrollment PASSED     [ 27%]
+tests/test_security.py::test_T13_registrar_cannot_modify_grade PASSED    [ 30%]
+tests/test_security.py::test_T14_auditor_reads_audit_history_and_policy PASSED [ 32%]
+tests/test_security.py::test_T15_auditor_cannot_edit_student PASSED      [ 34%]
+tests/test_security.py::test_T16_administrator_role_assignment_is_audited PASSED [ 37%]
+tests/test_security.py::test_T17_administrator_has_no_automatic_academic_access PASSED [ 39%]
+tests/test_security.py::test_T18_login_treats_quoted_text_as_a_literal_username PASSED [ 41%]
+tests/test_security.py::test_T21_grade_validation_and_database_constraint PASSED [ 44%]
+tests/test_security.py::test_T23_multiple_roles_never_combine_permissions PASSED [ 46%]
+tests/test_security.py::test_T24_role_removal_takes_effect_on_next_request PASSED [ 48%]
+tests/test_security.py::test_T25_grade_write_requires_csrf PASSED        [ 51%]
+tests/test_security.py::test_T26_disabling_revokes_existing_access PASSED [ 53%]
+tests/test_security.py::test_T27_admin_cannot_modify_own_roles_or_disable_self PASSED [ 55%]
+tests/test_security.py::test_T28_withdrawn_or_unassigned_enrollment_cannot_be_graded PASSED [ 58%]
+tests/test_security.py::test_T29_contact_form_rejects_unexpected_fields PASSED [ 60%]
+tests/test_security.py::test_T30_login_failure_bodies_are_equivalent PASSED [ 62%]
+tests/test_security.py::test_T31_account_lifecycle_is_audited PASSED     [ 65%]
+tests/test_security.py::test_T32_error_pages_are_generic PASSED          [ 67%]
+tests/test_security.py::test_T34_audit_does_not_record_secret_values PASSED [ 69%]
+tests/test_security.py::test_T35_grade_creation_and_registrar_read PASSED [ 72%]
+tests/test_security.py::test_T36_audit_history_is_read_only PASSED       [ 74%]
+tests/test_security.py::test_T37_contact_update_respects_ownership PASSED [ 76%]
+tests/test_security.py::test_T38_login_rotates_session_and_get_is_read_only PASSED [ 79%]
+tests/test_security.py::test_T39_mandatory_audit_failure_rolls_back_grade PASSED [ 81%]
+tests/test_security.py::test_T40_unrecognized_permission_and_unassigned_role_are_denied PASSED [ 83%]
+tests/test_security.py::test_T41_registrar_links_only_eligible_account_and_edits_allowed_fields PASSED [ 86%]
+tests/test_security.py::test_T42_withdrawal_keeps_grade_history PASSED   [ 88%]
+tests/test_security.py::test_T43_audit_filter_is_read_only_and_validated PASSED [ 90%]
+tests/test_browser.py::test_T19_stored_markup_displays_as_literal_text PASSED [ 93%]
+tests/test_database.py::test_T22_runtime_can_append_and_read_audit_only PASSED [ 95%]
+tests/test_database.py::test_T33_runtime_is_not_owner_or_schema_creator PASSED [ 97%]
+tests/test_security.py::test_T20_denial_is_persisted_with_safe_context PASSED [100%]
+
+--- generated xml file: D:\BMTT_ASSIGNMENT\evidence\test-results\junit.xml ----
+============================= 43 passed in 10.85s =============================

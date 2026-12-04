@@ -1,0 +1,13 @@
+ current_user |                       server_version                        | owner_member | schema_create
+--------------+-------------------------------------------------------------+--------------+---------------
+ urs_app      | PostgreSQL 16.14, compiled by Visual C++ build 1944, 64-bit | f            | f
+(1 row)
+
+ privilege | allowed
+-----------+---------
+ SELECT    | t
+ INSERT    | t
+ UPDATE    | f
+ DELETE    | f
+ TRUNCATE  | f
+(5 rows)

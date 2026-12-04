@@ -1,0 +1,51 @@
+# Security test plan
+
+Run against a disposable PostgreSQL test database. S1/S2 are two students, L1 teaches C1, L2 teaches C2, R1 is Registrar, A1 is Auditor and ADM is Administrator. M1 has Administrator and Lecturer roles with an assignment to C1. The fixture includes an active grade in each course, a grade-free enrollment and a third course. Write-denial tests use a valid CSRF token unless testing the token control itself.
+
+| ID | Preconditions | Actor / role | Request or action | Expected result |
+|---|---|---|---|---|
+| T01 | Enabled account | S1 / Student | Submit correct credentials, GET profile | Sign-in succeeds, Student role and success audit |
+| T02 | Enabled account | S1 / Student | Submit incorrect password | HTTP 400, generic message, no authentication |
+| T03 | Disabled account | Disabled account | Correct credentials | HTTP 400, generic message, no authentication |
+| T04 | Authenticated server session | S1 / Student | POST logout, inspect prior session row and GET profile | Session row removed and protected view redirects |
+| T05 | Two new accounts | Test setup | Verify saved credential representation | Salted Argon2id, verifies through Django, hashes differ |
+| T06 | S1 owns a grade | S1 / Student | GET own enrollment page | HTTP 200, includes own grade only |
+| T07 | S2 owns a different record | S1 / Student | GET S2 grade detail | HTTP 404, no disclosure, audit denial |
+| T08 | S1 signed in | S1 / Student | POST score to grade edit | HTTP 403, stored grade unchanged, audit denial |
+| T09 | L1 assigned C1 | L1 / Lecturer | GET C1 and C2 rosters | C1 HTTP 200 with its enrollment roster, C2 HTTP 404 |
+| T10 | Existing C1 grade | L1 / Lecturer | POST valid grade | HTTP 302, score and updater persisted, success event |
+| T11 | Existing C2 grade | L1 / Lecturer | POST score to C2 grade | HTTP 404, grade unchanged and denial recorded |
+| T12 | Unused S1/C3 pair | R1 / Registrar | Submit enrollment form | HTTP 302 and active enrollment persisted |
+| T13 | Existing grade | R1 / Registrar | POST score to grade edit | HTTP 403 and grade unchanged |
+| T14 | Audit rows exist | A1 / Auditor | GET audit and policy views | HTTP 200, safe event fields and no audit write form |
+| T15 | Existing student | A1 / Auditor | POST changed student data | HTTP 403 and student unchanged |
+| T16 | Second account exists | ADM / Administrator | Assign role to another account | HTTP 302, membership and event persisted |
+| T17 | ADM has one role | ADM / Administrator | GET registrar grade and student lists | HTTP 403 and no academic disclosure |
+| T18 | Literal username with an apostrophe | Anonymous | Submit quoted text through login | HTTP 400, generic error, no DB change or authentication |
+| T19 | Own contact field | S1 / Student | Save harmless HTML-shaped text and reload in a browser | Stored value displays literally, no introduced element, CSP header present |
+| T20 | Authenticated and valid CSRF | S1 / Student | POST role-prohibited grade change | Denial persisted with UTC, actor, target, role and reason |
+| T21 | Assigned active grade | L1 / Lecturer, test DB | Submit invalid scores and check DB range constraint | Bad inputs return HTTP 400 and DB rejects out-of-range score |
+| T22 | Live PostgreSQL runtime identity | urs_app | Insert/read audit row and inspect audit grants | Row readable, UPDATE, DELETE and TRUNCATE absent |
+| T23 | ADM and L1 roles on M1 | M1 / dual role | Select each active role and run role-scoped operations | Only chosen role is permitted and C2 grades stay out of scope |
+| T24 | L1 session is open | ADM and L1 | Remove membership, then GET lecturer page | Next request returns HTTP 403 |
+| T25 | Assigned grade | L1 / Lecturer | POST without CSRF, then with valid token | First HTTP 403 and no change, second succeeds |
+| T26 | S1 session is open | ADM and S1 | Disable S1, then GET profile and retry login | Existing session redirected and sign-in rejected |
+| T27 | ADM is signed in | ADM / Administrator | Try self-assignment and self-disable | HTTP 403 and account/membership unchanged |
+| T28 | Unassigned or withdrawn enrollment | L1 / Lecturer | POST new grade | HTTP 404, no new record and existing grade unchanged |
+| T29 | Own contact form | S1 / Student | Include unauthorized account/program fields | HTTP 400 and protected fields unchanged |
+| T30 | Enabled, disabled and missing identities | Anonymous | Compare three failure conditions | Same status and generic message without username echoes |
+| T31 | Signed-in administrator | ADM / Administrator | Create account, assign/remove role, disable, sign out | All lifecycle event types recorded |
+| T32 | DEBUG=False | L1 / Lecturer | Request missing route, invalid form and simulated internal error | Safe HTTP 404, 400 and 500 body |
+| T33 | Live PostgreSQL runtime identity | urs_app | Inspect role properties, owner, schema and column grants | Runtime has scoped grants and no owner, schema or role administration |
+| T34 | Unique synthetic secrets | L1 / Lecturer | Sign in, save grade and sign out; inspect rows | Password/session identifiers absent |
+| T35 | Grade-free C1 enrollment | L1 and R1 | Create grade and view registrar register | Grade and event persisted, registrar can read |
+| T36 | Existing audit rows | S1 and A1 | Student GET, Auditor POST on log route | HTTP 403/405 and prior audit rows unchanged |
+| T37 | Two different students | S1 / Student | Change own contact and submit against S2 | Own update allowed; S2 gets HTTP 404 and is unchanged |
+| T38 | Anonymous session already exists | S1 / Student | Sign in and GET logout | Prior session row removed and GET sign-out unsupported |
+| T39 | Simulated audit storage error | L1 / Lecturer | Submit a valid grade change while audit fails | Generic HTTP 500 and original score retained |
+| T40 | S1 has only Student role | S1 / Student | Evaluate unknown action and select unassigned role | Default deny and current role retained |
+| T41 | Eligible account without a profile | R1 / Registrar | Create profile and change academic program | Selector excludes ineligible account, validated link and edit persist |
+| T42 | Active enrollment with grade | R1, L1, S1 | Withdraw enrollment, attempt grade change, read student history | Grade write denied, withdrawn status and previous score visible |
+| T43 | Existing audit rows | A1 / Auditor | Filter by event/result, submit invalid filter | Valid filtered response and HTTP 400 for invalid filter |
+
+T04 verifies deletion in the server store instead of resubmitting a session token. T18 checks a quoted literal through the authentication query. T19 checks literal HTML rendering and CSP in Microsoft Edge or Chromium. The assignment's literal injection-string and executable script inputs were not exercised. T22 and T33 use PostgreSQL privilege metadata to verify disallowed operations.

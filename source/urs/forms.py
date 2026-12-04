@@ -1,0 +1,112 @@
+from decimal import Decimal
+
+from django import forms
+from django.contrib.auth import password_validation
+from django.core.validators import RegexValidator
+
+from .models import Enrollment, EnrollmentStatus, Event, Membership, Result, Role, Student, User
+
+
+class AllowedFields:
+    def clean(self):
+        cleaned = super().clean()
+        if set(self.data) - self.fields.keys() - {"csrfmiddlewaretoken"}:
+            raise forms.ValidationError("The request contained an unexpected field.")
+        return cleaned
+
+
+class LoginForm(forms.Form):
+    username = forms.CharField(max_length=150, widget=forms.TextInput(
+        attrs={"autocomplete": "username", "autocapitalize": "none"}))
+    password = forms.CharField(max_length=256, strip=False, widget=forms.PasswordInput(
+        attrs={"autocomplete": "current-password"}))
+
+
+class RoleSelectForm(AllowedFields, forms.Form):
+    role = forms.ChoiceField(label="Active role")
+
+    def __init__(self, user_roles, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["role"].choices = [(value, Role(value).label) for value in user_roles]
+
+
+class ContactForm(AllowedFields, forms.ModelForm):
+    class Meta:
+        model = Student
+        fields = ["email", "phone", "address"]
+        widgets = {"address": forms.Textarea(attrs={"rows": 3})}
+
+
+class StudentForm(ContactForm):
+    class Meta(ContactForm.Meta):
+        fields = ["code", "full_name", "program", *ContactForm.Meta.fields]
+
+
+class StudentCreateForm(StudentForm):
+    user = forms.ModelChoiceField(queryset=User.objects.none(), label="Student account")
+
+    class Meta(StudentForm.Meta):
+        fields = ["user", *StudentForm.Meta.fields]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["user"].queryset = User.objects.filter(
+            is_active=True, student__isnull=True,
+            pk__in=Membership.objects.filter(role_id=Role.STUDENT).values("user_id"),
+        ).only("id", "username").order_by("username")
+
+
+class EnrollmentCreateForm(AllowedFields, forms.ModelForm):
+    class Meta:
+        model = Enrollment
+        fields = ["student", "course"]
+
+
+class EnrollmentStatusForm(AllowedFields, forms.Form):
+    status = forms.ChoiceField(choices=EnrollmentStatus)
+
+
+class GradeForm(AllowedFields, forms.Form):
+    score = forms.DecimalField(min_value=Decimal("0"), max_value=Decimal("10"),
+                               max_digits=4, decimal_places=2,
+                               help_text="Enter a value from 0.00 to 10.00.")
+
+
+class AccountForm(AllowedFields, forms.Form):
+    username = forms.CharField(max_length=150, validators=[
+        RegexValidator(r"^[a-zA-Z0-9_.-]+$", "Use letters, numbers, dots, hyphens or underscores."),
+    ])
+    password = forms.CharField(max_length=256, strip=False,
+                               widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
+                               help_text="Use at least 12 characters.")
+
+    def clean_username(self):
+        username = self.cleaned_data["username"].lower()
+        if User.objects.filter(username=username).exists():
+            raise forms.ValidationError("This username is already in use.")
+        return username
+
+    def clean(self):
+        cleaned = super().clean()
+        if "password" in cleaned and "username" in cleaned:
+            try:
+                password_validation.validate_password(cleaned["password"],
+                                                      User(username=cleaned["username"]))
+            except forms.ValidationError as exc:
+                self.add_error("password", exc)
+        return cleaned
+
+
+class MembershipForm(AllowedFields, forms.Form):
+    role = forms.ChoiceField(choices=Role)
+    operation = forms.ChoiceField(choices=[("add", "Assign"), ("remove", "Remove")])
+
+
+class ConfirmForm(AllowedFields, forms.Form):
+    pass
+
+
+class AuditFilter(forms.Form):
+    event = forms.ChoiceField(choices=[("", "All events"), *Event.choices], required=False)
+    result = forms.ChoiceField(choices=[("", "All results"), *Result.choices], required=False)
+    date = forms.DateField(required=False, widget=forms.DateInput(attrs={"type": "date"}))

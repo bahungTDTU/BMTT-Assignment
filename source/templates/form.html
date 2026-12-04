@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block main %}
+<a class="back" href="{% url 'dashboard' %}">← Workspace</a>
+<h1>{{ title }}</h1>
+{% if detail %}<p class="muted">{{ detail }}</p>{% endif %}
+{% if show_form %}
+<form method="post" class="panel edit-form">{% csrf_token %}{{ form.as_div }}
+  <button class="button">{{ submit }}</button>
+</form>
+{% endif %}
+{% endblock %}

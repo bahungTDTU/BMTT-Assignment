@@ -1,0 +1,78 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: urs
+      POSTGRES_USER: urs_owner
+      POSTGRES_PASSWORD: ${URS_OWNER_PASSWORD:?Set URS_OWNER_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "urs_owner", "-d", "urs"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - urs-data:/var/lib/postgresql/data
+  setup:
+    build:
+      context: .
+      target: app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      URS_SECRET_KEY: ${URS_SECRET_KEY:?Set URS_SECRET_KEY in .env}
+      URS_DB_HOST: db
+      URS_DB_USER: urs_owner
+      URS_DB_PASSWORD: ${URS_OWNER_PASSWORD:?Set URS_OWNER_PASSWORD in .env}
+      URS_APP_PASSWORD: ${URS_APP_PASSWORD:?Set URS_APP_PASSWORD in .env}
+      URS_DEMO_PASSWORD: ${URS_DEMO_PASSWORD:?Set URS_DEMO_PASSWORD in .env}
+    command: ["python", "source/manage.py", "setup_urs", "--demo"]
+  web:
+    build:
+      context: .
+      target: app
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    environment:
+      URS_SECRET_KEY: ${URS_SECRET_KEY:?Set URS_SECRET_KEY in .env}
+      URS_DB_HOST: db
+      URS_DB_USER: urs_app
+      URS_DB_PASSWORD: ${URS_APP_PASSWORD:?Set URS_APP_PASSWORD in .env}
+      URS_LOCAL_HTTP: "1"
+    ports:
+      - "127.0.0.1:${URS_PORT:-8000}:8000"
+    command: ["python", "source/manage.py", "runserver", "0.0.0.0:8000", "--noreload"]
+  db-test:
+    profiles: [test]
+    image: postgres:16
+    environment:
+      POSTGRES_DB: urs_test_control
+      POSTGRES_USER: urs_owner
+      POSTGRES_PASSWORD: ${URS_OWNER_PASSWORD:?Set URS_OWNER_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "urs_owner", "-d", "urs_test_control"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    tmpfs:
+      - /var/lib/postgresql/data
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      target: tests
+    depends_on:
+      db-test:
+        condition: service_healthy
+    environment:
+      URS_SECRET_KEY: ${URS_SECRET_KEY:?Set URS_SECRET_KEY in .env}
+      URS_DB_HOST: db-test
+      URS_DB_NAME: urs_test_control
+      URS_DB_USER: urs_owner
+      URS_DB_PASSWORD: ${URS_OWNER_PASSWORD:?Set URS_OWNER_PASSWORD in .env}
+      URS_APP_PASSWORD: ${URS_APP_PASSWORD:?Set URS_APP_PASSWORD in .env}
+      URS_LOCAL_HTTP: "1"
+    command: ["python", "-m", "pytest", "-v"]
+volumes:
+  urs-data:

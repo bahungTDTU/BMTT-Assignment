@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Access-control configuration{% endblock %}
+{% block main %}
+<a class="back" href="{% url 'dashboard' %}">← Workspace</a>
+<h1>Access-control configuration</h1>
+<p class="muted">Access requires an explicit permission from the active role. Academic permissions are limited by record ownership or course assignment where applicable.</p>
+<div class="policy-grid">
+  {% for role, actions in definitions %}
+  <section class="panel"><h2>{{ role }}</h2>
+    <ul>{% for action in actions %}<li>{{ action }}</li>{% endfor %}</ul>
+  </section>
+  {% endfor %}
+</div>
+<h2>Role memberships</h2>
+<div class="table-wrap" role="region" aria-label="Role memberships" tabindex="0">
+  <table aria-label="Role memberships"><thead><tr><th scope="col">Username</th><th scope="col">Role</th></tr></thead>
+  <tbody>{% for item in page.object_list %}<tr><td>{{ item.user.username }}</td><td>{{ item.role.get_code_display }}</td></tr>
+  {% empty %}<tr><td colspan="2">No memberships.</td></tr>{% endfor %}</tbody></table>
+</div>
+{% include "pagination.html" %}
+{% endblock %}

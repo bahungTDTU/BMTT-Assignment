@@ -1,0 +1,21 @@
+-- Run as the database owner after the Django migrations. Runtime connects as urs_app.
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC, urs_app;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM PUBLIC, urs_app;
+GRANT USAGE ON SCHEMA public TO urs_app;
+
+GRANT SELECT ON urs_user TO urs_app;
+GRANT INSERT ON urs_user TO urs_app;
+GRANT UPDATE (password, last_login, is_active) ON urs_user TO urs_app;
+GRANT SELECT ON urs_roledefinition, urs_course, urs_teaching TO urs_app;
+GRANT SELECT, INSERT, DELETE ON urs_membership TO urs_app;
+GRANT SELECT, INSERT ON urs_student, urs_enrollment, urs_grade TO urs_app;
+GRANT UPDATE (code, full_name, program, email, phone, address) ON urs_student TO urs_app;
+GRANT UPDATE (status) ON urs_enrollment TO urs_app;
+GRANT UPDATE (score, updated_by_id, updated_at) ON urs_grade TO urs_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON django_session TO urs_app;
+GRANT SELECT ON django_migrations TO urs_app;
+GRANT SELECT, INSERT ON urs_audit TO urs_app;
+
+GRANT USAGE ON SEQUENCE urs_user_id_seq, urs_membership_id_seq, urs_student_id_seq,
+    urs_enrollment_id_seq, urs_grade_id_seq, urs_audit_id_seq TO urs_app;

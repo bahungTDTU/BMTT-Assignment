@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph Client["Untrusted client"]
+    Browser["Browser · five application roles"]
+  end
+  subgraph Web["Web trust boundary"]
+    Identity["Django auth · CSRF · session"]
+    Policy["Active role · permission · scope"]
+    Changes["Record and account transactions"]
+    Logging["Typed audit service"]
+  end
+  subgraph DB["PostgreSQL trust boundary"]
+    Session[("Session rows")]
+    Records[("Accounts · roles · academic records")]
+    Audit[("Audit history")]
+  end
+  Browser -->|"Credentials, opaque cookie, form data"| Identity
+  Identity -->|"Actor and active role"| Policy
+  Identity <-->|"Session identifier and state"| Session
+  Policy -->|"Authorized, scoped operation"| Changes
+  Changes <-->|"Scoped query or validated change"| Records
+  Policy -->|"Reason and target after rejection"| Logging
+  Changes -->|"Success after a sensitive change"| Logging
+  Logging -->|"Append using urs_app"| Audit
+  Audit -->|"Auditor read through policy"| Policy
+  Setup["Trusted operator · urs_owner"] -.->|"Migrate, seed and apply grants"| DB
+  Web -->|"Scoped HTML or generic error"| Browser

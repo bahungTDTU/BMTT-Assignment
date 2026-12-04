@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block main %}
+<a class="back" href="{% url 'dashboard' %}">← Workspace</a>
+<h1>My profile</h1>
+{% if student %}
+<div class="panel profile">
+  <h2>{{ student.full_name }}</h2>
+  <dl>
+    <dt>Student ID</dt><dd>{{ student.code }}</dd>
+    <dt>Program</dt><dd>{{ student.program }}</dd>
+    <dt>Email</dt><dd>{{ student.email|default:"—" }}</dd>
+    <dt>Phone</dt><dd>{{ student.phone|default:"—" }}</dd>
+    <dt>Address</dt><dd data-field="address">{{ student.address|default:"—" }}</dd>
+  </dl>
+  <a class="button" href="{% url 'contact' student.pk %}">Update contact information</a>
+</div>
+{% else %}
+<p class="muted">A registrar has yet to link a student record to your account.</p>
+{% endif %}
+{% endblock %}

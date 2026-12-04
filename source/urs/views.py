@@ -1,13 +1,13 @@
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
-from django.db.models import Prefetch
+from django.db.models import Prefetch, Q
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST
 
-from . import forms, policy
+from . import forms, login_throttle, policy
 from .http import Denial, account_state, audit, error, protected, scoped
 from .models import Audit, Enrollment, EnrollmentStatus, Event, Grade, Membership, Result, Role, Student, User
 from .policy import Action
@@ -21,14 +21,24 @@ def sign_in(request):
     form = forms.LoginForm(request.POST if request.method == "POST" else None)
     failed = request.method == "POST"
     if failed:
+        username = form.cleaned_data.get("username", "").lower() if form.is_valid() else ""
+        retry_after = login_throttle.retry_after(request, username)
+        if retry_after is not None:
+            audit(request, Event.LOGIN_FAILURE, "session", result=Result.FAILURE,
+                  reason="RATE_LIMITED")
+            response = render(request, "login.html", {"form": forms.LoginForm(), "rate_limited": True},
+                              status=429)
+            response.headers["Retry-After"] = str(retry_after)
+            return response
         user = None
         if form.is_valid():
-            user = authenticate(request, username=form.cleaned_data["username"].lower(),
+            user = authenticate(request, username=username,
                                 password=form.cleaned_data["password"])
         if user is not None:
             with transaction.atomic():
                 current = User.objects.select_for_update().get(pk=user.pk)
-                if current.is_active and current.password == user.password:
+                if (current.is_active and current.password == user.password
+                        and current.auth_epoch == user.auth_epoch):
                     request.user = current
                     options = policy.role_ids(current)
                     request.active_role = options[0] if len(options) == 1 else ""
@@ -53,6 +63,19 @@ def sign_out(request):
         Audit.objects.create(actor_id=actor, event=Event.LOGOUT, target="session",
                              target_id=actor, role=role, result=Result.SUCCESS)
     return redirect("login")
+
+
+@protected(methods=("GET", "POST"), target="user")
+def change_password(request):
+    form = forms.ChangePasswordForm(request.user, request.POST if request.method == "POST" else None)
+    if form.is_valid():
+        user = form.save(commit=False)
+        user.save(update_fields=["password"])
+        update_session_auth_hash(request, user)
+        request.session.save()
+        audit(request, Event.PASSWORD_CHANGED, "user", user.pk)
+        return redirect("dashboard")
+    return edit_page(request, "Change password", form, "Save password")
 
 
 @protected(methods=("GET", "POST"))
@@ -93,7 +116,7 @@ WORKSPACES = {
         ("Access-control configuration", "Read permissions and current role memberships.", "policy"),
     ],
     Role.ADMIN: [
-        ("Accounts and roles", "Create and disable accounts or change their role memberships.", "accounts"),
+        ("Accounts and roles", "Create accounts, change their status and manage role memberships.", "accounts"),
     ],
 }
 
@@ -113,12 +136,26 @@ def edit_page(request, title, form, submit, *, detail="", show_form=True):
 
 def table(request, title, headers, records, row, *, action=None, filters=None, status=200):
     page = Paginator(records, 20).get_page(request.GET.get("page"))
+    rows = [row(obj) for obj in page.object_list]
     query = request.GET.copy()
     query.pop("page", None)
     return render(request, "table.html", {
-        "title": title, "headers": headers, "rows": [row(obj) for obj in page.object_list],
+        "title": title, "headers": headers, "rows": rows, "has_actions": any(actions for _, actions in rows),
         "page": page, "action": action, "filters": filters, "query": query.urlencode(),
     }, status=status)
+
+
+def search(request, records, *fields):
+    form = forms.SearchForm(request.GET)
+    if not form.is_valid():
+        return records.none(), form, 400
+    term = form.cleaned_data["q"]
+    if term:
+        query = Q()
+        for field in fields:
+            query |= Q(**{f"{field}__icontains": term})
+        records = records.filter(query)
+    return records, form, 200
 
 
 def link(label, name, pk=None):
@@ -181,6 +218,7 @@ def assigned_courses(request):
 def roster(request, pk):
     course = scoped(policy.courses(request.user), pk)
     records = enrollment_rows(policy.enrollments(request.user, request.active_role).filter(course=course))
+    records, filters, status = search(request, records, "student__code", "student__full_name")
 
     def row(item):
         actions = []
@@ -189,7 +227,8 @@ def roster(request, pk):
                 link("Record grade", "new_grade", item.pk)]
         return [item.student.code, item.student.full_name, item.get_status_display(), score(item)], actions
 
-    return table(request, str(course), ["Student ID", "Name", "Status", "Grade / 10"], records, row)
+    return table(request, str(course), ["Student ID", "Name", "Status", "Grade / 10"], records, row,
+                 filters=filters, status=status)
 
 
 def grade_page(request, *, enrollment_id=None, grade_id=None):
@@ -241,11 +280,13 @@ def new_grade(request, pk):
 
 @protected(Action.STUDENT_EDIT, target="student")
 def students(request):
+    records, filters, status = search(request, policy.students(request.user, request.active_role),
+                                      "code", "full_name", "program")
     return table(request, "Student records", ["Student ID", "Name", "Program"],
-                 policy.students(request.user, request.active_role),
+                 records,
                  lambda item: ([item.code, item.full_name, item.program],
                                [link("Edit record", "edit_student", item.pk)]),
-                 action=link("Create student record", "create_student"))
+                 action=link("Create student record", "create_student"), filters=filters, status=status)
 
 
 @protected(Action.STUDENT_CREATE, methods=("GET", "POST"), target="student")
@@ -288,10 +329,12 @@ def edit_student(request, pk):
 @protected(Action.ENROLLMENT_MANAGE, target="enrollment")
 def enrollment_list(request):
     records = enrollment_rows(policy.enrollments(request.user, request.active_role))
+    records, filters, status = search(request, records, "student__code", "student__full_name",
+                                      "course__code", "course__title")
     return table(request, "Enrollments", ["Student", "Course", "Status"], records,
                  lambda item: ([item.student, item.course, item.get_status_display()],
                                [link("Change status", "edit_enrollment", item.pk)]),
-                 action=link("Create enrollment", "create_enrollment"))
+                 action=link("Create enrollment", "create_enrollment"), filters=filters, status=status)
 
 
 @protected(Action.ENROLLMENT_MANAGE, methods=("GET", "POST"), target="enrollment")
@@ -333,8 +376,11 @@ def registrar_grades(request):
     records = policy.grades(request.user, request.active_role).select_related(
         "enrollment__student", "enrollment__course").order_by("enrollment__course__code",
                                                              "enrollment__student__code")
+    records, filters, status = search(request, records, "enrollment__student__code",
+                                      "enrollment__student__full_name", "enrollment__course__code")
     return table(request, "Grade register", ["Student", "Course", "Grade / 10"], records,
-                 lambda grade: ([grade.enrollment.student, grade.enrollment.course, grade.score], []))
+                 lambda grade: ([grade.enrollment.student, grade.enrollment.course, grade.score], []),
+                 filters=filters, status=status)
 
 
 @protected(Action.AUDIT, target="audit")
@@ -373,6 +419,7 @@ def accounts(request):
     memberships = Membership.objects.only("user_id", "role_id").order_by("role_id")
     records = User.objects.only("id", "username", "is_active").order_by("username").prefetch_related(
         Prefetch("memberships", queryset=memberships))
+    records, filters, status = search(request, records, "username")
 
     def row(user):
         actions = []
@@ -380,11 +427,13 @@ def accounts(request):
             actions.append(link("Manage roles", "manage_roles", user.pk))
             if user.is_active:
                 actions.append(link("Disable", "disable_account", user.pk))
+            else:
+                actions.append(link("Re-enable", "enable_account", user.pk))
         labels = ", ".join(Role(item.role_id).label for item in user.memberships.all())
         return [user.username, "Enabled" if user.is_active else "Disabled", labels or "—"], actions
 
     return table(request, "Accounts and roles", ["Username", "Status", "Assigned roles"], records,
-                 row, action=link("Create account", "create_account"))
+                 row, action=link("Create account", "create_account"), filters=filters, status=status)
 
 
 @protected(Action.ACCOUNT_CREATE, methods=("GET", "POST"), target="user")
@@ -404,20 +453,32 @@ def create_account(request):
 def other_account(request, pk):
     if pk == request.user.pk:
         raise Denial("SELF_MANAGEMENT_PROHIBITED")
-    return scoped(User.objects.only("id", "username", "is_active"), pk)
+    return scoped(User.objects.only("id", "username", "is_active", "auth_epoch"), pk)
 
 
 @protected(Action.ACCOUNT_DISABLE, methods=("GET", "POST"), target="user")
 def disable_account(request, pk):
+    return set_account_status(request, pk, enable=False)
+
+
+@protected(Action.ACCOUNT_ENABLE, methods=("GET", "POST"), target="user")
+def enable_account(request, pk):
+    return set_account_status(request, pk, enable=True)
+
+
+def set_account_status(request, pk, *, enable):
     user = other_account(request, pk)
     form = forms.ConfirmForm(request.POST if request.method == "POST" else None)
     if form.is_valid():
-        if user.is_active:
-            user.is_active = False
-            user.save(update_fields=["is_active"])
-            audit(request, Event.USER_DISABLED, "user", user.pk)
+        if user.is_active != enable:
+            user.is_active = enable
+            if not enable:
+                user.auth_epoch += 1
+            user.save(update_fields=["is_active", "auth_epoch"])
+            audit(request, Event.USER_ENABLED if enable else Event.USER_DISABLED, "user", user.pk)
         return redirect("accounts")
-    return edit_page(request, "Disable account", form, "Disable account", detail=user.username)
+    label = "Re-enable account" if enable else "Disable account"
+    return edit_page(request, label, form, label, detail=user.username)
 
 
 @protected(Action.ROLE_MANAGE, methods=("GET", "POST"), target="user")

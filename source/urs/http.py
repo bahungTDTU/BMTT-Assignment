@@ -1,8 +1,9 @@
 from functools import wraps
 
-from django.contrib.auth import logout
+from django.contrib.auth import HASH_SESSION_KEY, logout
 from django.db import transaction
 from django.shortcuts import redirect, render
+from django.utils.crypto import constant_time_compare
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
@@ -76,6 +77,10 @@ def account_state(request, lock_user_ids=()):
     if lock_user_ids:
         users = User.objects.filter(pk__in=lock_user_ids).order_by("pk").select_for_update()
         current = next((user for user in list(users) if user.pk == request.user.pk), None)
+        if current is not None and not constant_time_compare(
+            request.session.get(HASH_SESSION_KEY, ""), current.get_session_auth_hash()
+        ):
+            current = None
     else:
         current = request.user
     if current is None or not current.is_authenticated or not current.is_active:

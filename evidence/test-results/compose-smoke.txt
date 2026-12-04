@@ -1,0 +1,20 @@
+ Container urs-release-qa-web-1 Running
+ Container urs-release-qa-db-1 Running
+ Container urs-release-qa-db-1 Waiting
+ Container urs-release-qa-db-1 Healthy
+ Container urs-release-qa-setup-1 Starting
+ Container urs-release-qa-setup-1 Started
+ Container urs-release-qa-setup-1 Waiting
+ Container urs-release-qa-setup-1 Exited
+ Container urs-release-qa-web-1 Waiting
+ Container urs-release-qa-web-1 Healthy
+ Container urs-release-qa-smoke-run-f68323ad0ee7 Creating
+ Container urs-release-qa-smoke-run-f68323ad0ee7 Created
+Administrator provisions a Student account and receives HTTP 403 on the grade register.
+Registrar provisions a profile and enrollment, Lecturer grades it, Registrar reads the grade.
+Student reads their grade, updates contact details and changes their password.
+Withdrawal retains the grade and displays the updated enrollment status.
+Disabling and re-enabling an account invalidates the old session and allows a fresh sign-in.
+Dual-role account switches between separate Lecturer and Administrator workspaces.
+Auditor reads the application event trail through read-only filters.
+Mobile sign-in is visible at 375 px without horizontal overflow.

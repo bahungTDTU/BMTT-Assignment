@@ -13,9 +13,9 @@ The matrix uses the selected role for the current request. A dash is an explicit
 | Read grades | OWN | ASSIGNED | All | — | — |
 | Create or update grades | — | ASSIGNED, active enrollment | — | — | — |
 | Read audit history / access-control configuration | — | — | — | Read only | — |
-| List, create, disable accounts | — | — | — | — | All accounts, except self-disable |
+| List, create, disable or re-enable accounts | — | — | — | — | All accounts, except self status changes |
 | Assign or remove roles | — | — | — | — | Other accounts only |
 | Hard-delete academic records or accounts | — | — | — | — | — |
 | Edit courses, teaching assignments, policy or audit rows | — | — | — | — | — |
 
-All enabled accounts may log in, sign out and select a currently assigned role. The web application appends security events internally. Registrar creation can read usernames only for enabled Student accounts without profiles.
+All enabled accounts may log in, sign out, change their own password and select a currently assigned role. The web application appends security events internally. Registrar creation can read usernames only for enabled Student accounts without profiles.

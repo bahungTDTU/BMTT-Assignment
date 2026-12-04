@@ -18,6 +18,7 @@ class Action(StrEnum):
     ACCOUNT_READ = "Read user accounts"
     ACCOUNT_CREATE = "Create user accounts"
     ACCOUNT_DISABLE = "Disable user accounts"
+    ACCOUNT_ENABLE = "Re-enable user accounts"
     ROLE_MANAGE = "Manage account roles"
 
 
@@ -28,7 +29,7 @@ PERMISSIONS = {
                               Action.ENROLLMENTS, Action.ENROLLMENT_MANAGE, Action.GRADE_READ}),
     Role.AUDITOR: frozenset({Action.AUDIT, Action.POLICY}),
     Role.ADMIN: frozenset({Action.ACCOUNT_READ, Action.ACCOUNT_CREATE, Action.ACCOUNT_DISABLE,
-                           Action.ROLE_MANAGE}),
+                           Action.ACCOUNT_ENABLE, Action.ROLE_MANAGE}),
 }
 
 

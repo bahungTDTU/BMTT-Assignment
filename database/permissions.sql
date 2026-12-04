@@ -6,7 +6,7 @@ GRANT USAGE ON SCHEMA public TO urs_app;
 
 GRANT SELECT ON urs_user TO urs_app;
 GRANT INSERT ON urs_user TO urs_app;
-GRANT UPDATE (password, last_login, is_active) ON urs_user TO urs_app;
+GRANT UPDATE (password, last_login, is_active, auth_epoch) ON urs_user TO urs_app;
 GRANT SELECT ON urs_roledefinition, urs_course, urs_teaching TO urs_app;
 GRANT SELECT, INSERT, DELETE ON urs_membership TO urs_app;
 GRANT SELECT, INSERT ON urs_student, urs_enrollment, urs_grade TO urs_app;
@@ -15,6 +15,8 @@ GRANT UPDATE (status) ON urs_enrollment TO urs_app;
 GRANT UPDATE (score, updated_by_id, updated_at) ON urs_grade TO urs_app;
 GRANT SELECT, INSERT, UPDATE, DELETE ON django_session TO urs_app;
 GRANT SELECT ON django_migrations TO urs_app;
+GRANT SELECT, INSERT ON urs_loginattemptwindow TO urs_app;
+GRANT UPDATE (attempts) ON urs_loginattemptwindow TO urs_app;
 GRANT SELECT, INSERT ON urs_audit TO urs_app;
 
 GRANT USAGE ON SEQUENCE urs_user_id_seq, urs_membership_id_seq, urs_student_id_seq,

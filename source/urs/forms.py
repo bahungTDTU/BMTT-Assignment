@@ -2,7 +2,8 @@ from decimal import Decimal
 
 from django import forms
 from django.contrib.auth import password_validation
-from django.core.validators import RegexValidator
+from django.contrib.auth.forms import PasswordChangeForm
+from django.core.validators import MaxLengthValidator, RegexValidator
 
 from .models import Enrollment, EnrollmentStatus, Event, Membership, Result, Role, Student, User
 
@@ -20,6 +21,20 @@ class LoginForm(forms.Form):
         attrs={"autocomplete": "username", "autocapitalize": "none"}))
     password = forms.CharField(max_length=256, strip=False, widget=forms.PasswordInput(
         attrs={"autocomplete": "current-password"}))
+
+
+class ChangePasswordForm(AllowedFields, PasswordChangeForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.validators.append(MaxLengthValidator(256))
+            field.widget.attrs["maxlength"] = 256
+
+    def clean(self):
+        cleaned = super().clean()
+        if cleaned.get("new_password1") and cleaned.get("new_password1") == cleaned.get("old_password"):
+            self.add_error("new_password1", "Choose a password different from your current password.")
+        return cleaned
 
 
 class RoleSelectForm(AllowedFields, forms.Form):
@@ -110,3 +125,7 @@ class AuditFilter(forms.Form):
     event = forms.ChoiceField(choices=[("", "All events"), *Event.choices], required=False)
     result = forms.ChoiceField(choices=[("", "All results"), *Result.choices], required=False)
     date = forms.DateField(required=False, widget=forms.DateInput(attrs={"type": "date"}))
+
+
+class SearchForm(forms.Form):
+    q = forms.CharField(label="Search", required=False, max_length=80)

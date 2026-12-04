@@ -21,6 +21,7 @@ urlpatterns = [
     path("login/", views.sign_in, name="login"),
     path("logout/", views.sign_out, name="logout"),
     path("roles/select/", views.select_role, name="select_role"),
+    path("account/password/", views.change_password, name="change_password"),
     path("student/profile/", views.my_profile, name="my_profile"),
     path("student/profile/<record:pk>/contact/", views.contact, name="contact"),
     path("student/enrollments/", views.my_enrollments, name="my_enrollments"),
@@ -41,6 +42,7 @@ urlpatterns = [
     path("accounts/users/", views.accounts, name="accounts"),
     path("accounts/users/new/", views.create_account, name="create_account"),
     path("accounts/users/<record:pk>/disable/", views.disable_account, name="disable_account"),
+    path("accounts/users/<record:pk>/enable/", views.enable_account, name="enable_account"),
     path("accounts/users/<record:pk>/roles/", views.manage_roles, name="manage_roles"),
 ]
 

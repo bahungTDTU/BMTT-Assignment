@@ -40,8 +40,14 @@ services:
       URS_DB_USER: urs_app
       URS_DB_PASSWORD: ${URS_APP_PASSWORD:?Set URS_APP_PASSWORD in .env}
       URS_LOCAL_HTTP: "1"
+      URS_ALLOWED_HOSTS: 127.0.0.1,localhost,web
     ports:
       - "127.0.0.1:${URS_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/login/', timeout=3)"]
+      interval: 4s
+      timeout: 5s
+      retries: 15
     command: ["python", "source/manage.py", "runserver", "0.0.0.0:8000", "--noreload"]
   db-test:
     profiles: [test]
@@ -73,6 +79,18 @@ services:
       URS_DB_PASSWORD: ${URS_OWNER_PASSWORD:?Set URS_OWNER_PASSWORD in .env}
       URS_APP_PASSWORD: ${URS_APP_PASSWORD:?Set URS_APP_PASSWORD in .env}
       URS_LOCAL_HTTP: "1"
-    command: ["python", "-m", "pytest", "-v"]
+    command: ["python", "-m", "pytest", "-v", "-o", "cache_dir=/tmp/urs-pytest-cache"]
+  smoke:
+    profiles: [test]
+    build:
+      context: .
+      target: tests
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      URS_DEMO_PASSWORD: ${URS_DEMO_PASSWORD:?Set URS_DEMO_PASSWORD in .env}
+      URS_SMOKE_URL: http://web:8000
+    command: ["python", "scripts/smoke_demo.py"]
 volumes:
   urs-data:

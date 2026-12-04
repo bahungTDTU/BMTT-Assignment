@@ -1,0 +1,32 @@
+name: URS verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: urs-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Generate configuration for the ephemeral stack
+        run: python3 scripts/new_demo_env.py
+      - name: Run security and integration tests
+        run: docker compose -p urs-ci --profile test run --build --rm tests
+      - name: Run all-role browser acceptance flow
+        run: docker compose -p urs-ci --profile test run --build --rm smoke
+      - name: Stop the ephemeral stack
+        if: always()
+        run: docker compose -p urs-ci --profile test down --volumes

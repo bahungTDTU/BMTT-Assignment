@@ -4,12 +4,11 @@ This Information Security group project implements a university records portal w
 
 ## Run the demo
 
-Install Docker with Compose v2. Copy `.env.example` to a local `.env` and set the four empty values. Use independent generated values for the Django secret, the owner password and the runtime password. The runtime database password must have at least 16 characters. Pick a separate, strong synthetic demo password of at least 12 characters.
+Install Docker with Compose v2 and Python 3.12. Generate four independent local secrets with the provided command. To supply your own values, copy `.env.example` to `.env`. The runtime database password must have at least 16 characters, and the synthetic demo password must satisfy Django's validators.
 
 ```powershell
-Copy-Item .env.example .env
-# Fill in the four empty values in .env before running Compose.
-docker compose up --build -d web
+python scripts/new_demo_env.py
+docker compose up --build --wait web
 docker compose logs setup
 ```
 
@@ -27,11 +26,22 @@ Compose starts PostgreSQL, runs the trusted setup job, and starts the web proces
 
 Enabled demo accounts initially use the password you set in `URS_DEMO_PASSWORD`. The setup job seeds a fresh database once. Subsequent runs apply migrations and grants and preserve changes to existing accounts and records.
 
+Users can change their own passwords from the account navigation. Administrators can disable and re-enable other accounts. Disabling an account invalidates earlier sessions even if it is later re-enabled. Registrar and administrator lists and lecturer rosters have searchable tables.
+
 ### Run the tests
 
 ```sh
 docker compose --profile test run --build --rm tests
 ```
+
+Run the separate browser acceptance flow in a disposable Compose project. It creates a synthetic account, profile, enrollment and grade, then exercises that record through all five roles and uses audit events to confirm the changes.
+
+```sh
+python scripts/new_demo_env.py .env.qa --port 8001
+docker compose -p urs-qa --env-file .env.qa --profile test run --build --rm smoke
+```
+
+The [GitHub verification workflow](.github/workflows/verification.yml) runs both suites. The browser acceptance flow uses the normal web service and its runtime database privileges.
 
 The test service uses a separate temporary PostgreSQL service. Pytest creates and deletes the Django test database there. To use local Python 3.12 and PostgreSQL 16 instead, install `tests/requirements.txt` in a virtual environment and install Chromium with `python -m playwright install chromium`. Set `URS_DB_NAME=urs_test_control`, supply credentials for the trusted `urs_owner` role on an isolated PostgreSQL cluster, set `URS_APP_PASSWORD`, `URS_SECRET_KEY`, and `URS_LOCAL_HTTP=1`, then run `python -m pytest -v` from the repository root. The DB checks expect the test database name to start with `test_urs_test_control`. Microsoft Edge can be selected with `URS_BROWSER_CHANNEL=msedge`.
 
@@ -55,7 +65,17 @@ python source/manage.py runserver 127.0.0.1:8000 --noreload
 | `URS_LOCAL_HTTP=1` | Permits non-Secure cookies for the loopback demo |
 | `URS_ALLOWED_HOSTS` | Comma-separated approved hostnames. Defaults to `127.0.0.1,localhost` |
 
-For an empty setup without synthetic data, omit `--demo` and set `URS_BOOTSTRAP_USER` and `URS_BOOTSTRAP_PASSWORD`. Provision course inventory and lecturer assignments through trusted setup. Keep owner credentials out of the web process. For setup failures, read `docker compose logs db setup` and verify that `.env` values match the initialized database. Container configuration and Windows native validation are documented in the evidence index.
+For an empty setup without synthetic data, omit `--demo` and set `URS_BOOTSTRAP_USER` and `URS_BOOTSTRAP_PASSWORD`. Keep owner credentials out of the web process. For setup failures, read `docker compose logs db setup` and verify that `.env` values match the initialized database. Container configuration and Windows native validation are documented in the evidence index.
+
+Use the trusted setup account to maintain course and teaching assignments. The lecturer must already have an enabled Lecturer membership.
+
+```sh
+docker compose run --rm setup python source/manage.py manage_catalog course SE305 "Secure Engineering"
+docker compose run --rm setup python source/manage.py manage_catalog assign SE305 lecturer01
+docker compose run --rm setup python source/manage.py manage_catalog unassign SE305 lecturer01
+```
+
+An operator can remove expired login quota rows and sessions with `docker compose run --rm setup python source/manage.py prune_auth_state`. In a persistent environment, schedule that maintenance under the trusted setup identity.
 
 ## Submission map
 

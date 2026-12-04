@@ -63,3 +63,13 @@ def test_T33_runtime_is_not_owner_or_schema_creator(runtime_connection):
                        "has_column_privilege('urs_grade', 'score', 'UPDATE'), "
                        "has_table_privilege('urs_course', 'INSERT')")
         assert cursor.fetchone() == (False, False, True, False)
+
+
+def test_T52_runtime_quota_and_account_epoch_grants_are_scoped(runtime_connection):
+    with runtime_connection.cursor() as cursor:
+        cursor.execute("SELECT has_table_privilege('urs_loginattemptwindow', 'INSERT'), "
+                       "has_column_privilege('urs_loginattemptwindow', 'attempts', 'UPDATE'), "
+                       "has_column_privilege('urs_loginattemptwindow', 'expires_at', 'UPDATE'), "
+                       "has_table_privilege('urs_loginattemptwindow', 'DELETE'), "
+                       "has_column_privilege('urs_user', 'auth_epoch', 'UPDATE')")
+        assert cursor.fetchone() == (True, True, False, False, True)

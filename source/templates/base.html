@@ -16,6 +16,7 @@
       <nav class="account-nav" aria-label="Account">
         <span class="identity">{{ user.username }}{% if request.role_label %}<small>{{ request.role_label }}</small>{% endif %}</span>
         <a href="{% url 'select_role' %}">Change role</a>
+        <a href="{% url 'change_password' %}">Change password</a>
         <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="quiet">Sign out</button></form>
       </nav>
     {% endif %}

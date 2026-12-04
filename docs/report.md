@@ -17,6 +17,8 @@ The University Records System stores account identities, student profiles, cours
 
 The application uses Python 3.12, Django 5.2 server-rendered pages and PostgreSQL 16. A PostgreSQL principal dedicated to the web process has a narrower set of grants than the trusted setup principal. The demo uses synthetic identities and binds to loopback.
 
+The release also includes searchable worklists, a self-service password change, administrator disable/re-enable, sign-in attempt limits and a trusted tool for maintaining courses and teaching assignments.
+
 ## Objectives
 
 - Enforce separation of duties and record-level policy on the server.
@@ -36,7 +38,7 @@ The main trust boundaries are the browser-to-application boundary, the applicati
 
 One account can have one profile and multiple role-membership rows. A teaching assignment joins a lecturer to a course. An enrollment joins an existing profile with a course and may have one grade. Audit events reference an actor when known, with a target type and numeric identifier plus event, result, reason and UTC time.
 
-The deployment process creates schema and fixtures using the trusted identity. The web process receives runtime credentials only. Course inventory and teaching assignments are read by the web connection and provisioned through trusted setup.
+The deployment process creates schema and fixtures using the trusted identity. The web process receives runtime credentials only. The trusted catalog command maintains course inventory and teaching assignments. The web connection reads those records and applies them as part of its authorization scope.
 
 ---
 
@@ -46,7 +48,7 @@ The assets are passwords and hashes, session identifiers, role and account state
 
 | Threat and entry point | Potential impact | Implemented control |
 |---|---|---|
-| Account compromise at sign-in | Stolen credentials permit access in that account's scope | Argon2id, generic errors, bounded sessions and disabled-account checks |
+| Account compromise at sign-in | Stolen credentials permit access in that account's scope | Argon2id, generic errors, bounded sessions, disabled-account checks and fixed-window request limits |
 | Privilege escalation via a role or form | Unintended academic or account-management rights | Named permissions, one active role, membership recheck and explicit fields |
 | Insecure direct object references | Another student's private records or grades may be exposed | Ownership or teaching-assignment predicates before page output or mutation |
 | SQL injection in form or filter values | Unsafely composed queries could disclose or alter records | Django ORM, bound values and separate database grants |
@@ -76,7 +78,7 @@ OWN uses the stored account-to-profile relation. ASSIGNED uses the teaching assi
 | Read grades | OWN | ASSIGNED | All | — | — |
 | Write grade | — | ASSIGNED + active | — | — | — |
 | Read logs / policy | — | — | — | Read only | — |
-| Manage accounts / roles | — | — | — | — | Subject to self-management guard |
+| Create, disable, re-enable and manage roles | — | — | — | — | Subject to self-management guard |
 | Hard-delete records or edit logs, courses, assignments or policy | — | — | — | — | — |
 
 ## Policy explanation
@@ -95,6 +97,8 @@ OWN uses the stored account-to-profile relation. ASSIGNED uses the teaching assi
 
 Django verifies username and password with Argon2id as the preferred hasher. Failure responses are generic for unknown, disabled and incorrect-password cases. A successful login rotates the session key. Logout removes the server session. Session expiration is 30 minutes. Role selection runs through a CSRF-protected POST and revalidates membership.
 
+Sign-in limits are eight attempts per source and username and 48 total attempts per source in a five-minute window. A blocked request receives a generic 429 and Retry-After. Disabling an account changes its session validity counter, so re-enabling it preserves revocation of previous sessions. Changing a password keeps the current session through a key rotation and invalidates other sessions.
+
 Forms validate range, precision, type, size and explicit fields. Template escaping treats user-entered contact data as text. The application serves generic errors, refuses invalid CSRF tokens and limits client-side resources through CSP. Secrets are read from local environment values.
 
 ## Database privileges and integrity
@@ -109,7 +113,7 @@ PostgreSQL constrains grades to 0.00–10.00, keeps one enrollment per student/c
 
 ## Audit transactions
 
-Successful login, failed login, sign-out, account changes, role assignment/removal, successful grade changes and important denials are logged. Each row has UTC time, actor where known, target, type, result and controlled reason metadata. Successful sensitive writes commit with their events. A denied write rolls back before its denial event is appended. Tests verify that a failed audit insert rolls back the corresponding grade change.
+Successful and failed sign-in, sign-out, password and account changes, role assignment/removal, successful grade changes and important denials are logged. Each row has UTC time, actor where known, target, type, result and controlled reason metadata. Successful sensitive writes commit with their events. A denied write rolls back before its denial event is appended. Tests verify that a failed audit insert rolls back the corresponding grade change.
 
 ---
 
@@ -117,18 +121,18 @@ Successful login, failed login, sign-out, account changes, role assignment/remov
 
 [[results]]
 
-Testing used Django's HTTP client with CSRF checks on state-changing authorization cases, Playwright with Edge for the stored-text browser check, a disposable PostgreSQL 16.14 database and a separate runtime identity for database grants. Fixtures distinguish student ownership, assigned courses, open and withdrawn enrollments, role membership and disabled accounts.
+Testing used Django's HTTP client with CSRF checks, Playwright for stored-text rendering, a disposable PostgreSQL test database and a separate runtime identity for privilege checks. The separate browser acceptance flow starts from a new student account and progresses through Administrator, Registrar, Lecturer, Student and Security Auditor views against the regular web service.
 
 | Area | Representative outcomes |
 |---|---|
-| Authentication | Correct login works. Invalid and disabled logins use the same message. Logout deletes the backing session row. Saved hashes are salted Argon2id. |
+| Authentication | Invalid and disabled logins use the same message. Logout deletes the server session. Password rotation, disable/re-enable and login quotas have dedicated checks. |
 | Authorization | Student ownership and lecturer scope are enforced. Registrar and Auditor are blocked from forbidden writes. Dual roles do not combine. |
 | Validation and rendering | Invalid scores fail both form and database checks. A quoted literal is treated as username data. Browser rendering preserves benign markup as literal text. |
 | Audit and database | Required events persist, denied scores stay unchanged, and runtime grants are restricted. Audit logs exclude passwords and sessions. |
 
 T18 and T19 cover defensive input variants. The assignment's literal injection-string and executable script inputs were not run. T04 verifies the deleted session row and protected access after logout without resubmitting a session token. PostgreSQL privilege metadata establishes the absent audit mutation grants.
 
-The evidence directory includes console and JUnit output, redacted password samples, runtime grants and genuine browser captures. The per-case result sheet and test plan are in `docs/test-results.md` and `docs/test-plan.md`. Docker Compose configuration validation passed. The local Docker daemon was unavailable for a container run.
+The evidence directory includes the console, JUnit output, redacted password samples, runtime grants and browser captures. The per-case result sheet and test plan are in `docs/test-results.md` and `docs/test-plan.md`. The evidence index records the native and container checks separately.
 
 ---
 
@@ -139,7 +143,7 @@ Risk rates combine likelihood and impact under a typical institutional deploymen
 | Remaining limitation | Likelihood / Impact / Risk | Improvement and status |
 |---|---|---|
 | No MFA for privileged accounts | Medium / High / High | Add phishing-resistant verification. Pending. |
-| No login throttling | High / Medium / High | Add bounded throttling and monitoring. Pending. |
+| Quotas share a source address and distributed attempts can take multiple quotas | Medium / Medium / High | Add a trusted gateway policy and monitoring. Local fixed-window limits are implemented. |
 | Privileged database operators can change historical audit rows | Low / High / Medium | Add an independent audit sink and integrity verification. Pending. |
 | Admin can delegate high-risk roles to another account | Medium / High / High | Add independent approval. Self-management prevention and audit are implemented. |
 | Only loopback HTTP was exercised | Low / High / Medium | Validate trusted HTTPS termination and secure cookies. Pending. |

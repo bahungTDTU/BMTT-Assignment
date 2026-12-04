@@ -1,6 +1,6 @@
 # Security test results
 
-43 collected, 43 PASS, 0 FAIL, 0 NOT RUN.
+53 collected, 53 PASS, 0 FAIL, 0 NOT RUN.
 
 See [scope and preconditions](test-plan.md) and the [console output](../evidence/test-results/pytest.txt). Rows report the assertions actually executed.
 
@@ -49,5 +49,15 @@ See [scope and preconditions](test-plan.md) and the [console output](../evidence
 | T41 | Eligible account without a profile | R1 / Registrar | Create profile and change academic program | Selector excludes ineligible account, validated link and edit persist | Expected checks passed | PASS | [JUnit](../evidence/test-results/junit.xml) |
 | T42 | Active enrollment with grade | R1, L1, S1 | Withdraw enrollment, attempt grade change, read student history | Grade write denied, withdrawn status and previous score visible | Expected checks passed | PASS | [JUnit](../evidence/test-results/junit.xml) |
 | T43 | Existing audit rows | A1 / Auditor | Filter by event/result, submit invalid filter | Valid filtered response and HTTP 400 for invalid filter | Expected checks passed | PASS | [JUnit](../evidence/test-results/junit.xml) |
+| T44 | Low identity quota configured for the fixture | Anonymous | Submit below and above quota for known and unknown usernames | Generic HTTP 429 and Retry-After at the limit; anonymous audit event | Expected checks passed | PASS | [JUnit](../evidence/test-results/junit.xml) |
+| T45 | Low source quota and deterministic clock | Anonymous, trusted operator | Exercise fixed window rollover and prune expired quota rows | Source cap enforced, fresh window allows login, old buckets removed | Expected checks passed | PASS | [JUnit](../evidence/test-results/junit.xml) |
+| T46 | Two authenticated sessions | S1 / Student | Change password with the current password | New hash and audit event; active session rotates and other session loses access | Expected checks passed | PASS | [JUnit](../evidence/test-results/junit.xml) |
+| T47 | Existing valid password | S1 / Student | Submit wrong old password and unchanged new password | HTTP 400 for both, password and audit history unchanged | Expected checks passed | PASS | [JUnit](../evidence/test-results/junit.xml) |
+| T48 | Active session left open | ADM and S1 | Disable and re-enable S1 before its next request | Old session rejected, fresh authentication works | Expected checks passed | PASS | [JUnit](../evidence/test-results/junit.xml) |
+| T49 | Disabled account | R1 / Registrar | Submit account re-enable form | HTTP 403 and account stays disabled | Expected checks passed | PASS | [JUnit](../evidence/test-results/junit.xml) |
+| T50 | Session loaded before account epoch changed | S1 / Student | Validate the authenticated write after taking the current account lock | Stale session cleared before a write can execute | Expected checks passed | PASS | [JUnit](../evidence/test-results/junit.xml) |
+| T51 | Two courses and corresponding grades | R1 and L1 | Filter grade register and roster, send oversized search value | Results remain inside role scope and oversized text yields HTTP 400 | Expected checks passed | PASS | [JUnit](../evidence/test-results/junit.xml) |
+| T52 | Runtime PostgreSQL connection | urs_app | Inspect quota and account epoch privileges | Runtime can write counters and epoch only within granted columns, cleanup remains trusted | Expected checks passed | PASS | [JUnit](../evidence/test-results/junit.xml) |
+| T53 | Seeded accounts with different roles | Trusted operator and L1/L2 | Provision course, assign L1, refuse Student and remove L1's assignment | The course is visible to the assigned lecturer only while the teaching assignment exists | Expected checks passed | PASS | [JUnit](../evidence/test-results/junit.xml) |
 
 T18 and T19 results cover the safe input variants in the test plan. The assignment's literal injection-string and executable script inputs remain unexecuted.

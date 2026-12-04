@@ -47,5 +47,17 @@ Run against a disposable PostgreSQL test database. S1/S2 are two students, L1 te
 | T41 | Eligible account without a profile | R1 / Registrar | Create profile and change academic program | Selector excludes ineligible account, validated link and edit persist |
 | T42 | Active enrollment with grade | R1, L1, S1 | Withdraw enrollment, attempt grade change, read student history | Grade write denied, withdrawn status and previous score visible |
 | T43 | Existing audit rows | A1 / Auditor | Filter by event/result, submit invalid filter | Valid filtered response and HTTP 400 for invalid filter |
+| T44 | Low identity quota configured for the fixture | Anonymous | Submit below and above quota for known and unknown usernames | Generic HTTP 429 and Retry-After at the limit; anonymous audit event |
+| T45 | Low source quota and deterministic clock | Anonymous, trusted operator | Exercise fixed window rollover and prune expired quota rows | Source cap enforced, fresh window allows login, old buckets removed |
+| T46 | Two authenticated sessions | S1 / Student | Change password with the current password | New hash and audit event; active session rotates and other session loses access |
+| T47 | Existing valid password | S1 / Student | Submit wrong old password and unchanged new password | HTTP 400 for both, password and audit history unchanged |
+| T48 | Active session left open | ADM and S1 | Disable and re-enable S1 before its next request | Old session rejected, fresh authentication works |
+| T49 | Disabled account | R1 / Registrar | Submit account re-enable form | HTTP 403 and account stays disabled |
+| T50 | Session loaded before account epoch changed | S1 / Student | Validate the authenticated write after taking the current account lock | Stale session cleared before a write can execute |
+| T51 | Two courses and corresponding grades | R1 and L1 | Filter grade register and roster, send oversized search value | Results remain inside role scope and oversized text yields HTTP 400 |
+| T52 | Runtime PostgreSQL connection | urs_app | Inspect quota and account epoch privileges | Runtime can write counters and epoch only within granted columns, cleanup remains trusted |
+| T53 | Seeded accounts with different roles | Trusted operator and L1/L2 | Provision course, assign L1, refuse Student and remove L1's assignment | The course is visible to the assigned lecturer only while the teaching assignment exists |
 
 T04 verifies deletion in the server store instead of resubmitting a session token. T18 checks a quoted literal through the authentication query. T19 checks literal HTML rendering and CSP in Microsoft Edge or Chromium. The assignment's literal injection-string and executable script inputs were not exercised. T22 and T33 use PostgreSQL privilege metadata to verify disallowed operations.
+
+The separate Compose browser acceptance run uses a fresh synthetic account and all five role workspaces from account creation through withdrawal, credential rotation, disable/re-enable, active-role switching and audit inspection. It also checks the login screen at 375 pixels.

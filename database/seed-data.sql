@@ -5,8 +5,8 @@ INSERT INTO urs_roledefinition (code) VALUES
 ON CONFLICT DO NOTHING;
 
 INSERT INTO urs_user (username, password, first_name, last_name, email,
-                      is_active, is_staff, is_superuser, date_joined)
-SELECT username, '!urs-demo-setup', '', '', '', is_active, false, false, CURRENT_TIMESTAMP
+                      is_active, is_staff, is_superuser, date_joined, auth_epoch)
+SELECT username, '!urs-demo-setup', '', '', '', is_active, false, false, CURRENT_TIMESTAMP, 0
 FROM (VALUES ('student01', true), ('student02', true), ('lecturer01', true),
              ('lecturer02', true), ('registrar01', true), ('auditor01', true),
              ('admin01', true), ('dual01', true), ('disabled01', false)) AS demo(username, is_active)

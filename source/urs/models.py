@@ -1,9 +1,18 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django.db.models import Q
+from django.utils.crypto import salted_hmac
 
 
 class User(AbstractUser):
+    auth_epoch = models.PositiveIntegerField(default=0, editable=False)
+
+    def _get_session_auth_hash(self, secret=None):
+        if self.auth_epoch == 0:
+            return super()._get_session_auth_hash(secret=secret)
+        return salted_hmac("urs.User.session_epoch", f"{self.password}:{self.auth_epoch}",
+                           secret=secret, algorithm="sha256").hexdigest()
+
     class Meta:
         db_table = "urs_user"
         constraints = [
@@ -115,6 +124,8 @@ class Event(models.TextChoices):
     ROLE_SWITCHED = "ROLE_SWITCHED", "Role selected"
     USER_CREATED = "USER_CREATED", "User created"
     USER_DISABLED = "USER_DISABLED", "User disabled"
+    USER_ENABLED = "USER_ENABLED", "User enabled"
+    PASSWORD_CHANGED = "PASSWORD_CHANGED", "Password changed"
     ROLE_ASSIGNED = "ROLE_ASSIGNED", "Role assigned"
     ROLE_REMOVED = "ROLE_REMOVED", "Role removed"
     GRADE_CREATED = "GRADE_CREATED", "Grade created"
@@ -149,3 +160,9 @@ class Audit(models.Model):
             models.CheckConstraint(condition=Q(result__in=Result.values), name="known_audit_result"),
             models.CheckConstraint(condition=Q(role__in=[*Role.values, ""]), name="known_audit_role"),
         ]
+
+
+class LoginAttemptWindow(models.Model):
+    key = models.CharField(max_length=64, primary_key=True)
+    expires_at = models.DateTimeField(db_index=True)
+    attempts = models.PositiveIntegerField(default=0)

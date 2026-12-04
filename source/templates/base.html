@@ -17,11 +17,24 @@
         <span class="identity">{{ user.username }}{% if request.role_label %}<small>{{ request.role_label }}</small>{% endif %}</span>
         <a href="{% url 'select_role' %}">Change role</a>
         <a href="{% url 'change_password' %}">Change password</a>
+        <a href="{% url 'account_sessions' %}">Sessions</a>
         <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="quiet">Sign out</button></form>
       </nav>
     {% endif %}
   </div>
 </header>
-<main class="shell main" id="main">{% block main %}{% endblock %}</main>
+<div class="shell{% if request.workspace_navigation %} workspace-layout{% endif %}">
+  {% if request.workspace_navigation %}
+    <nav class="workspace-nav" aria-label="Workspace">
+      <ul>
+        <li><a href="{% url 'dashboard' %}"{% if request.resolver_match.url_name == 'dashboard' %} aria-current="page"{% endif %}>Overview</a></li>
+        {% for item in request.workspace_navigation %}
+          <li><a href="{% url item.route %}"{% if request.resolver_match.url_name == item.route %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+  <main class="main" id="main" tabindex="-1">{% block main %}{% endblock %}</main>
+</div>
 </body>
 </html>

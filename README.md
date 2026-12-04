@@ -67,15 +67,31 @@ python source/manage.py runserver 127.0.0.1:8000 --noreload
 
 For an empty setup without synthetic data, omit `--demo` and set `URS_BOOTSTRAP_USER` and `URS_BOOTSTRAP_PASSWORD`. Keep owner credentials out of the web process. For setup failures, read `docker compose logs db setup` and verify that `.env` values match the initialized database. Container configuration and Windows native validation are documented in the evidence index.
 
-Use the trusted setup account to maintain course and teaching assignments. The lecturer must already have an enabled Lecturer membership.
+Use the trusted setup account to maintain the catalog, terms, offerings and teaching assignments. The lecturer must already have an enabled Lecturer membership.
 
 ```sh
-docker compose run --rm setup python source/manage.py manage_catalog course SE305 "Secure Engineering"
-docker compose run --rm setup python source/manage.py manage_catalog assign SE305 lecturer01
-docker compose run --rm setup python source/manage.py manage_catalog unassign SE305 lecturer01
+docker compose run --rm setup python source/manage.py manage_catalog catalog SE305 "Secure Engineering"
+docker compose run --rm setup python source/manage.py manage_catalog term F26 "Fall 2026" 2026-09-01 2026-12-30
+docker compose run --rm setup python source/manage.py manage_catalog term-phase F26 ACTIVE
+docker compose run --rm setup python source/manage.py manage_catalog offering SE305-F26-01 SE305 F26 01
+docker compose run --rm setup python source/manage.py manage_catalog assign SE305-F26-01 lecturer01
 ```
 
+The existing `course` command maintains undated courses in the legacy term. Use `unassign <offering> <username>` to remove a teaching assignment and `term-phase <term> CLOSED` to record term closure. The Student workspace links to a print-friendly transcript. A grade edit always uses the revision loaded with the form, and withdrawal retains existing marks in the transcript.
+
+The **Sessions** page shows when the current session started and lets the account holder revoke other sign-ins. To recover an enabled account, a trusted operator can use the hidden password prompt in an interactive terminal.
+
+```sh
+docker compose run --rm setup python source/manage.py recover_account student01
+```
+
+Successful recovery revokes all existing sessions for the account. The Security Auditor can filter audit history by UTC date range, event, result, actor ID or request ID and open a metadata-only event detail.
+
 An operator can remove expired login quota rows and sessions with `docker compose run --rm setup python source/manage.py prune_auth_state`. In a persistent environment, schedule that maintenance under the trusted setup identity.
+
+### Local staging with HTTPS
+
+Use the separate [operations runbook](docs/upgrade/operations-runbook.md) for Gunicorn, loopback Nginx TLS, the staging health checks and an isolated PostgreSQL backup and restore drill. The default Compose file continues to serve the local assignment demo over HTTP.
 
 ## Submission map
 
@@ -87,7 +103,10 @@ An operator can remove expired login quota rows and sessions with `docker compos
 | Tests and evidence | [Results](docs/test-results.md), [test suite](tests/), [evidence index](evidence/evidence-index.md) |
 | Security review and demo | [Remaining risks](docs/security-review.md), [demo script](docs/demo-script.md), [video link status](demo-video-link.txt) |
 | Team materials | [Contribution statement template](contribution/statement-template.md), [open decisions](docs/decisions.md) |
+| Local review and release | [System design](docs/upgrade/system-design.md), [release checklist](docs/upgrade/release-checklist.md), [enterprise evidence](evidence/enterprise/README.md) |
 
-The assessment archive or repository name, instructor approval, individual contribution PDFs and actual video depend on the team. The published development repository uses the name requested by the user.
+For the local enterprise upgrade, see [stage progress and test results](docs/upgrade/progress.md).
+
+The current review ZIP uses a neutral name. The official submission name, instructor approval, three individual contribution PDFs and verified video remain team inputs. Build a local review archive with `python scripts/build_submission_review.py`.
 
 To regenerate the report from its editable source, run `python scripts/build_report.py` with Pillow and ReportLab available. Rebuild the per-case result sheet with `python scripts/summarize_tests.py` after capturing fresh JUnit output at the documented path.

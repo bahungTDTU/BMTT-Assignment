@@ -1,12 +1,15 @@
 # Final security review
 
-Likelihood and impact are rated Low, Medium, or High. Two High scores yield Critical. High paired with Medium or Medium paired with Medium yields High. High paired with Low or Medium paired with Low yields Medium. Two Low scores yield Low. Likelihood assumes a typical institutional deployment. The verified application was tested only on localhost.
+Likelihood and impact are rated Low, Medium, or High for an institutional deployment. The observations come from local synthetic testing, including an isolated HTTPS staging profile. Ratings reflect both the current controls and the use case.
 
 | Remaining limitation | Likelihood | Impact | Risk | Recommended improvement | Implemented |
 |---|---|---|---|---|---|
 | Username/password sign-in lacks MFA | Medium | High | High | Add phishing-resistant verification for privileged roles and test account recovery | No |
-| Source-based limits share quota behind the same network address and are less effective against distributed attempts | Medium | Medium | High | Add trusted gateway controls and operational alerts for the intended deployment | Local fixed-window limits implemented; deployment controls pending |
-| Database owner can alter audit history; the runtime can append events | Low | High | Medium | Export to independently controlled append-only storage and verify integrity | No |
-| Administrator may assign privileged roles to other accounts | Medium | High | High | Require independent approval for high-risk grants and verify alerts and revocation | No. Self-management restriction and audit are implemented. |
-| The tested demo uses loopback HTTP | Low | High | Medium | Use an HTTPS deployment with secure cookies, host validation and a controlled proxy | Secure cookie defaults exist. TLS deployment verification is pending. |
-| Backup and restore process has not been exercised | Medium | High | High | Apply encryption and access restrictions, then rehearse a verified restore | No |
+| Source-based limits can share a quota behind a proxy | Medium | Medium | Medium | Add trusted gateway controls and operational alerts for the intended deployment | Local fixed-window limits implemented; deployment controls pending |
+| A privileged database owner can alter audit history | Low | High | Medium | Export to independently controlled append-only storage and verify integrity | Runtime protection verified; independent sink pending |
+| Administrator may assign privileged roles to other accounts | Medium | High | High | Require independent approval for high-risk grants and verify alerts and revocation | Self-management restriction and audit implemented; second approval pending |
+| Public TLS and operational ownership remain open | Medium | High | High | Provision an approved domain, trust chain, monitoring and incident ownership | Loopback TLS, secure cookie flags and proxy behavior verified in U5 |
+| Backup retention and disaster recovery are manual and local | Medium | High | High | Add encryption, protected off-host storage and scheduled restore exercises | Isolated PostgreSQL backup, restore and runtime grant checks verified in U5 |
+| Scanner flags the inherited PostgreSQL `gosu` layer | Low | Medium | Medium | Review base-image distribution before public release | Runtime file absent and non-root PostgreSQL verified; base-layer finding remains visible |
+
+[U5 operational and scanner evidence](../evidence/enterprise/README.md#u5) · [U7 release checklist](upgrade/release-checklist.md)

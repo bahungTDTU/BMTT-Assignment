@@ -1,0 +1,18 @@
+{
+  "host_os": "Microsoft Windows 11 Home Single Language",
+  "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+  "logical_processors": 16,
+  "vm_info": "29.10.1 16 8214892544 Docker Desktop",
+  "worker_count": 2,
+  "worker_timeout_seconds": 30,
+  "python": "Python 3.12.16",
+  "base_commit": "352a4dc8b71303263a8a98868408dadb611068e1",
+  "sha256": {
+    "compose.staging.yaml": "583e9da612ba0f437a392432b1eafda50a249fe8772e9a7791354fea643103ec",
+    "source/static/urs.css": "9a01f0796c826d5d949bc16eb515e3ea70a8f32d1cc32d5ec3bc099500146f2b",
+    "scripts/seed_staging_workload.py": "cda4b0ffd1f01222b49e8636838a2aeb1edf91b7cdf44d009c77814d3d7b2941",
+    "scripts/staging_workload.py": "ac48150ac1c83cd388790e1f0590d8d294254a6ebcd81fd7578a243d71955b86",
+    "scripts/profile_staging_queries.py": "2bda563640626de9f165ddfe108113e88deebc64f458f25290bb56e62dfa224a",
+    "scripts/audit_staging_accessibility.py": "6ad4609b6e06e9a0885776bfe97b944416b12b4345251e4e7d552e07479e36b0"
+  }
+}

@@ -1,0 +1,9 @@
+U2 selected color pairs measured from source/static/urs.css.
+Relative sRGB luminance uses the WCAG 2.2 contrast ratio formula. These checks cover the listed pairs.
+
+Body ink on canvas (#142a43 / #f3f7fb): 13.53:1
+Muted text on canvas (#485e73 / #f3f7fb): 6.24:1
+Primary button text (#ffffff / #075786): 7.73:1
+Selected navigation text (#142a43 / #e2eff7): 12.43:1
+Focus ring on canvas (#1678b8 / #f3f7fb): 4.42:1
+Focus ring on selected navigation (#1678b8 / #e2eff7): 4.06:1

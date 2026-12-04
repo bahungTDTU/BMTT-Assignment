@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- D:\BMTT_ASSIGNMENT\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+django: version: 5.2.20, settings: config.settings (from ini)
+rootdir: D:\BMTT_ASSIGNMENT
+configfile: pytest.ini
+plugins: django-4.14.0
+collecting ... collected 7 items
+
+tests/test_enterprise_stability.py::test_E_DB_01_setup_rejects_preexisting_runtime_membership PASSED [ 14%]
+tests/test_enterprise_stability.py::test_E_DB_02_setup_rejects_runtime_object_ownership PASSED [ 28%]
+tests/test_enterprise_stability.py::test_E_DB_03_setup_replaces_old_database_grants PASSED [ 42%]
+tests/test_enterprise_stability.py::test_E_DB_04_setup_rejects_incompatible_runtime_login_attributes PASSED [ 57%]
+tests/test_enterprise_stability.py::test_E_WEB_01_csrf_denial_is_audited_and_never_cached PASSED [ 71%]
+tests/test_enterprise_stability.py::test_E_WEB_02_server_error_renders_without_session_lookup PASSED [ 85%]
+tests/test_enterprise_stability.py::test_E_WEB_03_not_found_response_never_caches_identity PASSED [100%]
+
+============================== 7 passed in 2.08s ==============================

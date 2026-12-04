@@ -1,0 +1,41 @@
+    i New version 1.30.0 available (installed version is 1.28.0) at https://github.com/docker/scout-cli
+    v SBOM of image already cached, 209 packages indexed
+    x Detected 1 vulnerable package with 34 vulnerabilities
+
+
+## Overview
+
+                   │             Analyzed Image              
+───────────────────┼─────────────────────────────────────────
+ Target            │  local://urs-stage-u5-origin-db:latest  
+   digest          │  834ea4509c75                           
+   platform        │ linux/amd64                             
+   vulnerabilities │    4C    30H     0M     0L              
+   size            │ 170 MB                                  
+   packages        │ 4                                       
+
+
+## Packages and Vulnerabilities
+
+   4C    30H     0M     0L  stdlib 1.24.6
+pkg:golang/stdlib@1.24.6
+
+4: sha256:c0f2e3aa130c94f085463c3e58559e5488c08f5d70166d30b783a4c13f270eb1
+/usr/local/bin/gosu (evident by)
+
+    x CRITICAL CVE-2025-68121
+      https://scout.docker.com/v/CVE-2025-68121?s=golang&n=stdlib&t=golang&vr=%3C1.24.13
+      Affected range : <1.24.13 
+      Fixed version  : 1.24.13  
+    
+    x CRITICAL CVE-2026-56857
+      https://scout.docker.com/v/CVE-2026-56857?s=golang&n=stdlib&t=golang&vr=%3C1.26.9
+      Affected range : <1.26.9 
+      Fixed version  : 1.26.9  
+    
+    x CRITICAL CVE-2026-39821
+      https://scout.docker.com/v/CVE-2026-39821?s=golang&n=stdlib&t=golang&vr=%3C1.25.13
+      Affected range : <1.25.13 
+      Fixed version  : 1.25.13  
+    
+    x CRITICAL CVE-2026-78663

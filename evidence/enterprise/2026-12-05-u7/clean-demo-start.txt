@@ -1,0 +1,3 @@
+Container urs-u7-verified-setup-1 Exited
+Container urs-u7-verified-db-1 Healthy
+Container urs-u7-verified-web-1 Healthy

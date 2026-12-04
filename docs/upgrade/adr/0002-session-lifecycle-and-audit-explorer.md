@@ -1,0 +1,13 @@
+# ADR 0002 · Session lifecycle and audit explorer
+
+**Status** Accepted for the local U4 implementation.
+
+Django already stores sessions in PostgreSQL and ties session validity to the account password and validity counter. Extend that backend with server-side timestamps. An authenticated session ends after 30 minutes of recorded inactivity or eight hours since sign-in. These limits suit a local university workspace that handles personal academic data. Activity is persisted at most once per minute to limit writes, so inactivity can expire up to 59 seconds before the exact time of the last request. A role switch, password change or bulk revocation retains the original sign-in time. Sessions issued before U4 require a fresh sign-in.
+
+Accounts may sign in from multiple browsers. The account page shows the current session timing and allows the signed-in user to revoke the other sessions in bulk. The action requires a valid CSRF token and accepts no target fields. It increments the account's validity counter under lock, rotates the current session and records the change transactionally. Other sessions fail authentication on their next request. The trusted operator can prune expired rows. Device enumeration, per-device revocation and an additional re-authentication step on this page remain outside the U4 slice.
+
+Trusted recovery runs locally with the PostgreSQL owner identity and an interactive hidden password prompt. It validates the new password and atomically revokes all existing sessions for an enabled account. Recovery and catalog events record an opaque record ID and an operation reason. They have no application actor and no HTTP request ID. Catalog commands record actual changes, so an idempotent retry preserves the event trail. Shared owner credentials cannot attribute operations to an individual human.
+
+Each HTTP request receives a server-generated UUID in `X-Request-ID`. Application audit rows emitted by the request use that UUID. The Auditor view shows timestamp, actor ID, active role, event, opaque target, result, reason, derived category and severity, and request ID. Older audit events render a missing request ID. The trail excludes grade values and session credentials. Audit list pagination pins an upper record ID and sorts by timestamp and ID descending.
+
+The app runtime can append audit events and cannot update or delete them. The trusted PostgreSQL owner retains database control. U4 keeps the database trail and existing development logs, with lifecycle/recovery verification in the [security verification record](../security-verification.md). Transport, operational logging, backup/restore and archival policy remain later-stage work. External delivery and MFA are deferred.

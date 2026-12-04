@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Sessions{% endblock %}
+{% block main %}
+<a class="back" href="{% url 'dashboard' %}">← Workspace</a>
+<div class="page-head"><h1>Sessions</h1></div>
+<section class="panel">
+  <h2>Current session</h2>
+  <dl>
+    <dt>Signed in (UTC)</dt><dd>{{ started_at|date:"Y-m-d H:i:s" }}</dd>
+    <dt>Last recorded activity (UTC)</dt><dd>{{ last_activity|date:"Y-m-d H:i:s" }}</dd>
+    <dt>Expires without more activity (UTC)</dt><dd>{{ expires_at|date:"Y-m-d H:i:s" }}</dd>
+  </dl>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p>Require a new sign-in on every other browser. This browser stays signed in.</p>
+    <button class="button">Revoke other sessions</button>
+  </form>
+</section>
+{% endblock %}

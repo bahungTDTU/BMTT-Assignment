@@ -57,7 +57,7 @@ def stage_account(admin, username, password):
     return record_id(row, "Manage roles")
 
 
-def register_student(registrar, username, code):
+def register_student(registrar, username, code, course_code, course_title):
     open_workspace(registrar, "Student records")
     link(registrar, "Create student record")
     registrar.get_by_label("Student account").select_option(label=username)
@@ -70,7 +70,7 @@ def register_student(registrar, username, code):
     open_workspace(registrar, "Enrollments")
     link(registrar, "Create enrollment")
     registrar.get_by_label("Student").select_option(label=f"{code} · Release Example")
-    registrar.get_by_label("Course").select_option(label="IS101 · Information Security")
+    registrar.get_by_label("Course").select_option(label=f"{course_code} · {course_title}")
     button(registrar, "Create enrollment")
     search(registrar, code)
     row = registrar.get_by_role("row", name=code)
@@ -78,9 +78,9 @@ def register_student(registrar, username, code):
     return record_id(row, "Change status")
 
 
-def grade_student(lecturer, code):
+def grade_student(lecturer, code, course_code):
     open_workspace(lecturer, "Assigned courses")
-    lecturer.get_by_role("row", name="IS101").get_by_role("link", name="Open roster").click()
+    lecturer.get_by_role("row", name=course_code).get_by_role("link", name="Open roster").click()
     search(lecturer, code)
     lecturer.get_by_role("row", name=code).get_by_role("link", name="Record grade").click()
     lecturer.get_by_label("Score").fill("8.60")
@@ -88,7 +88,10 @@ def grade_student(lecturer, code):
     search(lecturer, code)
     row = lecturer.get_by_role("row", name=code)
     expect(row).to_contain_text("8.60")
-    return record_id(row, "Edit grade")
+    grade_id = record_id(row, "Edit grade")
+    row.get_by_role("link", name="Grade history").click()
+    expect(lecturer.get_by_role("cell", name="8.60")).to_be_visible()
+    return grade_id
 
 
 def review_audit(auditor, events):
@@ -101,7 +104,7 @@ def review_audit(auditor, events):
     expect(auditor.get_by_role("columnheader", name="Actions")).to_have_count(0)
 
 
-def run(browser, base_url, demo_password):
+def run(browser, base_url, demo_password, course_code, course_title):
     suffix = secrets.token_hex(4)
     username = f"release_{suffix}"
     code = f"Q-{suffix.upper()}"
@@ -113,9 +116,9 @@ def run(browser, base_url, demo_password):
     print("Administrator provisions a Student account and receives HTTP 403 on the grade register.")
 
     registrar = sign_in(browser, base_url, "registrar01", demo_password)
-    enrollment_id = register_student(registrar, username, code)
+    enrollment_id = register_student(registrar, username, code, course_code, course_title)
     lecturer = sign_in(browser, base_url, "lecturer01", demo_password)
-    grade_id = grade_student(lecturer, code)
+    grade_id = grade_student(lecturer, code, course_code)
     open_workspace(registrar, "Grade register")
     search(registrar, code)
     expect(registrar.get_by_role("row", name=code)).to_contain_text("8.60")
@@ -138,15 +141,25 @@ def run(browser, base_url, demo_password):
     expect(student.get_by_role("heading", name="Your workspace")).to_be_visible()
     print("Student reads their grade, updates contact details and changes their password.")
 
+    other_session = sign_in(browser, base_url, username, rotated_password)
+    link(student, "Sessions")
+    expect(student.get_by_role("heading", name="Current session")).to_be_visible()
+    button(student, "Revoke other sessions")
+    expect(student.get_by_role("heading", name="Sessions", exact=True)).to_be_visible()
+    other_session.goto(f"{base_url}/student/profile/")
+    expect(other_session.get_by_role("heading", name="Sign in")).to_be_visible()
+    other_session.close()
+    print("A Student revokes a second browser session and continues in the current browser.")
+
     open_workspace(registrar, "Enrollments")
     search(registrar, code)
     registrar.get_by_role("row", name=code).get_by_role("link", name="Change status").click()
     registrar.get_by_label("Status").select_option("WITHDRAWN")
     button(registrar, "Save status")
-    open_workspace(student, "My enrollments and grades")
-    expect(student.get_by_role("row", name="IS101")).to_contain_text("Withdrawn")
+    open_workspace(student, "My transcript")
+    expect(student.get_by_role("row", name=course_code)).to_contain_text("Withdrawn")
     expect(student.get_by_role("cell", name="8.60")).to_be_visible()
-    print("Withdrawal retains the grade and displays the updated enrollment status.")
+    print("Withdrawal retains the grade and displays the updated status on the private transcript.")
 
     open_workspace(admin, "Accounts and roles")
     search(admin, username)
@@ -180,10 +193,20 @@ def run(browser, base_url, demo_password):
         "Enrollment changed": f"enrollment #{enrollment_id}",
         "Grade created": f"grade #{grade_id}",
         "Password changed": f"user #{user_id}",
+        "Other sessions revoked": f"user #{user_id}",
         "User disabled": f"user #{user_id}",
         "User enabled": f"user #{user_id}",
     })
-    print("Auditor reads the application event trail through read-only filters.")
+    auditor.get_by_label("Event").select_option(label="Other sessions revoked")
+    auditor.get_by_label("Actor ID").fill(str(user_id))
+    button(auditor, "Apply filters")
+    link(auditor, "Other sessions revoked")
+    expect(auditor.get_by_role("heading", name="Other sessions revoked")).to_be_visible()
+    expect(auditor.get_by_text("Authentication and sessions")).to_be_visible()
+    expect(auditor.get_by_text("Request ID", exact=True)).to_be_visible()
+    open_workspace(auditor, "Access-control configuration")
+    expect(auditor.get_by_role("heading", name="Role memberships")).to_be_visible()
+    print("Auditor filters by actor, reads correlated event detail and reviews the read-only policy.")
     evidence = os.getenv("URS_SMOKE_EVIDENCE_DIR")
     if evidence:
         destination = Path(evidence)
@@ -199,11 +222,17 @@ def run(browser, base_url, demo_password):
 
 def main():
     url = urlsplit(os.getenv("URS_SMOKE_URL", "http://127.0.0.1:8000"))
-    if url.scheme != "http" or url.hostname not in {"127.0.0.1", "localhost", "web"}:
+    pin = os.getenv("URS_SMOKE_TLS_SPKI_SHA256")
+    valid_demo = url.scheme == "http" and url.hostname in {"127.0.0.1", "localhost", "web"}
+    valid_staging = url.scheme == "https" and url.hostname in {"127.0.0.1", "localhost"} and pin
+    if not (valid_demo or valid_staging):
         raise SystemExit("Run this acceptance flow only against an isolated local demo.")
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel=os.getenv("URS_BROWSER_CHANNEL"))
-        run(browser, url.geturl().rstrip("/"), os.environ["URS_DEMO_PASSWORD"])
+        options = {"args": [f"--ignore-certificate-errors-spki-list={pin}"]} if valid_staging else {}
+        browser = playwright.chromium.launch(channel=os.getenv("URS_BROWSER_CHANNEL"), **options)
+        run(browser, url.geturl().rstrip("/"), os.environ["URS_DEMO_PASSWORD"],
+            os.getenv("URS_SMOKE_COURSE_CODE", "IS101"),
+            os.getenv("URS_SMOKE_COURSE_TITLE", "Information Security"))
         browser.close()
 
 

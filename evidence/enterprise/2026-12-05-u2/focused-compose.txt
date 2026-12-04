@@ -1,0 +1,26 @@
+ Container urs-enterprise-u0-db-test-1 Running
+ Container urs-enterprise-u0-db-test-1 Waiting
+ Container urs-enterprise-u0-db-test-1 Healthy
+ Container urs-enterprise-u0-tests-run-7166ac95857f Creating
+ Container urs-enterprise-u0-tests-run-7166ac95857f Created
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: /tmp/urs-pytest-cache
+django: version: 5.2.20, settings: config.settings (from ini)
+rootdir: /app
+configfile: pytest.ini
+plugins: django-4.14.0
+collecting ... collected 10 items
+
+tests/test_enterprise_workspace.py::test_E_AZ_13_dashboard_metrics_obey_record_and_role_scope[s1-expected0] PASSED [ 10%]
+tests/test_enterprise_workspace.py::test_E_AZ_13_dashboard_metrics_obey_record_and_role_scope[s2-expected1] PASSED [ 20%]
+tests/test_enterprise_workspace.py::test_E_AZ_13_dashboard_metrics_obey_record_and_role_scope[l1-expected2] PASSED [ 30%]
+tests/test_enterprise_workspace.py::test_E_AZ_13_dashboard_metrics_obey_record_and_role_scope[l2-expected3] PASSED [ 40%]
+tests/test_enterprise_workspace.py::test_E_AZ_13_dashboard_metrics_obey_record_and_role_scope[registrar-expected4] PASSED [ 50%]
+tests/test_enterprise_workspace.py::test_E_AZ_13_dashboard_metrics_obey_record_and_role_scope[admin-expected5] PASSED [ 60%]
+tests/test_enterprise_workspace.py::test_E_UX_01_auditor_summary_is_bounded_and_uses_event_metadata PASSED [ 70%]
+tests/test_enterprise_workspace.py::test_E_UX_02_role_switch_changes_links_and_metrics PASSED [ 80%]
+tests/test_enterprise_workspace.py::test_E_UX_03_filter_feedback_counts_only_matching_roster_rows PASSED [ 90%]
+tests/test_enterprise_workspace.py::test_E_UX_04_keyboard_focus_and_workspace_reflow PASSED [100%]
+
+============================== 10 passed in 3.75s ==============================

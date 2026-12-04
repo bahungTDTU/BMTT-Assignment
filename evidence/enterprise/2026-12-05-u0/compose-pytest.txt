@@ -1,0 +1,65 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: /tmp/urs-pytest-cache
+django: version: 5.2.20, settings: config.settings (from ini)
+rootdir: /app
+configfile: pytest.ini
+testpaths: tests
+plugins: django-4.14.0
+collecting ... collected 53 items
+
+tests/test_lifecycle.py::test_T44_login_identity_quota_gives_generic_429_and_audit PASSED [  1%]
+tests/test_lifecycle.py::test_T45_source_quota_resets_and_expired_state_can_be_pruned PASSED [  3%]
+tests/test_lifecycle.py::test_T46_password_change_keeps_current_session_and_revokes_others PASSED [  5%]
+tests/test_lifecycle.py::test_T47_password_change_rejects_invalid_current_password PASSED [  7%]
+tests/test_lifecycle.py::test_T48_reenabling_account_does_not_restore_old_sessions PASSED [  9%]
+tests/test_lifecycle.py::test_T49_reenabling_an_account_requires_administrator PASSED [ 11%]
+tests/test_lifecycle.py::test_T50_authenticated_write_rechecks_session_after_lock PASSED [ 13%]
+tests/test_lifecycle.py::test_T51_search_stays_in_scoped_queryset_and_validates_length PASSED [ 15%]
+tests/test_lifecycle.py::test_T53_operator_maintains_catalog_and_lecturer_scope PASSED [ 16%]
+tests/test_security.py::test_T01_enabled_account_can_sign_in PASSED      [ 18%]
+tests/test_security.py::test_T02_incorrect_password_uses_generic_error PASSED [ 20%]
+tests/test_security.py::test_T03_disabled_account_cannot_sign_in PASSED  [ 22%]
+tests/test_security.py::test_T04_logout_removes_server_side_session PASSED [ 24%]
+tests/test_security.py::test_T05_user_rows_use_salted_argon2id PASSED    [ 26%]
+tests/test_security.py::test_T06_student_sees_own_grade PASSED           [ 28%]
+tests/test_security.py::test_T07_student_detail_is_scoped_to_owner PASSED [ 30%]
+tests/test_security.py::test_T08_student_grade_write_denied PASSED       [ 32%]
+tests/test_security.py::test_T09_lecturer_roster_is_assigned_and_scoped PASSED [ 33%]
+tests/test_security.py::test_T10_grade_change_commits_with_audit PASSED  [ 35%]
+tests/test_security.py::test_T11_unassigned_grade_unchanged PASSED       [ 37%]
+tests/test_security.py::test_T12_registrar_creates_enrollment PASSED     [ 39%]
+tests/test_security.py::test_T13_registrar_cannot_modify_grade PASSED    [ 41%]
+tests/test_security.py::test_T14_auditor_reads_audit_history_and_policy PASSED [ 43%]
+tests/test_security.py::test_T15_auditor_cannot_edit_student PASSED      [ 45%]
+tests/test_security.py::test_T16_administrator_role_assignment_is_audited PASSED [ 47%]
+tests/test_security.py::test_T17_administrator_has_no_automatic_academic_access PASSED [ 49%]
+tests/test_security.py::test_T18_login_treats_quoted_text_as_a_literal_username PASSED [ 50%]
+tests/test_security.py::test_T21_grade_validation_and_database_constraint PASSED [ 52%]
+tests/test_security.py::test_T23_multiple_roles_never_combine_permissions PASSED [ 54%]
+tests/test_security.py::test_T24_role_removal_takes_effect_on_next_request PASSED [ 56%]
+tests/test_security.py::test_T25_grade_write_requires_csrf PASSED        [ 58%]
+tests/test_security.py::test_T26_disabling_revokes_existing_access PASSED [ 60%]
+tests/test_security.py::test_T27_admin_cannot_modify_own_roles_or_disable_self PASSED [ 62%]
+tests/test_security.py::test_T28_withdrawn_or_unassigned_enrollment_cannot_be_graded PASSED [ 64%]
+tests/test_security.py::test_T29_contact_form_rejects_unexpected_fields PASSED [ 66%]
+tests/test_security.py::test_T30_login_failure_bodies_are_equivalent PASSED [ 67%]
+tests/test_security.py::test_T31_account_lifecycle_is_audited PASSED     [ 69%]
+tests/test_security.py::test_T32_error_pages_are_generic PASSED          [ 71%]
+tests/test_security.py::test_T34_audit_does_not_record_secret_values PASSED [ 73%]
+tests/test_security.py::test_T35_grade_creation_and_registrar_read PASSED [ 75%]
+tests/test_security.py::test_T36_audit_history_is_read_only PASSED       [ 77%]
+tests/test_security.py::test_T37_contact_update_respects_ownership PASSED [ 79%]
+tests/test_security.py::test_T38_login_rotates_session_and_get_is_read_only PASSED [ 81%]
+tests/test_security.py::test_T39_mandatory_audit_failure_rolls_back_grade PASSED [ 83%]
+tests/test_security.py::test_T40_unrecognized_permission_and_unassigned_role_are_denied PASSED [ 84%]
+tests/test_security.py::test_T41_registrar_links_only_eligible_account_and_edits_allowed_fields PASSED [ 86%]
+tests/test_security.py::test_T42_withdrawal_keeps_grade_history PASSED   [ 88%]
+tests/test_security.py::test_T43_audit_filter_is_read_only_and_validated PASSED [ 90%]
+tests/test_browser.py::test_T19_stored_markup_displays_as_literal_text PASSED [ 92%]
+tests/test_database.py::test_T22_runtime_can_append_and_read_audit_only PASSED [ 94%]
+tests/test_database.py::test_T33_runtime_is_not_owner_or_schema_creator PASSED [ 96%]
+tests/test_database.py::test_T52_runtime_quota_and_account_epoch_grants_are_scoped PASSED [ 98%]
+tests/test_security.py::test_T20_denial_is_persisted_with_safe_context PASSED [100%]
+
+============================= 53 passed in 10.97s ==============================

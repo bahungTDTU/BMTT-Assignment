@@ -1,6 +1,6 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
-from django.db.models import Q
+from django.db.models import F, Q
 from django.utils.crypto import salted_hmac
 
 
@@ -65,12 +65,59 @@ class Student(models.Model):
         return f"{self.code} · {self.full_name}"
 
 
-class Course(models.Model):
+class TermPhase(models.TextChoices):
+    PLANNED = "PLANNED", "Planned"
+    ACTIVE = "ACTIVE", "Active"
+    CLOSED = "CLOSED", "Closed"
+
+
+class AcademicTerm(models.Model):
+    code = models.CharField(max_length=20, unique=True)
+    label = models.CharField(max_length=100)
+    starts_on = models.DateField(null=True)
+    ends_on = models.DateField(null=True)
+    phase = models.CharField(max_length=7, choices=TermPhase, default=TermPhase.PLANNED)
+
+    class Meta:
+        ordering = ["-starts_on", "code"]
+        constraints = [
+            models.CheckConstraint(condition=Q(phase__in=TermPhase.values), name="known_term_phase"),
+            models.CheckConstraint(
+                condition=Q(code="LEGACY", starts_on__isnull=True, ends_on__isnull=True)
+                | Q(starts_on__isnull=False, ends_on__isnull=False, starts_on__lte=F("ends_on")),
+                name="valid_term_dates",
+            ),
+        ]
+
+    def __str__(self):
+        return self.label
+
+
+class CatalogCourse(models.Model):
     code = models.CharField(max_length=20, unique=True)
     title = models.CharField(max_length=100)
 
+    def __str__(self):
+        return f"{self.code} · {self.title}"
+
+
+class Course(models.Model):
+    code = models.CharField(max_length=20, unique=True)
+    title = models.CharField(max_length=100)
+    catalog = models.ForeignKey(CatalogCourse, null=True, blank=True, on_delete=models.PROTECT)
+    term = models.ForeignKey(AcademicTerm, null=True, blank=True, on_delete=models.PROTECT)
+    section = models.CharField(max_length=16, default="01")
+
     class Meta:
         ordering = ["code"]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(catalog__isnull=True, term__isnull=True)
+                | Q(catalog__isnull=False, term__isnull=False),
+                name="paired_course_catalog_and_term",
+            ),
+            models.UniqueConstraint(fields=["catalog", "term", "section"], name="one_offering_section"),
+        ]
 
     def __str__(self):
         return f"{self.code} · {self.title}"
@@ -90,18 +137,28 @@ class EnrollmentStatus(models.TextChoices):
     WITHDRAWN = "WITHDRAWN", "Withdrawn"
 
 
+class WithdrawalReason(models.TextChoices):
+    STUDENT_REQUEST = "STUDENT_REQUEST", "Student request"
+    ADMINISTRATIVE = "ADMINISTRATIVE", "Administrative change"
+    OTHER = "OTHER", "Other"
+
+
 class Enrollment(models.Model):
     student = models.ForeignKey(Student, on_delete=models.PROTECT)
     course = models.ForeignKey(Course, on_delete=models.PROTECT)
     status = models.CharField(max_length=10, choices=EnrollmentStatus,
                               default=EnrollmentStatus.ACTIVE)
     created_at = models.DateTimeField(auto_now_add=True)
+    withdrawn_at = models.DateTimeField(null=True, blank=True)
+    withdrawal_reason = models.CharField(max_length=16, choices=WithdrawalReason, blank=True)
 
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=["student", "course"], name="one_enrollment"),
             models.CheckConstraint(condition=Q(status__in=EnrollmentStatus.values),
                                    name="known_enrollment_status"),
+            models.CheckConstraint(condition=Q(withdrawal_reason__in=[*WithdrawalReason.values, ""]),
+                                   name="known_withdrawal_reason"),
         ]
 
 
@@ -111,10 +168,39 @@ class Grade(models.Model):
     updated_by = models.ForeignKey(User, on_delete=models.PROTECT)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    revision = models.PositiveIntegerField(default=1)
 
     class Meta:
-        constraints = [models.CheckConstraint(condition=Q(score__gte=0, score__lte=10),
-                                              name="grade_between_zero_and_ten")]
+        constraints = [
+            models.CheckConstraint(condition=Q(score__gte=0, score__lte=10),
+                                   name="grade_between_zero_and_ten"),
+            models.CheckConstraint(condition=Q(revision__gte=1), name="positive_grade_revision"),
+        ]
+
+
+class RevisionSource(models.TextChoices):
+    BASELINE = "BASELINE", "Baseline snapshot"
+    CREATED = "CREATED", "Grade recorded"
+    EDITED = "EDITED", "Grade edited"
+
+
+class GradeRevision(models.Model):
+    grade = models.ForeignKey(Grade, on_delete=models.PROTECT, related_name="history")
+    revision = models.PositiveIntegerField()
+    score = models.DecimalField(max_digits=4, decimal_places=2)
+    recorded_by = models.ForeignKey(User, on_delete=models.PROTECT)
+    recorded_at = models.DateTimeField()
+    source = models.CharField(max_length=8, choices=RevisionSource)
+
+    class Meta:
+        ordering = ["-revision"]
+        constraints = [
+            models.UniqueConstraint(fields=["grade", "revision"], name="one_grade_snapshot_per_revision"),
+            models.CheckConstraint(condition=Q(revision__gte=1, score__gte=0, score__lte=10),
+                                   name="valid_grade_snapshot"),
+            models.CheckConstraint(condition=Q(source__in=RevisionSource.values),
+                                   name="known_grade_revision_source"),
+        ]
 
 
 class Event(models.TextChoices):
@@ -126,6 +212,9 @@ class Event(models.TextChoices):
     USER_DISABLED = "USER_DISABLED", "User disabled"
     USER_ENABLED = "USER_ENABLED", "User enabled"
     PASSWORD_CHANGED = "PASSWORD_CHANGED", "Password changed"
+    SESSIONS_REVOKED = "SESSIONS_REVOKED", "Other sessions revoked"
+    ACCOUNT_RECOVERED = "ACCOUNT_RECOVERED", "Account recovered"
+    CATALOG_PROVISIONED = "CATALOG_PROVISIONED", "Catalog or teaching changed"
     ROLE_ASSIGNED = "ROLE_ASSIGNED", "Role assigned"
     ROLE_REMOVED = "ROLE_REMOVED", "Role removed"
     GRADE_CREATED = "GRADE_CREATED", "Grade created"
@@ -144,7 +233,7 @@ class Result(models.TextChoices):
 
 
 class Audit(models.Model):
-    occurred_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    occurred_at = models.DateTimeField(auto_now_add=True)
     actor = models.ForeignKey(User, null=True, on_delete=models.PROTECT)
     event = models.CharField(max_length=32, choices=Event, db_index=True)
     target = models.CharField(max_length=24)
@@ -152,9 +241,11 @@ class Audit(models.Model):
     result = models.CharField(max_length=8, choices=Result)
     role = models.CharField(max_length=24, choices=Role, blank=True)
     reason = models.CharField(max_length=32, blank=True)
+    correlation_id = models.UUIDField(null=True, blank=True, db_index=True, editable=False)
 
     class Meta:
         ordering = ["-occurred_at", "-pk"]
+        indexes = [models.Index(fields=["-occurred_at", "-id"], name="audit_event_timeline_idx")]
         constraints = [
             models.CheckConstraint(condition=Q(event__in=Event.values), name="known_audit_event"),
             models.CheckConstraint(condition=Q(result__in=Result.values), name="known_audit_result"),

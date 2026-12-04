@@ -1,0 +1,9 @@
+/urs-stage-u5-verified-web-1 user=urs read_only=true dropped=[ALL] binds={}
+/urs-stage-u5-verified-db-1 user=postgres read_only=false dropped=[ALL] binds={}
+/urs-stage-u5-verified-proxy-1 user=101 read_only=true dropped=[ALL] binds={"8443/tcp":[{"HostIp":"127.0.0.1","HostPort":"58772"}]}
+libssl3t64:amd64	3.5.10-1~deb13u1
+openssl	3.5.10-1~deb13u1
+libssl3t64:amd64	3.5.10-1~deb13u1
+openssl	3.5.10-1~deb13u1
+libssl3t64:amd64	3.5.10-1~deb13u1
+openssl	3.5.10-1~deb13u1

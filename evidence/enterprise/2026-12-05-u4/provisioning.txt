@@ -1,0 +1,1 @@
+Five typed provisioning events, including one event for both identical assignment calls.

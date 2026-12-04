@@ -1,22 +1,32 @@
+from datetime import UTC, datetime, time
+
+from django import forms as django_forms
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
+from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
 from django.db.models import Prefetch, Q
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils import timezone
+from django.utils.html import format_html
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST
 
-from . import forms, login_throttle, policy
+from . import forms, login_throttle, policy, session_lifecycle
 from .http import Denial, account_state, audit, error, protected, scoped
-from .models import Audit, Enrollment, EnrollmentStatus, Event, Grade, Membership, Result, Role, Student, User
+from .models import (
+    Audit, Enrollment, EnrollmentStatus, Event, Grade, GradeRevision, Membership, Result,
+    RevisionSource, Role, Student, User,
+)
 from .policy import Action
+from .workspaces import metrics_for
 
 
 @never_cache
 @require_http_methods(["GET", "POST"])
 def sign_in(request):
-    if request.user.is_authenticated:
+    if request.user.is_authenticated and account_state(request):
         return redirect("dashboard")
     form = forms.LoginForm(request.POST if request.method == "POST" else None)
     failed = request.method == "POST"
@@ -44,6 +54,7 @@ def sign_in(request):
                     request.active_role = options[0] if len(options) == 1 else ""
                     login(request, current, backend=user.backend)
                     request.session["active_role"] = request.active_role
+                    session_lifecycle.start(request.session)
                     request.session.save()
                     audit(request, Event.LOGIN_SUCCESS, "session", current.pk)
                     return redirect("dashboard")
@@ -58,10 +69,9 @@ def sign_in(request):
 @require_POST
 def sign_out(request):
     if account_state(request):
-        actor, role = request.user.pk, request.active_role
-        logout(request)
-        Audit.objects.create(actor_id=actor, event=Event.LOGOUT, target="session",
-                             target_id=actor, role=role, result=Result.SUCCESS)
+        with transaction.atomic():
+            audit(request, Event.LOGOUT, "session", request.user.pk)
+            logout(request)
     return redirect("login")
 
 
@@ -76,6 +86,21 @@ def change_password(request):
         audit(request, Event.PASSWORD_CHANGED, "user", user.pk)
         return redirect("dashboard")
     return edit_page(request, "Change password", form, "Save password")
+
+
+@protected(methods=("GET", "POST"), target="user")
+def account_sessions(request):
+    form = forms.ConfirmForm(request.POST if request.method == "POST" else None)
+    if form.is_valid():
+        user = request.user
+        user.auth_epoch += 1
+        user.save(update_fields=["auth_epoch"])
+        update_session_auth_hash(request, user)
+        request.session.save()
+        audit(request, Event.SESSIONS_REVOKED, "user", user.pk)
+        return redirect("account_sessions")
+    return render(request, "sessions.html", {"form": form, **session_lifecycle.summary(request.session)},
+                  status=400 if request.method == "POST" else 200)
 
 
 @protected(methods=("GET", "POST"))
@@ -98,34 +123,14 @@ def select_role(request):
                      show_form=bool(request.role_choices))
 
 
-WORKSPACES = {
-    Role.STUDENT: [
-        ("My profile", "View your student record and update your contact information.", "my_profile"),
-        ("My enrollments and grades", "See enrolled courses and recorded grades.", "my_enrollments"),
-    ],
-    Role.LECTURER: [
-        ("Assigned courses", "Open a course roster and record grades for enrolled students.", "courses"),
-    ],
-    Role.REGISTRAR: [
-        ("Student records", "Create and maintain student profiles.", "students"),
-        ("Enrollments", "Register students in courses and update enrollment status.", "enrollments"),
-        ("Grade register", "Read recorded grades across all courses.", "registrar_grades"),
-    ],
-    Role.AUDITOR: [
-        ("Audit history", "Review and filter security events.", "audit_log"),
-        ("Access-control configuration", "Read permissions and current role memberships.", "policy"),
-    ],
-    Role.ADMIN: [
-        ("Accounts and roles", "Create accounts, change their status and manage role memberships.", "accounts"),
-    ],
-}
-
-
 @protected()
 def dashboard(request):
     if not request.active_role:
         return redirect("select_role")
-    return render(request, "dashboard.html", {"workspaces": WORKSPACES[request.active_role]})
+    return render(request, "dashboard.html", {
+        "metrics": metrics_for(request.user, request.active_role),
+        "summary_period": "Last 24 hours" if request.active_role == Role.AUDITOR else "",
+    })
 
 
 def edit_page(request, title, form, submit, *, detail="", show_form=True):
@@ -134,14 +139,19 @@ def edit_page(request, title, form, submit, *, detail="", show_form=True):
     }, status=400 if request.method == "POST" else 200)
 
 
-def table(request, title, headers, records, row, *, action=None, filters=None, status=200):
+def table(request, title, headers, records, row, *, action=None, filters=None, status=200,
+          page_params=None):
     page = Paginator(records, 20).get_page(request.GET.get("page"))
     rows = [row(obj) for obj in page.object_list]
     query = request.GET.copy()
     query.pop("page", None)
+    filter_query = bool(query)
+    for key, value in (page_params or {}).items():
+        query[key] = value
     return render(request, "table.html", {
         "title": title, "headers": headers, "rows": rows, "has_actions": any(actions for _, actions in rows),
         "page": page, "action": action, "filters": filters, "query": query.urlencode(),
+        "filter_query": filter_query,
     }, status=status)
 
 
@@ -186,12 +196,16 @@ def contact(request, pk):
 
 
 def enrollment_rows(queryset):
-    return queryset.select_related("course", "student", "grade").order_by("course__code",
-                                                                          "student__code")
+    return queryset.select_related("course__term", "student", "grade").order_by("course__code",
+                                                                                "student__code")
 
 
 def score(enrollment):
     return enrollment.grade.score if hasattr(enrollment, "grade") else "Pending"
+
+
+def offering_term(course):
+    return course.term.label if course.term_id else "—"
 
 
 @protected(Action.GRADE_READ, target="student", denied=Event.RECORD_ACCESS_DENIED)
@@ -202,16 +216,41 @@ def my_enrollments(request, pk=None):
     records = policy.enrollments(request.user, role)
     if pk is not None:
         records = records.filter(student=scoped(policy.students(request.user, role), pk))
-    return table(request, "My enrollments and grades", ["Course", "Title", "Status", "Grade / 10"],
+    return table(request, "My enrollments and grades", ["Course", "Title", "Term", "Status", "Grade / 10"],
                  enrollment_rows(records),
-                 lambda item: ([item.course.code, item.course.title, item.get_status_display(),
+                 lambda item: ([item.course.code, item.course.title, offering_term(item.course), item.get_status_display(),
                                 score(item)], []))
+
+
+def transcript_page(request, student):
+    rows = enrollment_rows(policy.enrollments(request.user, request.active_role).filter(student=student))
+    page = Paginator(rows, 50).get_page(request.GET.get("page"))
+    return render(request, "transcript.html", {"student": student, "page": page})
+
+
+@protected(Action.GRADE_READ, target="student", denied=Event.RECORD_ACCESS_DENIED)
+def my_transcript(request):
+    if request.active_role != Role.STUDENT:
+        raise Denial("ROLE_NOT_ALLOWED")
+    student = policy.students(request.user, request.active_role).first()
+    if student is None:
+        raise Denial("OUT_OF_SCOPE_OR_MISSING", 404)
+    return transcript_page(request, student)
+
+
+@protected(Action.GRADE_READ, target="student", denied=Event.RECORD_ACCESS_DENIED)
+def registrar_transcript(request, pk):
+    if request.active_role != Role.REGISTRAR:
+        raise Denial("ROLE_NOT_ALLOWED")
+    return transcript_page(request, scoped(policy.students(request.user, request.active_role), pk))
 
 
 @protected(Action.ROSTER, target="course", denied=Event.RECORD_ACCESS_DENIED)
 def assigned_courses(request):
-    return table(request, "Assigned courses", ["Code", "Course"], policy.courses(request.user),
-                 lambda item: ([item.code, item.title], [link("Open roster", "roster", item.pk)]))
+    records = policy.courses(request.user).select_related("term")
+    return table(request, "Assigned courses", ["Code", "Course", "Term"], records,
+                 lambda item: ([item.code, item.title, offering_term(item)],
+                               [link("Open roster", "roster", item.pk)]))
 
 
 @protected(Action.ROSTER, target="course", denied=Event.RECORD_ACCESS_DENIED)
@@ -225,6 +264,8 @@ def roster(request, pk):
         if item.status == EnrollmentStatus.ACTIVE:
             actions = [link("Edit grade", "edit_grade", item.grade.pk)] if hasattr(item, "grade") else [
                 link("Record grade", "new_grade", item.pk)]
+        if hasattr(item, "grade"):
+            actions.append(link("Grade history", "grade_history", item.grade.pk))
         return [item.student.code, item.student.full_name, item.get_status_display(), score(item)], actions
 
     return table(request, str(course), ["Student ID", "Name", "Status", "Grade / 10"], records, row,
@@ -245,18 +286,27 @@ def grade_page(request, *, enrollment_id=None, grade_id=None):
             audit(request, Event.GRADE_MODIFICATION_DENIED, "enrollment", enrollment.pk,
                   result=Result.DENIED, reason="GRADE_ALREADY_EXISTS")
         return error(request, 409)
-    form = forms.GradeForm(request.POST if request.method == "POST" else None,
-                           initial={"score": grade.score} if grade else None)
+    data = request.POST if request.method == "POST" else None
+    form = (forms.GradeEditForm(data, initial={"score": grade.score, "revision": grade.revision})
+            if grade is not None else forms.GradeForm(data))
     if form.is_valid():
-        event = Event.GRADE_UPDATED if grade else Event.GRADE_CREATED
-        grade = grade or Grade(enrollment=enrollment)
+        if grade is not None and form.cleaned_data["revision"] != grade.revision:
+            raise Denial("STALE_GRADE_REVISION", 409)
+        creating = grade is None
+        if creating:
+            grade = Grade(enrollment=enrollment)
         grade.score = form.cleaned_data["score"]
         grade.updated_by = request.user
-        if grade.pk is None:
+        if creating:
             grade.save(force_insert=True)
         else:
-            grade.save(update_fields=["score", "updated_by", "updated_at"])
-        audit(request, event, "grade", grade.pk)
+            grade.revision += 1
+            grade.save(update_fields=["score", "updated_by", "updated_at", "revision"])
+        GradeRevision.objects.create(
+            grade=grade, revision=grade.revision, score=grade.score, recorded_by=request.user,
+            recorded_at=grade.updated_at, source=RevisionSource.CREATED if creating else RevisionSource.EDITED,
+        )
+        audit(request, Event.GRADE_CREATED if creating else Event.GRADE_UPDATED, "grade", grade.pk)
         return redirect("roster", pk=enrollment.course_id)
     if request.method == "POST":
         target, target_id = ("grade", grade_id) if grade_id else ("enrollment", enrollment.pk)
@@ -278,6 +328,16 @@ def new_grade(request, pk):
     return grade_page(request, enrollment_id=pk)
 
 
+@protected(Action.GRADE_READ, target="grade", denied=Event.RECORD_ACCESS_DENIED)
+def grade_history(request, pk):
+    allowed = policy.grades(request.user, request.active_role).select_related("enrollment__course")
+    grade = scoped(allowed, pk)
+    return table(request, f"Grade history · {grade.enrollment.course.code}",
+                 ["Revision", "Grade / 10", "Recorded (UTC)", "Source"], grade.history.all(),
+                 lambda item: ([item.revision, item.score, item.recorded_at.strftime("%Y-%m-%d %H:%M:%S"),
+                                item.get_source_display()], []))
+
+
 @protected(Action.STUDENT_EDIT, target="student")
 def students(request):
     records, filters, status = search(request, policy.students(request.user, request.active_role),
@@ -285,7 +345,8 @@ def students(request):
     return table(request, "Student records", ["Student ID", "Name", "Program"],
                  records,
                  lambda item: ([item.code, item.full_name, item.program],
-                               [link("Edit record", "edit_student", item.pk)]),
+                               [link("Transcript", "registrar_transcript", item.pk),
+                                link("Edit record", "edit_student", item.pk)]),
                  action=link("Create student record", "create_student"), filters=filters, status=status)
 
 
@@ -330,9 +391,9 @@ def edit_student(request, pk):
 def enrollment_list(request):
     records = enrollment_rows(policy.enrollments(request.user, request.active_role))
     records, filters, status = search(request, records, "student__code", "student__full_name",
-                                      "course__code", "course__title")
-    return table(request, "Enrollments", ["Student", "Course", "Status"], records,
-                 lambda item: ([item.student, item.course, item.get_status_display()],
+                                      "course__code", "course__title", "course__term__code")
+    return table(request, "Enrollments", ["Student", "Course", "Term", "Status"], records,
+                 lambda item: ([item.student, item.course, offering_term(item.course), item.get_status_display()],
                                [link("Change status", "edit_enrollment", item.pk)]),
                  action=link("Create enrollment", "create_enrollment"), filters=filters, status=status)
 
@@ -361,9 +422,14 @@ def edit_enrollment(request, pk):
     form = forms.EnrollmentStatusForm(request.POST if request.method == "POST" else None,
                                       initial={"status": enrollment.status})
     if form.is_valid():
-        enrollment.status = form.cleaned_data["status"]
-        enrollment.save(update_fields=["status"])
-        audit(request, Event.ENROLLMENT_CHANGED, "enrollment", pk, reason="STATUS_UPDATED")
+        status = form.cleaned_data["status"]
+        if enrollment.status != status:
+            enrollment.status = status
+            if status == EnrollmentStatus.WITHDRAWN:
+                enrollment.withdrawn_at = timezone.now()
+                enrollment.withdrawal_reason = form.cleaned_data["reason"]
+            enrollment.save(update_fields=["status", "withdrawn_at", "withdrawal_reason"])
+            audit(request, Event.ENROLLMENT_CHANGED, "enrollment", pk, reason=status)
         return redirect("enrollments")
     return edit_page(request, "Change enrollment status", form, "Save status",
                      detail=f"{enrollment.student} · {enrollment.course}")
@@ -374,12 +440,13 @@ def registrar_grades(request):
     if request.active_role != Role.REGISTRAR:
         raise Denial("ROLE_NOT_ALLOWED")
     records = policy.grades(request.user, request.active_role).select_related(
-        "enrollment__student", "enrollment__course").order_by("enrollment__course__code",
+        "enrollment__student", "enrollment__course__term").order_by("enrollment__course__code",
                                                              "enrollment__student__code")
     records, filters, status = search(request, records, "enrollment__student__code",
                                       "enrollment__student__full_name", "enrollment__course__code")
-    return table(request, "Grade register", ["Student", "Course", "Grade / 10"], records,
-                 lambda grade: ([grade.enrollment.student, grade.enrollment.course, grade.score], []),
+    return table(request, "Grade register", ["Student", "Course", "Term", "Grade / 10"], records,
+                 lambda grade: ([grade.enrollment.student, grade.enrollment.course,
+                                 offering_term(grade.enrollment.course), grade.score], []),
                  filters=filters, status=status)
 
 
@@ -388,22 +455,67 @@ def audit_log(request):
     filters = forms.AuditFilter(request.GET)
     records = Audit.objects.all()
     valid = filters.is_valid()
+    ceiling = None
     if valid:
-        if filters.cleaned_data["event"]:
-            records = records.filter(event=filters.cleaned_data["event"])
-        if filters.cleaned_data["result"]:
-            records = records.filter(result=filters.cleaned_data["result"])
-        if filters.cleaned_data["date"]:
-            records = records.filter(occurred_at__date=filters.cleaned_data["date"])
+        try:
+            ceiling = django_forms.IntegerField(required=False, min_value=0, max_value=2**63 - 1).clean(
+                request.GET.get("through"))
+        except ValidationError:
+            filters.add_error(None, "The page reference is invalid. Clear filters and try again.")
+            valid = False
+    if valid:
+        if ceiling is None:
+            ceiling = records.order_by("-pk").values_list("pk", flat=True).first() or 0
+        records = records.filter(pk__lte=ceiling)
+        filters_by_field = {"event": "event", "result": "result",
+                            "actor": "actor_id", "request_id": "correlation_id"}
+        for filter_name, field in filters_by_field.items():
+            value = filters.cleaned_data[filter_name]
+            if value:
+                records = records.filter(**{field: value})
+        start, end = filters.cleaned_data["from_date"], filters.cleaned_data["to_date"]
+        if start:
+            records = records.filter(occurred_at__gte=datetime.combine(start, time.min, UTC))
+        if end:
+            records = records.filter(occurred_at__lte=datetime.combine(end, time.max, UTC))
     else:
         records = records.none()
     return table(request, "Audit history",
                  ["Time (UTC)", "Actor ID", "Role", "Event", "Target", "Result", "Reason"], records,
                  lambda item: ([item.occurred_at.strftime("%Y-%m-%d %H:%M:%S"), item.actor_id or "—",
-                                item.get_role_display() or "—", item.get_event_display(),
-                                f"{item.target} #{item.target_id}" if item.target_id else item.target,
+                                item.get_role_display() or "—",
+                                format_html('<a href="{}">{}</a>', reverse("audit_detail", args=[item.pk]),
+                                            item.get_event_display()),
+                                audit_target(item),
                                 item.get_result_display(), item.reason or "—"], []),
-                 filters=filters, status=200 if valid else 400)
+                 filters=filters, status=200 if valid else 400,
+                 page_params={"through": ceiling} if ceiling is not None else None)
+
+
+def audit_target(item):
+    return f"{item.target} #{item.target_id}" if item.target_id else item.target
+
+
+@protected(Action.AUDIT, target="audit")
+def audit_detail(request, pk):
+    item = scoped(Audit.objects.all(), pk)
+    if item.event in {Event.LOGIN_SUCCESS, Event.LOGIN_FAILURE, Event.LOGOUT,
+                      Event.PASSWORD_CHANGED, Event.SESSIONS_REVOKED, Event.ACCOUNT_RECOVERED}:
+        category = "Authentication and sessions"
+    elif item.event in {Event.USER_CREATED, Event.USER_DISABLED, Event.USER_ENABLED,
+                        Event.ROLE_ASSIGNED, Event.ROLE_REMOVED, Event.ROLE_SWITCHED}:
+        category = "Account and role administration"
+    elif item.event in {Event.GRADE_CREATED, Event.GRADE_UPDATED, Event.STUDENT_RECORD_CHANGED,
+                        Event.ENROLLMENT_CHANGED}:
+        category = "Academic operations"
+    elif item.event == Event.CATALOG_PROVISIONED:
+        category = "Trusted provisioning"
+    else:
+        category = "Access controls"
+    return render(request, "audit_detail.html", {
+        "item": item, "target": audit_target(item), "category": category,
+        "severity": "Information" if item.result == Result.SUCCESS else "Warning",
+    })
 
 
 @protected(Action.POLICY, target="policy")

@@ -1,0 +1,1 @@
+Staging recovery stopped. Archive checksum verification failed.

@@ -11,13 +11,13 @@ INSTALLED_APPS = ["django.contrib.auth", "django.contrib.contenttypes",
                   "django.contrib.sessions", "django.contrib.staticfiles", "urs"]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "urs.http.security_headers",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "urs.http.security_headers",
 ]
 DATABASES = {"default": {
     "ENGINE": "django.db.backends.postgresql",
@@ -52,6 +52,8 @@ PASSWORD_HASHERS = [
 LOGIN_URL = "login"
 SESSION_ENGINE = "django.contrib.sessions.backends.db"
 SESSION_COOKIE_AGE = 1800
+URS_SESSION_ABSOLUTE_SECONDS = 8 * 60 * 60
+URS_SESSION_TOUCH_SECONDS = 60
 URS_LOGIN_WINDOW_SECONDS = 300
 URS_LOGIN_IDENTITY_LIMIT = 8
 URS_LOGIN_SOURCE_LIMIT = 48
@@ -68,5 +70,6 @@ TIME_ZONE = "UTC"
 USE_TZ = True
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 STATIC_URL = "/static/"
+STATIC_ROOT = os.getenv("URS_STATIC_ROOT")
 STATICFILES_DIRS = [BASE_DIR / "static"]
 WHITENOISE_USE_FINDERS = True

@@ -11,6 +11,8 @@ The matrix uses the selected role for the current request. A dash is an explicit
 | Create or edit student records | — | — | All, eligible Student account for creation | — | — |
 | Create enrollment / change status | — | — | All | — | — |
 | Read grades | OWN | ASSIGNED | All | — | — |
+| Read grade revision history | OWN | ASSIGNED | All | — | — |
+| Open private transcript | OWN | — | All | — | — |
 | Create or update grades | — | ASSIGNED, active enrollment | — | — | — |
 | Read audit history / access-control configuration | — | — | — | Read only | — |
 | List, create, disable or re-enable accounts | — | — | — | — | All accounts, except self status changes |
@@ -18,4 +20,4 @@ The matrix uses the selected role for the current request. A dash is an explicit
 | Hard-delete academic records or accounts | — | — | — | — | — |
 | Edit courses, teaching assignments, policy or audit rows | — | — | — | — | — |
 
-All enabled accounts may log in, sign out, change their own password and select a currently assigned role. The web application appends security events internally. Registrar creation can read usernames only for enabled Student accounts without profiles.
+All enabled accounts may sign in, sign out, change their own password, revoke their other sessions and select a currently assigned role. The web application appends security events internally. Registrar creation can read usernames for eligible enabled Student accounts without profiles.

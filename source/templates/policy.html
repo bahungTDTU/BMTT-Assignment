@@ -4,6 +4,7 @@
 <a class="back" href="{% url 'dashboard' %}">← Workspace</a>
 <h1>Access-control configuration</h1>
 <p class="muted">Access requires an explicit permission from the active role. Academic permissions are limited by record ownership or course assignment where applicable.</p>
+<p class="muted">The live role matrix and memberships below are read-only. Audit events retain the active role recorded when the action occurred.</p>
 <div class="policy-grid">
   {% for role, actions in definitions %}
   <section class="panel"><h2>{{ role }}</h2>

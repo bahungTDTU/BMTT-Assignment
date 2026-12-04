@@ -1,24 +1,57 @@
+import json
+import logging
+from datetime import UTC, datetime
 from functools import wraps
+from time import perf_counter
+from uuid import uuid4
 
+from django.conf import settings
 from django.contrib.auth import HASH_SESSION_KEY, logout
 from django.db import transaction
 from django.shortcuts import redirect, render
+from django.utils.cache import add_never_cache_headers
 from django.utils.crypto import constant_time_compare
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
+from . import session_lifecycle
 from .models import Audit, Event, Result, Role, User
 from .policy import allowed, role_ids
+from .workspaces import navigation_for
+
+operations_log = logging.getLogger("urs.operations")
 
 
 def security_headers(get_response):
     def middleware(request):
+        started_at = perf_counter()
+        request.correlation_id = uuid4()
         response = get_response(request)
+        response.headers["X-Request-ID"] = str(request.correlation_id)
         response.headers.setdefault("Content-Security-Policy",
                                     "default-src 'none'; style-src 'self'; form-action 'self'; "
                                     "base-uri 'none'; frame-ancestors 'none'")
+        if getattr(settings, "URS_OPERATIONAL_LOGGING", False):
+            log_request(request, response, started_at)
         return response
     return middleware
+
+
+def log_request(request, response, started_at):
+    route = request.resolver_match.view_name if request.resolver_match else "unresolved"
+    if route in {"health_live", "health_ready"} and response.status_code == 200:
+        return
+    method = request.method if request.method in {"GET", "HEAD", "POST", "OPTIONS"} else "OTHER"
+    status = response.status_code
+    operations_log.info(json.dumps({
+        "time": datetime.now(UTC).isoformat(timespec="milliseconds"),
+        "request_id": str(request.correlation_id),
+        "method": method,
+        "route": route,
+        "status": status,
+        "duration_ms": round((perf_counter() - started_at) * 1000, 2),
+        "error_category": "service" if status >= 500 else "client" if status >= 400 else None,
+    }))
 
 
 def error(request, status):
@@ -30,8 +63,11 @@ def error(request, status):
         500: ("Service temporarily unavailable", "Try again in a moment."),
     }
     title, detail = messages[status]
-    return render(request, "error.html", {"title": title, "detail": detail, "status": status},
-                  status=status)
+    # Rendering a 500 must work even when the database-backed session cannot be read.
+    response = render(None if status == 500 else request, "error.html",
+                      {"title": title, "detail": detail, "status": status}, status=status)
+    add_never_cache_headers(response)
+    return response
 
 
 def bad_request(request, exception):
@@ -70,7 +106,8 @@ class Denial(Exception):
 def audit(request, event, target, target_id=None, *, result=Result.SUCCESS, reason=""):
     return Audit.objects.create(actor_id=request.user.pk, event=event, target=target,
                                 target_id=target_id, result=result,
-                                role=getattr(request, "active_role", ""), reason=reason)
+                                role=getattr(request, "active_role", ""), reason=reason,
+                                correlation_id=request.correlation_id)
 
 
 def account_state(request, lock_user_ids=()):
@@ -83,7 +120,8 @@ def account_state(request, lock_user_ids=()):
             current = None
     else:
         current = request.user
-    if current is None or not current.is_authenticated or not current.is_active:
+    if (current is None or not current.is_authenticated or not current.is_active
+            or not session_lifecycle.check(request.session)):
         if request.session.session_key is not None:
             logout(request)
         return False
@@ -92,6 +130,7 @@ def account_state(request, lock_user_ids=()):
     selected = request.session.get("active_role")
     request.active_role = selected if selected in request.role_choices else ""
     request.role_label = Role(request.active_role).label if request.active_role else ""
+    request.workspace_navigation = navigation_for(request.active_role)
     return True
 
 

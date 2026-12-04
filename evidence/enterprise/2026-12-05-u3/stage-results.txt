@@ -1,0 +1,31 @@
+U3 verification on 2026-12-05 (Asia/Saigon)
+
+Native PostgreSQL database urs_upgrade_u34_20261205 was created for this comparison.
+The baseline at 352a4dc8b71303263a8a98868408dadb611068e1 seeded nine synthetic accounts,
+ten memberships, two students, three courses, three teaching assignments, three
+enrollments and two grades. A synthetic withdrawn enrollment and one synthetic
+audit row were included before capture.
+
+python source/manage.py setup_urs --demo
+  Applying urs.0003_academic_history... OK
+  URS setup finished.
+python source/manage.py shell -v 0 -c "exec(open('scripts/snapshot_academic_state.py', encoding='utf-8').read())"
+  All eight count and SHA-256 pairs matched before and after U3.
+  Three legacy offerings, two exact baseline grade snapshots and one unknown
+  historical withdrawal time were verified.
+
+python -m pytest tests/test_enterprise_academic.py -q
+  6 passed in 3.65s before the additional withdrawal/grade race case.
+python -m pytest -q --junitxml=.local/enterprise-u3-windows.xml
+  76 passed in 24.74s on Windows with PostgreSQL and Edge.
+Compose test service, with current source, tests and database SQL mounted read-only
+  76 passed in 21.23s on Linux with PostgreSQL and Chromium.
+The final U4 suite also exercised the additional U3 withdrawal/grade race.
+
+Fresh Compose project urs-enterprise-u3
+  docker compose -p urs-enterprise-u3 --env-file .local/enterprise-u3.env up --build --wait web
+  Trusted manage_catalog created SE305, term F26 and offering SE305-F26-01,
+  advanced the term and assigned lecturer01.
+  Chromium ran scripts/smoke_demo.py against the fresh web service on that offering.
+  All five roles passed. The lecturer grade history and the student's private
+  transcript both showed the recorded grade. Withdrawal preserved the grade.

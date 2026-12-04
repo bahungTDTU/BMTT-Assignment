@@ -1,0 +1,16 @@
+ Volume urs-enterprise-u0_urs-data Creating
+ Container urs-enterprise-u0-db-1 Creating
+ Container urs-enterprise-u0-setup-1 Creating
+ Container urs-enterprise-u0-web-1 Creating
+ Container urs-enterprise-u0-db-1 Healthy
+ Container urs-enterprise-u0-setup-1 Exited
+ Container urs-enterprise-u0-web-1 Healthy
+ Container urs-enterprise-u0-smoke-run-a4604c7ed13a Creating
+Administrator provisions a Student account and receives HTTP 403 on the grade register.
+Registrar provisions a profile and enrollment, Lecturer grades it, Registrar reads the grade.
+Student reads their grade, updates contact details and changes their password.
+Withdrawal retains the grade and displays the updated enrollment status.
+Disabling and re-enabling an account invalidates the old session and allows a fresh sign-in.
+Dual-role account switches between separate Lecturer and Administrator workspaces.
+Auditor reads the application event trail through read-only filters.
+Mobile sign-in is visible at 375 px without horizontal overflow.

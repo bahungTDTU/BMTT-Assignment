@@ -1,5 +1,7 @@
 # Verification evidence
 
+This table preserves the original baseline artifacts. For the current local review, use [U7 clean archive verification](enterprise/README.md#u7), [U6 performance and accessibility](enterprise/README.md#u6), and the [assignment comparison](../docs/traceability.md). The original console, screenshots and result sheet remain available below.
+
 Validation used synthetic data. Native tests ran on Windows with Python 3.12.16, Django 5.2.20, PostgreSQL 16.14 and Microsoft Edge. The Docker Compose demo used PostgreSQL 16.16. The browser acceptance run used the normal web process with the `urs_app` identity. Pytest uses a separate PostgreSQL database and opens dedicated runtime connections for privilege checks.
 
 | Artifact | Requirement or test | Method |

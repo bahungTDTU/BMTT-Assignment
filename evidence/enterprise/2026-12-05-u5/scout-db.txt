@@ -1,0 +1,207 @@
+    i New version 1.30.0 available (installed version is 1.28.0) at https://github.com/docker/scout-cli
+    ...Storing image for indexing
+    v Image stored for indexing
+    ...Indexing
+    v Indexed 209 packages
+    x Detected 1 vulnerable package with 34 vulnerabilities
+
+
+## Overview
+
+                   │             Analyzed Image              
+───────────────────┼─────────────────────────────────────────
+ Target            │  local://urs-stage-u5-origin-db:latest  
+   digest          │  834ea4509c75                           
+   platform        │ linux/amd64                             
+   vulnerabilities │    4C    30H     0M     0L              
+   size            │ 170 MB                                  
+   packages        │ 209                                     
+
+
+## Packages and Vulnerabilities
+
+   4C    30H     0M     0L  stdlib 1.24.6
+pkg:golang/stdlib@1.24.6
+
+    x CRITICAL CVE-2025-68121
+      https://scout.docker.com/v/CVE-2025-68121?s=golang&n=stdlib&t=golang&vr=%3C1.24.13
+      Affected range : <1.24.13 
+      Fixed version  : 1.24.13  
+    
+    x CRITICAL CVE-2026-56857
+      https://scout.docker.com/v/CVE-2026-56857?s=golang&n=stdlib&t=golang&vr=%3C1.26.9
+      Affected range : <1.26.9 
+      Fixed version  : 1.26.9  
+    
+    x CRITICAL CVE-2026-39821
+      https://scout.docker.com/v/CVE-2026-39821?s=golang&n=stdlib&t=golang&vr=%3C1.25.13
+      Affected range : <1.25.13 
+      Fixed version  : 1.25.13  
+    
+    x CRITICAL CVE-2026-78663
+      https://scout.docker.com/v/CVE-2026-78663?s=golang&n=stdlib&t=golang&vr=%3C1.26.9
+      Affected range : <1.26.9 
+      Fixed version  : 1.26.9  
+    
+    x HIGH CVE-2026-39822
+      https://scout.docker.com/v/CVE-2026-39822?s=golang&n=stdlib&t=golang&vr=%3C1.25.12
+      Affected range : <1.25.12 
+      Fixed version  : 1.25.12  
+    
+    x HIGH CVE-2026-97032
+      https://scout.docker.com/v/CVE-2026-97032?s=golang&n=stdlib&t=golang&vr=%3C1.26.9
+      Affected range : <1.26.9 
+      Fixed version  : 1.26.9  
+    
+    x HIGH CVE-2026-97031
+      https://scout.docker.com/v/CVE-2026-97031?s=golang&n=stdlib&t=golang&vr=%3C1.26.9
+      Affected range : <1.26.9 
+      Fixed version  : 1.26.9  
+    
+    x HIGH CVE-2026-94440
+      https://scout.docker.com/v/CVE-2026-94440?s=golang&n=stdlib&t=golang&vr=%3C1.26.9
+      Affected range : <1.26.9 
+      Fixed version  : 1.26.9  
+    
+    x HIGH CVE-2026-94439
+      https://scout.docker.com/v/CVE-2026-94439?s=golang&n=stdlib&t=golang&vr=%3C1.26.9
+      Affected range : <1.26.9 
+      Fixed version  : 1.26.9  
+    
+    x HIGH CVE-2026-78669
+      https://scout.docker.com/v/CVE-2026-78669?s=golang&n=stdlib&t=golang&vr=%3C1.26.9
+      Affected range : <1.26.9 
+      Fixed version  : 1.26.9  
+    
+    x HIGH CVE-2026-78667
+      https://scout.docker.com/v/CVE-2026-78667?s=golang&n=stdlib&t=golang&vr=%3C1.26.9
+      Affected range : <1.26.9 
+      Fixed version  : 1.26.9  
+    
+    x HIGH CVE-2026-78660
+      https://scout.docker.com/v/CVE-2026-78660?s=golang&n=stdlib&t=golang&vr=%3C1.26.9
+      Affected range : <1.26.9 
+      Fixed version  : 1.26.9  
+    
+    x HIGH CVE-2026-78659
+      https://scout.docker.com/v/CVE-2026-78659?s=golang&n=stdlib&t=golang&vr=%3C1.26.9
+      Affected range : <1.26.9 
+      Fixed version  : 1.26.9  
+    
+    x HIGH CVE-2026-56866
+      https://scout.docker.com/v/CVE-2026-56866?s=golang&n=stdlib&t=golang&vr=%3C1.26.9
+      Affected range : <1.26.9 
+      Fixed version  : 1.26.9  
+    
+    x HIGH CVE-2026-56862
+      https://scout.docker.com/v/CVE-2026-56862?s=golang&n=stdlib&t=golang&vr=%3C1.25.13
+      Affected range : <1.25.13 
+      Fixed version  : 1.25.13  
+    
+    x HIGH CVE-2026-56859
+      https://scout.docker.com/v/CVE-2026-56859?s=golang&n=stdlib&t=golang&vr=%3C1.25.13
+      Affected range : <1.25.13 
+      Fixed version  : 1.25.13  
+    
+    x HIGH CVE-2026-56853
+      https://scout.docker.com/v/CVE-2026-56853?s=golang&n=stdlib&t=golang&vr=%3C1.25.13
+      Affected range : <1.25.13 
+      Fixed version  : 1.25.13  
+    
+    x HIGH CVE-2026-42504
+      https://scout.docker.com/v/CVE-2026-42504?s=golang&n=stdlib&t=golang&vr=%3C1.25.11
+      Affected range : <1.25.11 
+      Fixed version  : 1.25.11  
+    
+    x HIGH CVE-2026-42499
+      https://scout.docker.com/v/CVE-2026-42499?s=golang&n=stdlib&t=golang&vr=%3C1.25.10
+      Affected range : <1.25.10 
+      Fixed version  : 1.25.10  
+    
+    x HIGH CVE-2026-39836
+      https://scout.docker.com/v/CVE-2026-39836?s=golang&n=stdlib&t=golang&vr=%3C1.25.10
+      Affected range : <1.25.10 
+      Fixed version  : 1.25.10  
+    
+    x HIGH CVE-2026-39820
+      https://scout.docker.com/v/CVE-2026-39820?s=golang&n=stdlib&t=golang&vr=%3C1.25.10
+      Affected range : <1.25.10 
+      Fixed version  : 1.25.10  
+    
+    x HIGH CVE-2026-33818
+      https://scout.docker.com/v/CVE-2026-33818?s=golang&n=stdlib&t=golang&vr=%3C1.25.13
+      Affected range : <1.25.13 
+      Fixed version  : 1.25.13  
+    
+    x HIGH CVE-2026-33814
+      https://scout.docker.com/v/CVE-2026-33814?s=golang&n=stdlib&t=golang&vr=%3C1.25.10
+      Affected range : <1.25.10 
+      Fixed version  : 1.25.10  
+    
+    x HIGH CVE-2026-33811
+      https://scout.docker.com/v/CVE-2026-33811?s=golang&n=stdlib&t=golang&vr=%3C1.25.10
+      Affected range : <1.25.10 
+      Fixed version  : 1.25.10  
+    
+    x HIGH CVE-2026-32283
+      https://scout.docker.com/v/CVE-2026-32283?s=golang&n=stdlib&t=golang&vr=%3C1.25.9
+      Affected range : <1.25.9 
+      Fixed version  : 1.25.9  
+    
+    x HIGH CVE-2026-32281
+      https://scout.docker.com/v/CVE-2026-32281?s=golang&n=stdlib&t=golang&vr=%3C1.25.9
+      Affected range : <1.25.9 
+      Fixed version  : 1.25.9  
+    
+    x HIGH CVE-2026-32280
+      https://scout.docker.com/v/CVE-2026-32280?s=golang&n=stdlib&t=golang&vr=%3C1.25.9
+      Affected range : <1.25.9 
+      Fixed version  : 1.25.9  
+    
+    x HIGH CVE-2026-25679
+      https://scout.docker.com/v/CVE-2026-25679?s=golang&n=stdlib&t=golang&vr=%3C1.25.8
+      Affected range : <1.25.8 
+      Fixed version  : 1.25.8  
+    
+    x HIGH CVE-2025-61729
+      https://scout.docker.com/v/CVE-2025-61729?s=golang&n=stdlib&t=golang&vr=%3C1.24.11
+      Affected range : <1.24.11 
+      Fixed version  : 1.24.11  
+    
+    x HIGH CVE-2025-61726
+      https://scout.docker.com/v/CVE-2025-61726?s=golang&n=stdlib&t=golang&vr=%3C1.24.12
+      Affected range : <1.24.12 
+      Fixed version  : 1.24.12  
+    
+    x HIGH CVE-2025-61725
+      https://scout.docker.com/v/CVE-2025-61725?s=golang&n=stdlib&t=golang&vr=%3C1.24.8
+      Affected range : <1.24.8 
+      Fixed version  : 1.24.8  
+    
+    x HIGH CVE-2025-61723
+      https://scout.docker.com/v/CVE-2025-61723?s=golang&n=stdlib&t=golang&vr=%3C1.24.8
+      Affected range : <1.24.8 
+      Fixed version  : 1.24.8  
+    
+    x HIGH CVE-2025-58188
+      https://scout.docker.com/v/CVE-2025-58188?s=golang&n=stdlib&t=golang&vr=%3C1.24.8
+      Affected range : <1.24.8 
+      Fixed version  : 1.24.8  
+    
+    x HIGH CVE-2025-58187
+      https://scout.docker.com/v/CVE-2025-58187?s=golang&n=stdlib&t=golang&vr=%3C1.24.9
+      Affected range : <1.24.9 
+      Fixed version  : 1.24.9  
+    
+
+
+34 vulnerabilities found in 1 package
+  CRITICAL  4  
+  HIGH      30 
+  MEDIUM    0  
+  LOW       0  
+
+
+What's next:
+    View base image update recommendations → docker scout recommendations local://urs-stage-u5-origin-db:latest
+

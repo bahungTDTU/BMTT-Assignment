@@ -5,7 +5,7 @@ from django.contrib.auth import password_validation
 from django.contrib.auth.forms import PasswordChangeForm
 from django.core.validators import MaxLengthValidator, RegexValidator
 
-from .models import Enrollment, EnrollmentStatus, Event, Membership, Result, Role, Student, User
+from .models import Enrollment, EnrollmentStatus, Event, Membership, Result, Role, Student, User, WithdrawalReason
 
 
 class AllowedFields:
@@ -79,12 +79,24 @@ class EnrollmentCreateForm(AllowedFields, forms.ModelForm):
 
 class EnrollmentStatusForm(AllowedFields, forms.Form):
     status = forms.ChoiceField(choices=EnrollmentStatus)
+    reason = forms.ChoiceField(label="Withdrawal reason", choices=[("", "Not specified"), *WithdrawalReason.choices],
+                               required=False)
+
+    def clean(self):
+        cleaned = super().clean()
+        if cleaned.get("reason") and cleaned.get("status") != EnrollmentStatus.WITHDRAWN:
+            self.add_error("reason", "Select a reason only when withdrawing the enrollment.")
+        return cleaned
 
 
 class GradeForm(AllowedFields, forms.Form):
     score = forms.DecimalField(min_value=Decimal("0"), max_value=Decimal("10"),
                                max_digits=4, decimal_places=2,
                                help_text="Enter a value from 0.00 to 10.00.")
+
+
+class GradeEditForm(GradeForm):
+    revision = forms.IntegerField(min_value=1, max_value=2**31 - 1, widget=forms.HiddenInput)
 
 
 class AccountForm(AllowedFields, forms.Form):
@@ -124,8 +136,27 @@ class ConfirmForm(AllowedFields, forms.Form):
 class AuditFilter(forms.Form):
     event = forms.ChoiceField(choices=[("", "All events"), *Event.choices], required=False)
     result = forms.ChoiceField(choices=[("", "All results"), *Result.choices], required=False)
-    date = forms.DateField(required=False, widget=forms.DateInput(attrs={"type": "date"}))
+    actor = forms.IntegerField(label="Actor ID", required=False, min_value=1, max_value=2**63 - 1)
+    from_date = forms.DateField(required=False, label="From date (UTC)",
+                                widget=forms.DateInput(attrs={"type": "date"}))
+    to_date = forms.DateField(required=False, label="Through date (UTC)",
+                              widget=forms.DateInput(attrs={"type": "date"}))
+    request_id = forms.UUIDField(label="Request ID", required=False)
+    date = forms.DateField(required=False, widget=forms.HiddenInput)
+
+    def clean(self):
+        values = super().clean()
+        day = values.get("date")
+        start, end = values.get("from_date"), values.get("to_date")
+        if day and (start or end):
+            raise forms.ValidationError("Use a date range or a single date.")
+        if start and end and start > end:
+            self.add_error("to_date", "Enter a date on or after the start date.")
+        if day:
+            values["from_date"] = values["to_date"] = day
+        return values
 
 
 class SearchForm(forms.Form):
-    q = forms.CharField(label="Search", required=False, max_length=80)
+    q = forms.CharField(label="Search", required=False, max_length=80,
+                        widget=forms.TextInput(attrs={"type": "search"}))

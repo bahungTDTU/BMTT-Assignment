@@ -13,6 +13,29 @@ from urs.models import User
 DATABASE_DIR = Path(__file__).resolve().parents[4] / "database"
 
 
+def validate_runtime_role(cursor):
+    cursor.execute("""
+        SELECT oid, rolcanlogin,
+               rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication OR rolbypassrls OR rolinherit
+        FROM pg_roles
+        WHERE rolname = 'urs_app'
+    """)
+    role_id, can_login, elevated = cursor.fetchone()
+    if not can_login or elevated:
+        raise CommandError("urs_app requires LOGIN and restricted role attributes.")
+    cursor.execute("SELECT EXISTS (SELECT FROM pg_auth_members WHERE member = %s)", [role_id])
+    if cursor.fetchone()[0]:
+        raise CommandError("urs_app must not have PostgreSQL role memberships.")
+    cursor.execute("""
+        SELECT EXISTS (SELECT FROM pg_database WHERE datname = current_database() AND datdba = %(role)s)
+            OR EXISTS (SELECT FROM pg_namespace WHERE nspowner = %(role)s)
+            OR EXISTS (SELECT FROM pg_class WHERE relowner = %(role)s)
+            OR EXISTS (SELECT FROM pg_proc WHERE proowner = %(role)s)
+    """, {"role": role_id})
+    if cursor.fetchone()[0]:
+        raise CommandError("urs_app must not own the database or its objects.")
+
+
 class Command(BaseCommand):
     help = "Migrate and configure a URS database using its trusted owner connection."
 
@@ -53,8 +76,9 @@ class Command(BaseCommand):
             if cursor.fetchone() is None:
                 cursor.execute("CREATE ROLE urs_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE "
                                "NOREPLICATION NOBYPASSRLS NOINHERIT")
+            validate_runtime_role(cursor)
             cursor.execute(sql.SQL("ALTER ROLE urs_app PASSWORD {}").format(sql.Literal(password)))
-            cursor.execute(sql.SQL("REVOKE ALL ON DATABASE {} FROM PUBLIC").format(
+            cursor.execute(sql.SQL("REVOKE ALL ON DATABASE {} FROM PUBLIC, urs_app").format(
                 sql.Identifier(database)))
             cursor.execute(sql.SQL("GRANT CONNECT ON DATABASE {} TO urs_app").format(
                 sql.Identifier(database)))

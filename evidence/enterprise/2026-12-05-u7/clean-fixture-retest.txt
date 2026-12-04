@@ -1,0 +1,3 @@
+Before pytest: urs_app absent from this fresh cluster.
+1 passed in 0.89s
+Clean db-test cluster has no pre-existing urs_app role.

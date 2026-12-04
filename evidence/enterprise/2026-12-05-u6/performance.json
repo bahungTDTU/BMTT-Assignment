@@ -1,0 +1,174 @@
+{
+  "workers": 10,
+  "failures": [],
+  "missing_server_measurements": 0,
+  "phases": {
+    "login-form": {
+      "requests": 10,
+      "duration_seconds": 0.068,
+      "requests_per_second": 147.06,
+      "unexpected_statuses": 0,
+      "5xx": 0,
+      "client_ms": {
+        "p50": 56.19,
+        "p95": 65.4
+      },
+      "server_ms": {
+        "p50": 3.16,
+        "p95": 40.37
+      }
+    },
+    "login": {
+      "requests": 10,
+      "duration_seconds": 0.81,
+      "requests_per_second": 12.35,
+      "unexpected_statuses": 0,
+      "5xx": 0,
+      "client_ms": {
+        "p50": 498.21,
+        "p95": 808.11
+      },
+      "server_ms": {
+        "p50": 150.43,
+        "p95": 193.54
+      }
+    },
+    "first-reads": {
+      "requests": 10,
+      "duration_seconds": 0.14,
+      "requests_per_second": 71.43,
+      "unexpected_statuses": 0,
+      "5xx": 0,
+      "client_ms": {
+        "p50": 83.07,
+        "p95": 138.16
+      },
+      "server_ms": {
+        "p50": 25.91,
+        "p95": 33.53
+      }
+    },
+    "warmup": {
+      "requests": 30,
+      "duration_seconds": 0.417,
+      "requests_per_second": 71.94,
+      "unexpected_statuses": 0,
+      "5xx": 0,
+      "client_ms": {
+        "p50": 130.55,
+        "p95": 148.75
+      },
+      "server_ms": {
+        "p50": 24.86,
+        "p95": 32.89
+      }
+    },
+    "warm-reads": {
+      "requests": 240,
+      "duration_seconds": 2.664,
+      "requests_per_second": 90.09,
+      "unexpected_statuses": 0,
+      "5xx": 0,
+      "client_ms": {
+        "p50": 109.17,
+        "p95": 130.84
+      },
+      "server_ms": {
+        "p50": 20.46,
+        "p95": 27.95
+      }
+    },
+    "mixed": {
+      "requests": 88,
+      "duration_seconds": 0.954,
+      "requests_per_second": 92.24,
+      "unexpected_statuses": 0,
+      "5xx": 0,
+      "client_ms": {
+        "p50": 105.26,
+        "p95": 114.15
+      },
+      "server_ms": {
+        "p50": 20.25,
+        "p95": 26.04
+      }
+    },
+    "verification": {
+      "requests": 4,
+      "duration_seconds": 0.041,
+      "requests_per_second": 97.56,
+      "unexpected_statuses": 0,
+      "5xx": 0,
+      "client_ms": {
+        "p50": 21.5,
+        "p95": 41.21
+      },
+      "server_ms": {
+        "p50": 19.09,
+        "p95": 19.99
+      }
+    }
+  },
+  "warm_routes_server_ms": {
+    "assigned": {
+      "requests": 16,
+      "p50": 16.31,
+      "p95": 20.67
+    },
+    "audit-filter": {
+      "requests": 16,
+      "p50": 25.83,
+      "p95": 33.71
+    },
+    "audit-history": {
+      "requests": 16,
+      "p50": 25.86,
+      "p95": 30.24
+    },
+    "enrollments": {
+      "requests": 16,
+      "p50": 25.03,
+      "p95": 30.52
+    },
+    "grade-history": {
+      "requests": 16,
+      "p50": 19.47,
+      "p95": 25.92
+    },
+    "grade-register": {
+      "requests": 16,
+      "p50": 25.05,
+      "p95": 31.35
+    },
+    "policy": {
+      "requests": 16,
+      "p50": 16.72,
+      "p95": 20.12
+    },
+    "roster": {
+      "requests": 16,
+      "p50": 24.64,
+      "p95": 30.22
+    },
+    "student-enrollments": {
+      "requests": 32,
+      "p50": 20.63,
+      "p95": 27.04
+    },
+    "student-home": {
+      "requests": 32,
+      "p50": 15.02,
+      "p95": 18.75
+    },
+    "student-records": {
+      "requests": 16,
+      "p50": 16.56,
+      "p95": 20.51
+    },
+    "student-transcript": {
+      "requests": 32,
+      "p50": 20.09,
+      "p95": 26.34
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "workload_seeded": false,
+  "runtime": "urs_app",
+  "database_bytes": 9714711,
+  "students": 2,
+  "enrollments": 3,
+  "audit_events": 17,
+  "counts": {
+    "students": 5,
+    "students-one": 5,
+    "enrollments": 5,
+    "grade-register": 5,
+    "audit": 6,
+    "roster": 6
+  },
+  "plans": {
+    "audit-timeline": {
+      "nodes": [
+        [
+          "Limit",
+          null
+        ],
+        [
+          "Sort",
+          null
+        ],
+        [
+          "Index Scan",
+          "urs_audit_event_0e62de8d_like"
+        ]
+      ],
+      "execution_ms": 0.061,
+      "rows": 0,
+      "shared_hits": 7,
+      "shared_reads": 0
+    },
+    "assigned-roster": {
+      "nodes": [
+        [
+          "Limit",
+          null
+        ],
+        [
+          "Sort",
+          null
+        ],
+        [
+          "Nested Loop",
+          null
+        ],
+        [
+          "Nested Loop",
+          null
+        ],
+        [
+          "Nested Loop",
+          null
+        ],
+        [
+          "Index Scan",
+          "urs_course_pkey"
+        ],
+        [
+          "Seq Scan",
+          "urs_academicterm"
+        ],
+        [
+          "Nested Loop",
+          null
+        ],
+        [
+          "Hash Join",
+          null
+        ],
+        [
+          "Seq Scan",
+          "urs_student"
+        ],
+        [
+          "Hash",
+          null
+        ],
+        [
+          "Bitmap Heap Scan",
+          "urs_enrollment"
+        ],
+        [
+          "Bitmap Index Scan",
+          "urs_enrollment_course_id_c529ef19"
+        ],
+        [
+          "Materialize",
+          null
+        ],
+        [
+          "Nested Loop",
+          null
+        ],
+        [
+          "Index Only Scan",
+          "urs_course_pkey"
+        ],
+        [
+          "Index Only Scan",
+          "one_teaching_assignment"
+        ],
+        [
+          "Index Scan",
+          "urs_grade_enrollment_id_key"
+        ]
+      ],
+      "execution_ms": 0.139,
+      "rows": 2,
+      "shared_hits": 13,
+      "shared_reads": 0
+    }
+  }
+}

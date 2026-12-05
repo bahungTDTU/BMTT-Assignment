@@ -24,6 +24,10 @@ Optional TOTP leaves account enrollment a local policy decision. Public hosting,
 
 ## Release and course submission
 
-Start the extracted demo with `python scripts/run_demo.py start`. Use disposable PostgreSQL for tests. The technical review includes evidence and exact-source checks for 134 cases each on Windows/Edge and Linux/Chromium. Hosted verification awaits an authorized candidate commit. The project owner accepted the existing stack for this project and the defensive T18/T19 results for engineering progression. Literal T18 and T19 coverage remains partial.
+Start the extracted demo with `python scripts/run_demo.py start`. Use disposable PostgreSQL for tests. The technical review includes evidence and exact-source checks for 134 cases each on Windows/Edge and Linux/Chromium. Hosted verification awaits an authorized candidate commit. The project owner accepted the existing stack for this project and the defensive T18/T19 results for engineering progression. At the 2026-12-05 V3 handoff, literal T18 and T19 coverage was partial.
 
 The neutral archive uses `URS_V3_REVIEW/`. The official team still needs to confirm the class, group and student identifiers, obtain the three real contribution PDFs, and record and verify a permitted link to the eight-minute-or-shorter demo. Use the [recording outline](../../demo-script.md) and [contribution template](../../../contribution/statement-template.md).
+
+## Final assignment closure · 2026-12-05
+
+The final assignment run closes the literal coverage gap recorded at V3 handoff. T54–T55 passed for T18 and T56–T57 passed for T19. The final Compose/Chromium suite recorded 158 collected, 158 passed, 0 failed, 0 skipped. [Final verification](../../../evidence/final/2026-12-05/verification.md)

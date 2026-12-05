@@ -21,3 +21,7 @@
 | V4-G15 | PASS locally | Reviewed eight A4 pages, diagrams, product dossier, evidence and screenshot atlas. [Report](../../../report.pdf) · [Handoff](handoff.md) |
 | V4-G16 | PASS locally | The assembled review ZIP passed exact runtime comparison, fresh extraction and five-role demo smoke. See the detached receipt for the final ZIP and PDF checksums. [Final verification](../../../evidence/enterprise/2026-12-05-v4-10/verification.md) |
 | V4-G17 | BLOCKED | Team to confirm official identifiers, three real individual statements and the accessible recording within eight minutes. Exact academic T18/T19 gaps are tracked in V4-G02. [Original deliverables](../../traceability.md) |
+
+## Final assignment closure · 2026-12-05
+
+V4-G02 is **VERIFIED** for assignment coverage. T54–T55 passed for literal T18 and T56–T57 passed for literal T19. V4-G17 still requires official identifiers, genuine contribution statements and an accessible recording. The final Compose/Chromium suite recorded 158 collected, 158 passed, 0 failed, 0 skipped. [Final verification](../../../evidence/final/2026-12-05/verification.md)

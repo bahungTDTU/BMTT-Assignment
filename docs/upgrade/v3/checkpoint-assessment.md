@@ -14,3 +14,7 @@ Local review date 2026-12-05. Continuation starts from `51253aee2dce9507e87984ef
 | Official submission | BLOCKED | Official identifiers, actual individual contributions and the team's verified video remain outstanding. [Checklist](../release-checklist.md) |
 
 The run used disposable synthetic projects `urs-v3-r0` and `urs-v3-native-db`. Full runner output, the test inventory and Django checks are in ignored `.local/v3-r0-*` files. Evidence for later changes must identify its own tested files and results.
+
+## Final assignment closure · 2026-12-05
+
+The final assignment run closes the literal T18/T19 gaps recorded at the V3 checkpoint. T04 was verified in R1, and T54–T55 and T56–T57 passed for T18 and T19 respectively. The final Compose/Chromium suite recorded 158 collected, 158 passed, 0 failed, 0 skipped. [Final verification](../../../evidence/final/2026-12-05/verification.md)

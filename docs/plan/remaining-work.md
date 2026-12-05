@@ -1,0 +1,113 @@
+# Kế hoạch hoàn thiện bài nộp URS
+
+Ngày lập: 05/12/2026. Nguồn: đề `IS_Assignment_2026.pdf` (8 trang) và trạng thái repo tại commit `cecd63b`.
+
+Codex làm những việc kỹ thuật. Những việc cần danh tính và đóng góp thật của từng thành viên thì nhóm phải tự làm. Codex **không được** bịa tên, MSSV, số giờ, commit hay nội dung đóng góp.
+
+---
+
+## 1. Hiện trạng so với đề
+
+| Hạng mục của đề | Trạng thái | Việc còn lại |
+|---|---|---|
+| Task 1: threat model ≥ 8 mối đe dọa và DFD | Xong | Không có |
+| Task 2: ma trận phân quyền và giải thích ≤ 2 trang | Xong | Codex kiểm tra lại độ dài (C5) |
+| Task 3: cài đặt kiểm soát và audit events | Xong | Không có |
+| Task 4: T01–T20 và các test bổ sung | **T18, T19 mới đạt một phần** | C1, C2, C3 |
+| Task 5: ≥ 3 rủi ro còn lại | Xong (6 rủi ro) | Không có |
+| report.pdf dài 5–10 trang, đủ các mục | Còn thiếu thông tin nhóm và mục đóng góp cá nhân | C5 và H1 |
+| contribution/member-a/b/c.pdf | **Chưa có** | H3 và C6 |
+| demo-video-link.txt | **PENDING** | H5 |
+| Đặt tên `ClassID_GroupID_StudentID` và đúng cấu trúc thư mục | Chưa làm | C7 |
+| Lịch sử commit cho thấy đóng góp của cả 3 thành viên | **Toàn bộ 12 commit do một tác giả** | H2 |
+
+---
+
+## 2. Danh sách việc
+
+### Việc Codex làm (brief nằm trong `docs/plan/codex-tasks/`)
+
+| ID | Việc | Phụ thuộc | Đầu ra | Kiểm tra |
+|---|---|---|---|---|
+| **C1** ✅ | Test T18 đúng kịch bản: chuỗi SQL injection thật ở form đăng nhập và ô tìm kiếm | Không có | `tests/test_assignment_literal.py` | pytest qua Docker. Claude đã sửa payload và chạy kiểm tra |
+| **C2** ✅ | Test T19 đúng kịch bản: `<script>` và `onerror` được lưu rồi hiển thị, không thực thi trong trình duyệt | Không có (chạy chung với C1) | Cùng file với C1 | pytest browser qua Docker. Đã chạy kiểm tra |
+| **C3** ✅ | Chạy hồi quy toàn bộ trên Docker và thu bằng chứng (console, JUnit, ảnh T18/T19). Claude chạy phần Docker | C1, C2 | `evidence/final/2026-12-05/` | 158/158 pass |
+| **C4** ✅ | Đồng bộ tài liệu: đổi T18/T19 từ "Partial" sang "Verified" ở mọi nơi | C3 | Các file trong `docs/`, `evidence/evidence-index.md` | Claude đã review diff |
+| **C5** ✅ | Report: đọc thông tin nhóm từ `submission/team.json`, thêm mục "Individual contribution summary", build lại PDF, kiểm tra 5–10 trang | C4 | `scripts/build_report.py`, `docs/report.md`, `report.pdf` | Đếm trang, kiểm tra đủ các mục |
+| **C6** ✅ | Công cụ chuyển `contribution/member-*.md` (do thành viên viết) sang PDF, kèm phụ lục commit lấy từ `git log` | Không có | `scripts/build_contributions.py` | Từ chối build nếu còn chữ "Pending" |
+| **C7** ✅ | Đóng gói bài nộp chính thức theo cấu trúc của đề, kèm preflight check | C5, C6 | `scripts/build_submission.py` | Preflight chặn nếu thiếu file hoặc còn PENDING |
+| **C8** ✅ | Kịch bản demo: thêm T18/T19 đúng kịch bản và phần phát biểu của từng thành viên, giữ tổng ≤ 8 phút | C4 | `docs/demo-script.md` | Tổng thời gian ≤ 8:00 |
+| **C9** ✅ | Rà soát độc lập (chỉ đọc) toàn bộ bài so với checklist của đề | Tất cả | `docs/plan/review-report.md` | Mỗi mục được đánh PASS hoặc FAIL kèm bằng chứng |
+
+### Việc nhóm phải tự làm (Codex không làm được)
+
+| ID | Việc | Ai làm | Hạn |
+|---|---|---|---|
+| **H1** | Điền `submission/team.json`: ClassID, GroupID, tên và MSSV của A, B, C | Cả nhóm | Trước C5 |
+| **H2** | Mỗi thành viên commit phần mình phụ trách bằng **tài khoản GitHub của chính mình** (ví dụ A sửa threat model, C commit bằng chứng test). Không sửa lịch sử commit cũ | Từng người | Trước khi nộp |
+| **H3** | Mỗi người tự viết `contribution/member-{a,b,c}.md` theo template: việc đã làm, commit, quyết định kỹ thuật, vấn đề đã giải quyết, số giờ, đóng góp của 2 người còn lại | Từng người | Trước C6 |
+| **H4** | Cả 3 người đọc toàn bộ bài nộp. Đề yêu cầu mọi thành viên review và có thể bị hỏi vấn đáp | Cả nhóm | Sau C9 |
+| **H5** | Quay video ≤ 8 phút theo `docs/demo-script.md`, tải lên, mở quyền xem, dán link vào `demo-video-link.txt` | Cả nhóm | Sau C8 |
+| **H6** | Chạy `build_submission.py` với tên chính thức rồi nộp file ZIP hoặc link | Một người | Cuối cùng |
+
+---
+
+## 3. Thứ tự thực hiện
+
+```
+C1+C2 ──► C3 ──► C4 ──► C5 ──┐
+                   └──► C8   ├──► C7 ──► C9 ──► H4 ──► H6
+H1 ─────────────────────────►┤
+H3 ──► C6 ──────────────────►┘
+H2 (làm song song suốt quá trình)      H5 (sau C8)
+```
+
+Gợi ý thời gian: C1–C4 trong ngày 1, C5–C8 trong ngày 2. H1–H3 làm song song, H5 làm sau khi kịch bản đã chốt.
+
+---
+
+## 4. Cách giao việc cho Codex
+
+Mỗi brief là một prompt độc lập. Chạy từ thư mục gốc repo, trên một nhánh riêng:
+
+```powershell
+git checkout -b codex/finalize-submission
+```
+
+```powershell
+codex exec --sandbox workspace-write -C C:\BMTT_ASSIGNMENT (Get-Content docs\plan\codex-tasks\C1-C2-literal-T18-T19.md -Raw)
+```
+
+Codex tự đọc `AGENTS.md` ở gốc repo để biết quy tắc chung. Sau mỗi task:
+
+1. Đọc báo cáo cuối của Codex và xem `git diff`.
+2. Chạy lại phần "Verification" ghi trong brief, không chỉ tin vào báo cáo.
+3. Đánh dấu task trong bảng ở mục 2. Nếu đạt thì mới chuyển sang task tiếp theo.
+
+Codex sandbox `workspace-write` có thể không gọi được Docker. Khi đó Codex chạy những gì chạy được, ghi rõ phần nào chưa chạy, và người review chạy lệnh Docker trong brief để kiểm tra.
+
+---
+
+## 5. Checklist cuối theo đề (C9 dùng danh sách này)
+
+**Cấu trúc nộp bài:** `ClassID_GroupID_StudentID/` gồm `README.md`, `report.pdf`, `source/`, `database/schema.sql`, `database/seed-data.sql`, `tests/`, `evidence/`, `contribution/member-a.pdf`, `member-b.pdf`, `member-c.pdf`, `demo-video-link.txt`.
+
+**Report (5–10 trang, không tính phụ lục):** tiêu đề và thông tin nhóm, tổng quan hệ thống, threat model, ma trận phân quyền, kiến trúc bảo mật, giải thích cài đặt, kiểm soát bảo mật CSDL, kế hoạch và kết quả test, rủi ro còn lại, kết luận, tài liệu tham khảo, tóm tắt đóng góp cá nhân.
+
+**Threat model:** tài sản, người dùng, ranh giới tin cậy, ≥ 8 mối đe dọa có tác động và biện pháp. Phải có đủ: chiếm tài khoản, leo thang đặc quyền, IDOR, SQLi, XSS, sửa điểm trái phép, sửa audit log, lộ credential hoặc hồ sơ. Kèm một DFD.
+
+**Phân quyền:** ma trận gồm vai trò, tài nguyên, thao tác, điều kiện, thao tác bị cấm. Phần giải thích ≤ 2 trang, gồm default-deny, least privilege, separation of duties, xung đột vai trò, xử lý nhiều vai trò, kiểm tra ownership và phân công môn học.
+
+**Audit events:** login thành công và thất bại, logout, tạo hoặc khóa user, gán hoặc gỡ vai trò, tạo hoặc sửa điểm, từ chối sửa điểm, từ chối truy cập hồ sơ người khác. Mỗi dòng log có thời điểm, người thực hiện, loại sự kiện, đối tượng, kết quả, chi tiết không nhạy cảm. Không chứa mật khẩu, token hay DB credential.
+
+**Test:** ≥ 20 test, trong đó ≥ 5 xác thực, ≥ 10 phân quyền, ≥ 3 injection hoặc kiểm tra input, ≥ 2 audit. Đủ T01–T20 **đúng kịch bản của đề**. Mỗi test có ID, điều kiện trước, vai trò, hành động, kết quả mong đợi, kết quả thực tế, Pass/Fail, bằng chứng. Có ≥ 5 test tự viết thêm.
+
+**Rủi ro:** ≥ 3 hạn chế, mỗi hạn chế có mô tả, khả năng xảy ra, tác động, mức rủi ro, đề xuất, và đã cài đặt hay chưa.
+
+**Ảnh bằng chứng:** user và vai trò, thao tác được phép, thao tác bị từ chối, hash mật khẩu, audit log, kết quả test.
+
+**Video ≤ 8 phút:** giới thiệu nhóm và hệ thống, demo xác thực, 1 thao tác được phép, 3 thao tác bị từ chối, 1 test SQLi hoặc kiểm tra input, xem audit log, mỗi thành viên phát biểu ngắn về đóng góp.
+
+## Final assignment closure · 2026-12-05
+
+The initial Task 4 status above is superseded. T54–T55 passed for literal T18 and T56–T57 passed for literal T19. The final Compose/Chromium suite recorded 158 collected, 158 passed, 0 failed, 0 skipped. [Final verification](../../evidence/final/2026-12-05/verification.md)

@@ -1,0 +1,122 @@
+ Image urs-final-setup Building 
+ Image urs-final-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 933B done
+#1 DONE 0.0s
+
+#2 [setup internal] load build definition from Dockerfile
+#2 transferring dockerfile: 3.08kB done
+#2 DONE 0.0s
+
+#3 [web internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 0.0s
+
+#4 [web internal] load .dockerignore
+#4 transferring context: 101B done
+#4 DONE 0.0s
+
+#5 [setup internal] load build context
+#5 transferring context: 4.04kB done
+#5 DONE 0.0s
+
+#6 [web python-deps 1/4] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#6 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#6 DONE 0.0s
+
+#7 [web python-deps 2/4] WORKDIR /app
+#7 CACHED
+
+#8 [web python-deps 3/4] COPY source/requirements.txt source/requirements.txt
+#8 CACHED
+
+#9 [web python-deps 4/4] RUN python -m pip install --no-cache-dir -r source/requirements.txt  && useradd --create-home --uid 10001 urs
+#9 CACHED
+
+#10 [web app 1/2] COPY source source
+#10 DONE 0.0s
+
+#10 [setup app 1/2] COPY source source
+#10 DONE 0.0s
+
+#11 [setup app 2/2] COPY database database
+#11 DONE 0.0s
+
+#12 [web] exporting to image
+#12 exporting layers 0.1s done
+#12 exporting manifest sha256:e4cb81bd0d9188cc028cb2a1e6435eeed37872fd9c42538802d52a463030e978 0.0s done
+#12 exporting config sha256:dff079a6728fd9130f69cc0db6411fac8cf60fbb96055f250e414a4920f06d80
+#12 exporting config sha256:dff079a6728fd9130f69cc0db6411fac8cf60fbb96055f250e414a4920f06d80 0.0s done
+#12 exporting attestation manifest sha256:acaae08c7a1aba0357d01481f972574cc4dc0e021b79eddc62c34b63efb1eacc 0.0s done
+#12 exporting manifest list sha256:3848903d010e7cc61ee02f933b71e351f6a3ebebadf813bb31a00291fbda10ab 0.0s done
+#12 naming to docker.io/library/urs-final-web:latest done
+#12 unpacking to docker.io/library/urs-final-web:latest 0.0s done
+#12 DONE 0.2s
+
+#13 [setup] exporting to image
+#13 exporting layers 0.1s done
+#13 exporting manifest sha256:331e4a9517067921a24e8e7a4520b29d991a50b21434cdaebe8191b557944d3a 0.0s done
+#13 exporting config sha256:3480e64562be89b7c681fa0bd43dbad06ac4afef3e50ba2d6cb7f93d4a91c5f8 0.0s done
+#13 exporting attestation manifest sha256:7c8f8b29d0d809526afb7d52513f41439facea57bd5d7e2fab2708afb640153a 0.0s done
+#13 exporting manifest list sha256:57ad22790a0f816dbd2efd966f4f321d455ceed7148806acd84c9039c72c26d0 0.0s done
+#13 naming to docker.io/library/urs-final-setup:latest done
+#13 unpacking to docker.io/library/urs-final-setup:latest 0.0s done
+#13 DONE 0.2s
+
+#14 [web] resolving provenance for metadata file
+#14 DONE 0.0s
+
+#15 [setup] resolving provenance for metadata file
+#15 DONE 0.0s
+ Image urs-final-setup Built 
+ Image urs-final-web Built 
+ Network urs-final_default Creating 
+ Volume urs-final_urs-data Creating 
+ Network urs-final_default Creating 
+ Volume urs-final_urs-data Creating 
+ Volume urs-final_urs-data Created 
+ Volume urs-final_urs-data Created 
+ Network urs-final_default Created 
+ Network urs-final_default Created 
+ Container urs-final-db-1 Creating 
+ Container urs-final-db-1 Created 
+ Container urs-final-db-1 Starting 
+ Container urs-final-db-1 Started 
+ Container urs-final-db-1 Waiting 
+ Container urs-final-db-1 Healthy 
+ Container urs-final-setup-run-ff4753edce39 Creating 
+ Container urs-final-setup-run-ff4753edce39 Created 
+Operations to perform:
+  Apply all migrations: auth, contenttypes, sessions, urs
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+  Applying urs.0001_initial... OK
+  Applying urs.0002_account_lifecycle... OK
+  Applying urs.0003_academic_history... OK
+  Applying urs.0004_identity_audit... OK
+  Applying urs.0005_catalog_audit... OK
+  Applying urs.0006_enterprise_identity... OK
+  Applying urs.0007_csv_enrollment_preview... OK
+URS setup finished.
+ Container urs-final-web-1 Creating 
+ Container urs-final-web-1 Created 
+ Container urs-final-web-1 Starting 
+ Container urs-final-web-1 Started 
+ Container urs-final-web-1 Waiting 
+ Container urs-final-web-1 Healthy 
+NAME              IMAGE                                                                                 COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+urs-final-db-1    postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a   "docker-entrypoint.s…"   db        13 seconds ago   Up 12 seconds (healthy)   5432/tcp
+urs-final-web-1   urs-final-web                                                                         "python source/manag…"   web       5 seconds ago    Up 5 seconds (healthy)    127.0.0.1:8000->8000/tcp

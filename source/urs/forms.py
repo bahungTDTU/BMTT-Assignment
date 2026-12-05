@@ -93,6 +93,10 @@ class EnrollmentCreateForm(AllowedFields, forms.ModelForm):
         model = Enrollment
         fields = ["student", "course"]
 
+    def __init__(self, *args, students, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["student"].queryset = students
+
 
 class EnrollmentStatusForm(AllowedFields, forms.Form):
     status = forms.ChoiceField(choices=EnrollmentStatus)

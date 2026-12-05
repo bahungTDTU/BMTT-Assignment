@@ -127,12 +127,24 @@ Use the separate [operations runbook](docs/upgrade/operations-runbook.md) for Gu
 | Design, controls and traceability | [Architecture](docs/architecture.md), [threat model](docs/threat-model.md), [matrix](docs/access-control-matrix.md), [policy](docs/access-control-policy.md), [traceability](docs/traceability.md) |
 | Implementation and SQL | [Django source](source/), [database folder](database/) |
 | Tests and evidence | [Results](docs/test-results.md), [test suite](tests/), [evidence index](evidence/evidence-index.md) |
+| Final assignment verification | 158 collected, 158 passed, 0 failed, 0 skipped in Compose/Chromium. T54–T55 verified T18 and T56–T57 verified T19 with literal inputs. [Final verification](evidence/final/2026-12-05/verification.md) · [JUnit](evidence/final/2026-12-05/junit.xml) · [Browser screenshots](evidence/final/2026-12-05/screenshots/) |
 | Security review and demo | [Remaining risks](docs/security-review.md), [demo script](docs/demo-script.md), [video link status](demo-video-link.txt) |
 | Team materials | [Contribution statement template](contribution/statement-template.md), [open decisions](docs/decisions.md) |
 | Local review and release | [V4 handoff](docs/upgrade/v4/handoff.md), [system design](docs/upgrade/system-design.md), [V4 release gates](docs/upgrade/v4/release-gates.md), [enterprise evidence](evidence/enterprise/README.md) |
 
 For the local enterprise upgrade, see [stage progress and test results](docs/upgrade/progress.md).
 
-Build the neutral review ZIP with `python scripts/build_submission_review.py --archive-root URS_V4_REVIEW --output output/URS_V4_REVIEW.zip`. Compare the ZIP's SHA-256 with its release receipt and use the [runtime manifest](evidence/enterprise/2026-12-05-v4-09/runtime-sha256.json) to compare executable inputs. Both extracted V4 suites passed 150 tests. The [progress ledger](docs/upgrade/progress.md#v4-github-verification--2026-12-05) records the hosted V4 result. The official submission name, three individual contribution PDFs and verified video remain team inputs.
+Build the neutral review ZIP with `python scripts/build_submission_review.py --archive-root URS_V4_REVIEW --output output/URS_V4_REVIEW.zip`. Compare the ZIP's SHA-256 with its release receipt and use the [runtime manifest](evidence/enterprise/2026-12-05-v4-09/runtime-sha256.json) to compare executable inputs. The [progress ledger](docs/upgrade/progress.md#v4-github-verification--2026-12-05) records the hosted V4 result. The official submission name, three individual contribution PDFs and verified video remain team inputs.
 
-To regenerate the report from its editable source, run `python scripts/build_report.py` with Pillow and ReportLab available. Rebuild the per-case result sheet with `python scripts/summarize_tests.py` after capturing fresh JUnit output at the documented path.
+To regenerate the report from its editable source, run `python scripts/build_report.py` with Pillow and ReportLab available.
+
+For the official submission, copy `submission/team.example.json` to `submission/team.json` and complete the team data, three member statements and `demo-video-link.txt`. From the repository root in Windows PowerShell, run:
+
+```powershell
+.venv\Scripts\python.exe scripts/build_report.py --check
+.venv\Scripts\python.exe scripts/build_contributions.py
+.venv\Scripts\python.exe scripts/build_submission.py --preflight-only
+.venv\Scripts\python.exe scripts/build_submission.py
+```
+
+The last command creates `output/<name>.zip` and `output/<name>.sha256`. The default name comes from the team file. Use `--name ClassID_GroupID_StudentID` to supply a different name in the required format. Preflight reports a dirty working tree as a warning.

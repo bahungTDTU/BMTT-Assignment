@@ -261,3 +261,7 @@ The current continuation begins at [V3 R0](#v3-r0--2026-12-05). The project owne
 - **compose: success.** Two-container launcher, security and integration regression, and five-role Chromium browser acceptance passed. [Job](https://github.com/bahungTDTU/BMTT-Assignment/actions/runs/47518176107/job/145668315671)
 - **staging: success.** Dependency advisory checks, HTTPS staging and health checks, archive restore with fingerprint comparison, and restored sign-in passed. [Job](https://github.com/bahungTDTU/BMTT-Assignment/actions/runs/47518176107/job/145668315889)
 - The local accessibility matrix remains separate evidence. The literal T18/T19 scenarios and official submission materials remain open.
+
+## Final assignment closure · 2026-12-05
+
+**VERIFIED_LOCAL** for literal assignment coverage. T54–T55 passed for T18, and T56–T57 passed for T19. This closes the assignment coverage gaps recorded at the earlier gates. Official identifiers, genuine contribution PDFs and an accessible video remain pending. The final Compose/Chromium suite recorded 158 collected, 158 passed, 0 failed, 0 skipped. [Final verification](../../evidence/final/2026-12-05/verification.md)

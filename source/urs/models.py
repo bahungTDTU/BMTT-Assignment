@@ -1,3 +1,5 @@
+from uuid import uuid4
+
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django.db.models import F, Q
@@ -213,6 +215,12 @@ class Event(models.TextChoices):
     USER_ENABLED = "USER_ENABLED", "User enabled"
     PASSWORD_CHANGED = "PASSWORD_CHANGED", "Password changed"
     SESSIONS_REVOKED = "SESSIONS_REVOKED", "Other sessions revoked"
+    SESSION_REVOKED = "SESSION_REVOKED", "Session revoked"
+    MFA_CHANGED = "MFA_CHANGED", "Authenticator settings changed"
+    MFA_RECOVERED = "MFA_RECOVERED", "Authenticator recovered"
+    STEP_UP = "STEP_UP", "Identity verification"
+    DATA_EXPORT = "DATA_EXPORT", "Data export"
+    DATA_IMPORT = "DATA_IMPORT", "Enrollment import"
     ACCOUNT_RECOVERED = "ACCOUNT_RECOVERED", "Account recovered"
     CATALOG_PROVISIONED = "CATALOG_PROVISIONED", "Catalog or teaching changed"
     ROLE_ASSIGNED = "ROLE_ASSIGNED", "Role assigned"
@@ -257,3 +265,52 @@ class LoginAttemptWindow(models.Model):
     key = models.CharField(max_length=64, primary_key=True)
     expires_at = models.DateTimeField(db_index=True)
     attempts = models.PositiveIntegerField(default=0)
+
+
+class TrackedSession(models.Model):
+    id = models.UUIDField(default=uuid4, primary_key=True, editable=False)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    started_at = models.PositiveBigIntegerField()
+    active_at = models.PositiveBigIntegerField()
+    expires_at = models.PositiveBigIntegerField(db_index=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["user", "-active_at"], name="tracked_session_activity")]
+
+
+class TotpFactor(models.Model):
+    user = models.OneToOneField(User, primary_key=True, on_delete=models.CASCADE)
+    key_id = models.CharField(max_length=32)
+    ciphertext = models.CharField(max_length=256)
+    last_step = models.PositiveBigIntegerField()
+
+
+class RecoveryCode(models.Model):
+    factor = models.ForeignKey(TotpFactor, on_delete=models.CASCADE)
+    selector = models.CharField(max_length=12)
+    verifier = models.CharField(max_length=128)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["factor", "selector"], name="one_recovery_selector")]
+
+
+class ChallengeKind(models.TextChoices):
+    LOGIN = "LOGIN", "Sign in"
+    ENROLL = "ENROLL", "Enroll authenticator"
+
+
+class IdentityChallenge(models.Model):
+    id = models.UUIDField(default=uuid4, primary_key=True, editable=False)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    kind = models.CharField(max_length=6, choices=ChallengeKind)
+    expires_at = models.PositiveBigIntegerField(db_index=True)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    key_id = models.CharField(max_length=32, blank=True)
+    ciphertext = models.CharField(max_length=256, blank=True)
+
+
+class EnrollmentPreview(models.Model):
+    id = models.UUIDField(default=uuid4, primary_key=True, editable=False)
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    rows = models.JSONField()
+    expires_at = models.DateTimeField(db_index=True)

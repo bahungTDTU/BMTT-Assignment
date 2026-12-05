@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Recovery codes{% endblock %}
+{% block main %}
+<h1>Save your recovery codes</h1>
+<p>These codes are shown once. Keep them in a private place. Each code can be used only once at sign-in or to verify your identity.</p>
+<section class="panel" aria-label="Recovery codes">
+  <ul>{% for code in codes %}<li><code class="identity-code">{{ code }}</code></li>{% endfor %}</ul>
+</section>
+<p><a class="button" href="{% url 'account_security' %}">Done</a></p>
+{% endblock %}

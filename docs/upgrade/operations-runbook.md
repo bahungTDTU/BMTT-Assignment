@@ -35,9 +35,19 @@ Django deploy checks report `security.W005` for HSTS subdomains and `security.W0
 
 The owner credential is only available to the PostgreSQL and setup services. The local official PostgreSQL image provisions `urs_owner` as its bootstrap administrator. Web connects only as `urs_app`. The Django Administrator role is an application role. Staging credentials, certificate key and environment file are generated outside tracked files. Update pinned image digests and package versions together with a rebuild, dependency scan and regression run.
 
+## Local health and operational logs
+
+Run `python scripts/check_runtime_health.py 8443 --certificate .local/stage-origin-tls/loopback.crt` from the local operator account. Exit 0 means liveness and readiness are healthy. Exit 1 means the application is live while database readiness is unavailable. Check PostgreSQL and retry the probe after startup. Exit 2 means the listener, certificate or health-response contract failed. Inspect the Nginx and web status before retrying. Report repeated failures with the timestamp, route and request ID from the structured logs.
+
+The long-running services use Docker JSON logs with up to three 10 MiB files per service. Read logs through `docker compose logs`. Collect redacted request timing promptly when investigating a recurring issue. Application audit rows and database backup retention are governed separately. [Docker logging options](https://docs.docker.com/engine/logging/drivers/json-file/)
+
+## Audit checkpoints
+
+Use `manage.py audit_checkpoint` from a trusted local operator connection. Retain the expected checkpoint ID and public key separately from the database backup and signed file. After recovery, verify the selected checkpoint before treating its covered history as verified. Review uncheckpointed activity separately. [Checkpoint creation, verification and limits](adr/0004-audit-checkpoints.md)
+
 ## Backup and restore drill
 
-The local recovery tool requires a local daemon and an explicitly named `urs-stage-*` project. It writes an archive and SHA-256 sidecar inside `.local`. Protect these files as data backups. They contain the application records and account password hashes from the database. Django session and login-quota contents are omitted and users sign in again after recovery. The archive omits cluster roles, grants and staging secrets. The destination uses its own generated secrets and runs trusted setup to re-create the runtime role and canonical grants.
+The local recovery tool requires a local daemon and an explicitly named `urs-stage-*` project. It writes an archive and SHA-256 sidecar inside `.local`. Protect these files as data backups. They contain application records, account password hashes, encrypted authenticator settings and hashed recovery verifiers. Django sessions, session inventory, pending factor challenges and login quotas are omitted. The archive omits cluster roles, grants and staging secrets. The destination uses its own generated database credentials and certificate. Supply the source factor keys separately to verify enrolled accounts, and run trusted setup to re-create the runtime role and canonical grants. [Key management and recovery](adr/0003-factor-and-session-assurance.md)
 
 For a controlled comparison, quiesce writes to the source with `stop proxy web` while leaving the source database running. Generate a separate target configuration and use a new Compose project. A normal restore populates a fresh empty database. The tool checks the digest and refuses a populated target.
 
@@ -52,7 +62,9 @@ docker compose -f compose.staging.yaml --env-file .local/stage-restored.env -p u
 curl --fail --cacert .local/stage-restored-tls/loopback.crt https://127.0.0.1:8444/health/ready/
 ```
 
-Compare row counts and SHA-256 digests before making requests that write on the target, including login. The snapshot reports fingerprints of ordered complete rows from 13 persistent tables, including audit and grade history. After setup, verify the runtime ACLs and run `python scripts/check_staging_https.py 8444 .local/stage-restored-tls/loopback.crt --credential-file .local/stage-origin.env` for a synthetic Student sign-in. The original account password comes from the source database. Measure dump, restore and time until HTTPS and login are usable. The exercise uses illustrative targets of 24 hours for RPO and two hours for RTO. The local drill does not schedule backups or measure data loss under ongoing writes.
+Compare row counts and SHA-256 digests before making requests that write on the target, including login. The snapshot fingerprints all 15 tracked tables, including audit, grade history and durable factor records. After setup, verify runtime ACLs and use `python scripts/check_staging_https.py 8444 .local/stage-restored-tls/loopback.crt --credential-file .local/stage-origin.env` for password-only synthetic Student sign-in. For the enrolled case, use `scripts/check_identity_restore.py --help` and two separately named synthetic staging projects. The probe enrolls one temporary Student authenticator, consumes one recovery code, backs up and restores, compares fingerprints and verifies both methods on the target. It holds the setup key and recovery codes in process memory. Measure dump, restore and time until HTTPS and login are usable. The exercise uses illustrative targets of 24 hours for RPO and two hours for RTO. The local drill does not schedule backups or measure data loss under ongoing writes.
+
+For an archive created before migration 0006, run `snapshot --legacy-schema` before trusted setup applies migrations. This explicitly compares the original 13 tables. After setup, use the complete snapshot. The migration ledger will contain the new rows, and the original application data should retain its fingerprints.
 
 ## Health, logging and incident handling
 

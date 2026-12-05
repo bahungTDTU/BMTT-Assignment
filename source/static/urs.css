@@ -69,6 +69,7 @@ h2 { font-size: 1.25rem; line-height: 1.2; letter-spacing: -.02em; }
 }
 .workspace-metrics { margin: 0; }
 .panel { padding: 1.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.identity-code { overflow-wrap: anywhere; }
 .metric dt { color: var(--muted); }
 .metric dd {
   margin: var(--space-2) 0 0;
@@ -77,12 +78,17 @@ h2 { font-size: 1.25rem; line-height: 1.2; letter-spacing: -.02em; }
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
+.roster-metrics { margin-block: 0 1.15rem; }
+.roster-metrics .metric dd { font-size: clamp(1.25rem, 4vw, 1.7rem); }
+.transcript-term th { white-space: normal; }
 .policy-grid { margin-block: 1.5rem; }
 .policy-grid ul { margin: .65rem 0 0; padding-left: 1.2rem; }
 .back { display: inline-block; font-size: .93rem; margin-bottom: 1.2rem; }
 .workspace-layout .back { display: none; }
 .page-head { margin-bottom: 1rem; }
 .page-head h1 { margin-bottom: 0; }
+.page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.page-actions a { display: inline-flex; align-items: center; min-height: 28px; }
 .button { display: inline-block; padding: .56rem 1rem; min-height: 2.6rem; border-radius: 5px; border: 1px solid var(--accent); color: white; background: var(--accent); font-weight: 650; text-decoration: none; }
 .button:hover { background: #06436a; }
 .edit-form, .profile, .error-panel { max-width: 38rem; margin-top: 1.25rem; }

@@ -1,11 +1,12 @@
-from datetime import UTC, datetime, time
+from datetime import UTC, datetime, time, timedelta
+from urllib.parse import urlencode
 
 from django import forms as django_forms
-from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
+from django.contrib.auth import authenticate, logout, update_session_auth_hash
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
-from django.db.models import Prefetch, Q
+from django.db.models import Count, F, Prefetch, Q
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -13,11 +14,12 @@ from django.utils.html import format_html
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST
 
-from . import forms, login_throttle, policy, session_lifecycle
+from . import audit_indicators, forms, identity, login_throttle, policy, session_lifecycle
 from .http import Denial, account_state, audit, error, protected, scoped
+from .identity_views import complete_sign_in, require_recent
 from .models import (
-    Audit, Enrollment, EnrollmentStatus, Event, Grade, GradeRevision, Membership, Result,
-    RevisionSource, Role, Student, User,
+    AcademicTerm, Audit, ChallengeKind, Enrollment, EnrollmentPreview, EnrollmentStatus, Event, Grade, GradeRevision,
+    Membership, Result, RevisionSource, Role, Student, TotpFactor, TrackedSession, User,
 )
 from .policy import Action
 from .workspaces import metrics_for
@@ -49,15 +51,12 @@ def sign_in(request):
                 current = User.objects.select_for_update().get(pk=user.pk)
                 if (current.is_active and current.password == user.password
                         and current.auth_epoch == user.auth_epoch):
-                    request.user = current
-                    options = policy.role_ids(current)
-                    request.active_role = options[0] if len(options) == 1 else ""
-                    login(request, current, backend=user.backend)
-                    request.session["active_role"] = request.active_role
-                    session_lifecycle.start(request.session)
-                    request.session.save()
-                    audit(request, Event.LOGIN_SUCCESS, "session", current.pk)
-                    return redirect("dashboard")
+                    if TotpFactor.objects.filter(user=current).exists():
+                        request.session.flush()
+                        identity.start_challenge(request.session, current, ChallengeKind.LOGIN)
+                        request.session.save()
+                        return redirect("factor_login")
+                    return complete_sign_in(request, current, backend=user.backend)
         audit(request, Event.LOGIN_FAILURE, "session", result=Result.FAILURE,
               reason="INVALID_CREDENTIALS")
         form = forms.LoginForm()
@@ -68,20 +67,30 @@ def sign_in(request):
 @never_cache
 @require_POST
 def sign_out(request):
-    if account_state(request):
-        with transaction.atomic():
+    with transaction.atomic():
+        account_ids = (request.user.pk,) if request.user.is_authenticated else ()
+        if account_state(request, account_ids):
             audit(request, Event.LOGOUT, "session", request.user.pk)
+            TrackedSession.objects.filter(pk=request.session[session_lifecycle.INVENTORY], user=request.user).delete()
             logout(request)
     return redirect("login")
 
 
 @protected(methods=("GET", "POST"), target="user")
 def change_password(request):
+    enrolled = TotpFactor.objects.filter(user=request.user).exists()
+    if enrolled and (response := require_recent(request)):
+        return response
     form = forms.ChangePasswordForm(request.user, request.POST if request.method == "POST" else None)
     if form.is_valid():
         user = form.save(commit=False)
         user.save(update_fields=["password"])
         update_session_auth_hash(request, user)
+        session_lifecycle.revoke_user_sessions(user, keep=request.session[session_lifecycle.INVENTORY])
+        session_lifecycle.discard_pending(user)
+        request.session.pop(session_lifecycle.VERIFIED, None)
+        if not enrolled:
+            session_lifecycle.mark_verified(request.session, request.active_role)
         request.session.save()
         audit(request, Event.PASSWORD_CHANGED, "user", user.pk)
         return redirect("dashboard")
@@ -92,15 +101,42 @@ def change_password(request):
 def account_sessions(request):
     form = forms.ConfirmForm(request.POST if request.method == "POST" else None)
     if form.is_valid():
+        if response := require_recent(request):
+            return response
         user = request.user
         user.auth_epoch += 1
         user.save(update_fields=["auth_epoch"])
         update_session_auth_hash(request, user)
+        session_lifecycle.revoke_user_sessions(user, keep=request.session[session_lifecycle.INVENTORY])
+        request.session.pop(session_lifecycle.VERIFIED, None)
         request.session.save()
         audit(request, Event.SESSIONS_REVOKED, "user", user.pk)
         return redirect("account_sessions")
-    return render(request, "sessions.html", {"form": form, **session_lifecycle.summary(request.session)},
+    current = request.session[session_lifecycle.INVENTORY]
+    entries = TrackedSession.objects.filter(user=request.user, expires_at__gt=session_lifecycle.now_seconds())
+    entries = entries.exclude(pk=current).order_by("-active_at", "id")
+    page = Paginator(entries, 20).get_page(request.GET.get("page"))
+    sessions = [{"id": row.pk, "created": datetime.fromtimestamp(row.started_at, UTC),
+                 "active": datetime.fromtimestamp(row.active_at, UTC),
+                 "expires": datetime.fromtimestamp(row.expires_at, UTC)} for row in page]
+    return render(request, "sessions.html", {"form": form, "page": page, "sessions": sessions,
+                                             **session_lifecycle.summary(request.session)},
                   status=400 if request.method == "POST" else 200)
+
+
+@protected(methods=("POST",), target="user")
+def revoke_session(request, session_id):
+    if response := require_recent(request):
+        return response
+    if not forms.ConfirmForm(request.POST).is_valid():
+        raise Denial("INVALID_CONFIRMATION", 400)
+    entries = TrackedSession.objects.filter(user=request.user, pk=session_id,
+                                           expires_at__gt=session_lifecycle.now_seconds())
+    deleted, _ = entries.exclude(pk=request.session[session_lifecycle.INVENTORY]).delete()
+    if not deleted:
+        raise Denial("OUT_OF_SCOPE_OR_MISSING", 404)
+    audit(request, Event.SESSION_REVOKED, "user", request.user.pk)
+    return redirect("account_sessions")
 
 
 @protected(methods=("GET", "POST"))
@@ -114,6 +150,7 @@ def select_role(request):
         request.active_role = form.cleaned_data["role"]
         request.session.cycle_key()
         request.session["active_role"] = request.active_role
+        request.session.pop(session_lifecycle.VERIFIED, None)
         request.session.save()
         audit(request, Event.ROLE_SWITCHED, "session", request.user.pk)
         return redirect("dashboard")
@@ -139,7 +176,7 @@ def edit_page(request, title, form, submit, *, detail="", show_form=True):
     }, status=400 if request.method == "POST" else 200)
 
 
-def table(request, title, headers, records, row, *, action=None, filters=None, status=200,
+def table(request, title, headers, records, row, *, action=None, secondary=None, summary=None, filters=None, status=200,
           page_params=None):
     page = Paginator(records, 20).get_page(request.GET.get("page"))
     rows = [row(obj) for obj in page.object_list]
@@ -150,13 +187,15 @@ def table(request, title, headers, records, row, *, action=None, filters=None, s
         query[key] = value
     return render(request, "table.html", {
         "title": title, "headers": headers, "rows": rows, "has_actions": any(actions for _, actions in rows),
-        "page": page, "action": action, "filters": filters, "query": query.urlencode(),
+        "page": page, "action": action, "secondary": secondary, "summary": summary,
+        "filters": filters, "query": query.urlencode(),
         "filter_query": filter_query,
     }, status=status)
 
 
-def search(request, records, *fields):
-    form = forms.SearchForm(request.GET)
+def search(request, records, *fields, form=None):
+    if form is None:
+        form = forms.SearchForm(request.GET)
     if not form.is_valid():
         return records.none(), form, 400
     term = form.cleaned_data["q"]
@@ -166,6 +205,15 @@ def search(request, records, *fields):
             query |= Q(**{f"{field}__icontains": term})
         records = records.filter(query)
     return records, form, 200
+
+
+def filter_academic(request, records, term_field, *search_fields):
+    terms = AcademicTerm.objects.filter(pk__in=records.order_by().values(term_field))
+    form = forms.AcademicFilter(request.GET, terms=terms)
+    records, form, status = search(request, records, *search_fields, form=form)
+    if status == 200 and (term := form.cleaned_data["term"]):
+        records = records.filter(**{term_field: term.pk})
+    return records, form, status
 
 
 def link(label, name, pk=None):
@@ -222,10 +270,22 @@ def my_enrollments(request, pk=None):
                                 score(item)], []))
 
 
-def transcript_page(request, student):
+def transcript_records(request, student):
     rows = enrollment_rows(policy.enrollments(request.user, request.active_role).filter(student=student))
+    rows = rows.order_by(F("course__term__starts_on").desc(nulls_last=True), "course__term__code", "course__code", "pk")
+    return filter_academic(request, rows, "course__term_id", "course__code", "course__title")
+
+
+def transcript_page(request, student):
+    rows, filters, status = transcript_records(request, student)
     page = Paginator(rows, 50).get_page(request.GET.get("page"))
-    return render(request, "transcript.html", {"student": student, "page": page})
+    query = request.GET.copy()
+    query.pop("page", None)
+    download = ""
+    if status == 200 and request.active_role == Role.STUDENT:
+        download = f"{reverse('transcript_export')}?{query.urlencode()}"
+    return render(request, "transcript.html", {"student": student, "page": page, "filters": filters,
+                                               "query": query.urlencode(), "download": download}, status=status)
 
 
 @protected(Action.GRADE_READ, target="student", denied=Event.RECORD_ACCESS_DENIED)
@@ -247,16 +307,23 @@ def registrar_transcript(request, pk):
 
 @protected(Action.ROSTER, target="course", denied=Event.RECORD_ACCESS_DENIED)
 def assigned_courses(request):
-    records = policy.courses(request.user).select_related("term")
-    return table(request, "Assigned courses", ["Code", "Course", "Term"], records,
-                 lambda item: ([item.code, item.title, offering_term(item)],
-                               [link("Open roster", "roster", item.pk)]))
+    records = policy.courses(request.user).select_related("term").order_by(
+        F("term__starts_on").desc(nulls_last=True), "term__code", "code", "pk",
+    )
+    records, filters, status = filter_academic(request, records, "term_id", "code", "title")
+    return table(request, "Assigned courses", ["Code", "Course", "Term", "Term phase"], records,
+                 lambda item: ([item.code, item.title, offering_term(item),
+                                item.term.get_phase_display() if item.term else "—"],
+                               [link("Open roster", "roster", item.pk)]), filters=filters, status=status)
 
 
 @protected(Action.ROSTER, target="course", denied=Event.RECORD_ACCESS_DENIED)
 def roster(request, pk):
     course = scoped(policy.courses(request.user), pk)
     records = enrollment_rows(policy.enrollments(request.user, request.active_role).filter(course=course))
+    counts = records.aggregate(active=Count("pk", filter=Q(status=EnrollmentStatus.ACTIVE)),
+                               pending=Count("pk", filter=Q(status=EnrollmentStatus.ACTIVE, grade__isnull=True)),
+                               withdrawn=Count("pk", filter=Q(status=EnrollmentStatus.WITHDRAWN)))
     records, filters, status = search(request, records, "student__code", "student__full_name")
 
     def row(item):
@@ -268,8 +335,14 @@ def roster(request, pk):
             actions.append(link("Grade history", "grade_history", item.grade.pk))
         return [item.student.code, item.student.full_name, item.get_status_display(), score(item)], actions
 
+    export_link = None
+    if status == 200:
+        url = reverse("roster_export", args=[pk])
+        export_link = ("Download roster CSV", f"{url}?{urlencode({'q': filters.cleaned_data['q']})}")
     return table(request, str(course), ["Student ID", "Name", "Status", "Grade / 10"], records, row,
-                 filters=filters, status=status)
+                 secondary=export_link, filters=filters, status=status,
+                 summary=(("Active enrollments", counts["active"]), ("Grades to record", counts["pending"]),
+                          ("Withdrawn enrollments", counts["withdrawn"])))
 
 
 def grade_page(request, *, enrollment_id=None, grade_id=None):
@@ -395,7 +468,8 @@ def enrollment_list(request):
     return table(request, "Enrollments", ["Student", "Course", "Term", "Status"], records,
                  lambda item: ([item.student, item.course, offering_term(item.course), item.get_status_display()],
                                [link("Change status", "edit_enrollment", item.pk)]),
-                 action=link("Create enrollment", "create_enrollment"), filters=filters, status=status)
+                 action=link("Create enrollment", "create_enrollment"),
+                 secondary=link("Import enrollment CSV", "enrollment_upload"), filters=filters, status=status)
 
 
 @protected(Action.ENROLLMENT_MANAGE, methods=("GET", "POST"), target="enrollment")
@@ -478,6 +552,11 @@ def audit_log(request):
             records = records.filter(occurred_at__gte=datetime.combine(start, time.min, UTC))
         if end:
             records = records.filter(occurred_at__lte=datetime.combine(end, time.max, UTC))
+        if filters.cleaned_data["window"] == "24h":
+            now = timezone.now()
+            records = records.filter(occurred_at__gte=now - timedelta(hours=24), occurred_at__lte=now)
+        if signal := filters.cleaned_data["signal"]:
+            records = records.filter(audit_indicators.INDICATORS[signal].predicate)
     else:
         records = records.none()
     return table(request, "Audit history",
@@ -497,10 +576,22 @@ def audit_target(item):
 
 
 @protected(Action.AUDIT, target="audit")
+def audit_indicators_page(request):
+    recent, trend, peak = audit_indicators.activity(timezone.now())
+    history = reverse("audit_log")
+    indicators = [{"label": indicator.label, "count": recent[key], "threshold": indicator.threshold,
+                   "signal": indicator.threshold is not None and recent[key] >= indicator.threshold,
+                   "url": f"{history}?{urlencode({'window': '24h', 'signal': key})}"}
+                  for key, indicator in audit_indicators.INDICATORS.items()]
+    return render(request, "audit_indicators.html", {"indicators": indicators, "trend": trend, "peak": peak})
+
+
+@protected(Action.AUDIT, target="audit")
 def audit_detail(request, pk):
     item = scoped(Audit.objects.all(), pk)
     if item.event in {Event.LOGIN_SUCCESS, Event.LOGIN_FAILURE, Event.LOGOUT,
-                      Event.PASSWORD_CHANGED, Event.SESSIONS_REVOKED, Event.ACCOUNT_RECOVERED}:
+                      Event.PASSWORD_CHANGED, Event.SESSIONS_REVOKED, Event.SESSION_REVOKED,
+                      Event.ACCOUNT_RECOVERED, Event.MFA_CHANGED, Event.MFA_RECOVERED, Event.STEP_UP}:
         category = "Authentication and sessions"
     elif item.event in {Event.USER_CREATED, Event.USER_DISABLED, Event.USER_ENABLED,
                         Event.ROLE_ASSIGNED, Event.ROLE_REMOVED, Event.ROLE_SWITCHED}:
@@ -512,9 +603,13 @@ def audit_detail(request, pk):
         category = "Trusted provisioning"
     else:
         category = "Access controls"
+    timeline = []
+    if item.correlation_id:
+        timeline = Audit.objects.filter(correlation_id=item.correlation_id).order_by("occurred_at", "pk")[:20]
     return render(request, "audit_detail.html", {
         "item": item, "target": audit_target(item), "category": category,
         "severity": "Information" if item.result == Result.SUCCESS else "Warning",
+        "timeline": timeline,
     })
 
 
@@ -586,6 +681,8 @@ def set_account_status(request, pk, *, enable):
             user.is_active = enable
             if not enable:
                 user.auth_epoch += 1
+                session_lifecycle.revoke_user_sessions(user)
+                session_lifecycle.discard_pending(user)
             user.save(update_fields=["is_active", "auth_epoch"])
             audit(request, Event.USER_ENABLED if enable else Event.USER_DISABLED, "user", user.pk)
         return redirect("accounts")
@@ -607,6 +704,8 @@ def manage_roles(request, pk):
             changed, _ = Membership.objects.filter(user=user, role_id=role).delete()
             event = Event.ROLE_REMOVED
         if changed:
+            if event == Event.ROLE_REMOVED and role == Role.REGISTRAR:
+                EnrollmentPreview.objects.filter(user=user).delete()
             audit(request, event, "user", user.pk, reason=role)
         return redirect("accounts")
     current = ", ".join(Role(value).label for value in policy.role_ids(user)) or "No assigned roles"

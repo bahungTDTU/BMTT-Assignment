@@ -31,6 +31,7 @@ LINKS = {
     ),
     Role.AUDITOR: (
         WorkspaceLink("Audit history", "audit_log", Action.AUDIT),
+        WorkspaceLink("Security activity", "audit_indicators", Action.AUDIT),
         WorkspaceLink("Access-control configuration", "policy", Action.POLICY),
     ),
     Role.ADMIN: (

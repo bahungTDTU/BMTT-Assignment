@@ -4,8 +4,18 @@
 <a class="back" href="{% url 'dashboard' %}">← Workspace</a>
 <div class="page-head">
   <h1>{{ title }}</h1>
-  {% if action %}<a class="button" href="{{ action.1 }}">{{ action.0 }}</a>{% endif %}
+  {% if action or secondary %}<div class="page-actions">
+    {% if secondary %}<a href="{{ secondary.1 }}">{{ secondary.0 }}</a>{% endif %}
+    {% if action %}<a class="button" href="{{ action.1 }}">{{ action.0 }}</a>{% endif %}
+  </div>{% endif %}
 </div>
+{% if summary %}
+<dl class="workspace-metrics roster-metrics" aria-label="Offering totals">
+  {% for label, value in summary %}
+  <div class="panel metric"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+  {% endfor %}
+</dl>
+{% endif %}
 {% if filters %}<form method="get" class="filters panel" aria-label="Filter results">
   {{ filters.as_div }}<button class="button">Apply filters</button>
   {% if filter_query %}<a class="filter-reset" href="{{ request.path }}">Clear filters</a>{% endif %}

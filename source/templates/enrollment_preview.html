@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Preview enrollments{% endblock %}
+{% block main %}
+<h1>Preview enrollments</h1>
+<p>{{ preview.rows|length }} new enrollment{{ preview.rows|length|pluralize }}. This preview expires after ten minutes.</p>
+<div class="table-wrap" role="region" aria-label="Proposed enrollments" tabindex="0">
+  <table aria-label="Proposed enrollments">
+    <thead><tr><th scope="col">Student ID</th><th scope="col">Offering code</th></tr></thead>
+    <tbody>{% for row in preview.rows %}<tr><th scope="row">{{ row.2 }}</th><td>{{ row.3 }}</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+<form method="post" class="panel edit-form">
+  {% csrf_token %}
+  <button class="button">Confirm enrollment import</button>
+  <a href="{% url 'enrollment_upload' %}">Choose another file</a>
+</form>
+{% endblock %}

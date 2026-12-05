@@ -13,11 +13,14 @@ The matrix uses the selected role for the current request. A dash is an explicit
 | Read grades | OWN | ASSIGNED | All | — | — |
 | Read grade revision history | OWN | ASSIGNED | All | — | — |
 | Open private transcript | OWN | — | All | — | — |
+| Export transcript CSV | OWN, filtered | — | — | — | — |
+| Export roster CSV | — | ASSIGNED, filtered | — | — | — |
+| Confirm enrollment CSV preview | — | — | Create-only after recent verification | — | — |
 | Create or update grades | — | ASSIGNED, active enrollment | — | — | — |
-| Read audit history / access-control configuration | — | — | — | Read only | — |
+| Read audit history / security activity / access-control configuration | — | — | — | Read only | — |
 | List, create, disable or re-enable accounts | — | — | — | — | All accounts, except self status changes |
 | Assign or remove roles | — | — | — | — | Other accounts only |
 | Hard-delete academic records or accounts | — | — | — | — | — |
 | Edit courses, teaching assignments, policy or audit rows | — | — | — | — | — |
 
-All enabled accounts may sign in, sign out, change their own password, revoke their other sessions and select a currently assigned role. The web application appends security events internally. Registrar creation can read usernames for eligible enabled Student accounts without profiles.
+All enabled accounts may sign in, sign out, change their own password, revoke their other sessions, manage their own optional TOTP after recent verification and select a currently assigned role. The web application appends security events internally. Registrar creation can read usernames for eligible enabled Student accounts without profiles.

@@ -21,7 +21,7 @@
 
 ## Resume
 
-Use the [release checklist](release-checklist.md) when the team can confirm instructor approval, official identifiers, individual contribution PDFs and the video link. Track the three partially matched mandatory scenarios, hosted CI and the container release review separately from local verification. U8 remains deferred.
+The current continuation begins at [V3 R0](#v3-r0--2026-12-05). The project owner confirmed the existing stack as an approved engineering assumption. Use the [release checklist](release-checklist.md) for the remaining submission inputs and distinguish current verification from historical checks below.
 
 ## U0 verification · 2026-12-05
 
@@ -101,3 +101,70 @@ Use the [release checklist](release-checklist.md) when the team can confirm inst
 - Added and documented `python scripts/run_demo.py start`, `status` and `stop`. The launcher uses the selected Compose project and runs trusted setup as a one-off container. PostgreSQL keeps its own volume, while Django connects with `urs_app`. [Demo instructions](../../README.md#run-the-demo)
 - Verified on Docker Desktop that a rejected demo password stops setup before `web` starts. Retrying with valid configuration left exactly `db` and `web`, both healthy. A synthetic catalog record persisted after stopping and restarting that same project.
 - The launcher-backed demo passed 89/89 Linux/Chromium tests and the five-role browser flow. GitHub Actions now checks that the fresh demo project contains exactly two services and runs browser acceptance against that launcher. The previous full staging and Compose checks passed on commit `be4ea9b`. [Previous run](https://github.com/bahungTDTU/BMTT-Assignment/actions/runs/47483673720)
+
+## V3 R0 · 2026-12-05
+
+- **VERIFIED_LOCAL** and **VERIFIED_CI** for the entry checkpoint `51253aee2dce9507e87984efae9c2031da6134b0`, `upgrade/urs-enterprise`. The worktree entered R0 with only the untracked `PROJECT_STATUS.md`, which remains untouched. Reconciled the V3 prompt, the predecessors, the original assignment and the historical ledger. The checkpoint has no schema or grants delta.
+- Exit code 0 for native collection and both regressions. Windows/Edge collected and passed 89/89, including T01–T53, and Linux Compose/Chromium passed 89/89. Each had zero skips or failures. Fresh demo startup, five-role smoke, Django checks, migration drift and the runtime privilege query succeeded. The hosted checks for the same entry SHA passed.
+- R1 starts with the three partial scenarios listed in [the checkpoint assessment](v3/checkpoint-assessment.md), which includes environment and command details. Group identifiers, real contribution PDFs and verified video are tracked separately. Existing stack approval is assumed per the project owner's instruction.
+
+## V3 R1 · 2026-12-05
+
+- **VERIFIED_LOCAL** for E3-ASG-04, E3-ASG-18 and E3-ASG-19. T04 now matches the assignment scenario. T18 and T19 remain partial against the literal scenarios. **BLOCKED** at the R1 assignment coverage gate. U8A through R3 have not started under the ordered roadmap.
+- `upgrade/urs-enterprise`, entry HEAD `51253aee2dce9507e87984efae9c2031da6134b0`. R1 results cover the uncommitted test change identified by its digest in the evidence. The project status file and prior archives remain untouched. No application, migration or grant changes.
+- Added the three tests in `tests/test_v3_assignment.py`. Updated the test plan, traceability and release checklist, and rendered and reviewed all eight A4 report pages. Focused and full runs returned exit code 0 in both environments. Windows/Edge and Linux Compose/Chromium each passed 92/92, including the 89-case baseline and T01–T53, with zero skips. A separate fresh two-service demo passed the five-role and mobile smoke. The first Playwright test harness failure and correction are recorded. [Commands and evidence](../../evidence/enterprise/2026-12-05-v3-r1/verification.md)
+- Next gate action is to reconcile T18 and T19 with independently verified evidence or an accepted change to the assignment verification criteria. The locally verified R1 changes do not qualify a V3 release.
+
+## V3 R1 progression decision · 2026-12-05
+
+- The project owner accepted the executed defensive checks for T18 and T19 for progression. R1 is **VERIFIED_LOCAL** for the accepted engineering scope. Both literal assignment scenarios remain partial, and V3-02 still records that distinction. U8A is **IN_PROGRESS**. [Test comparison](../traceability.md#mandatory-test-comparison)
+
+## V3 U8A · 2026-12-05
+
+- **VERIFIED_LOCAL**. Optional TOTP, encrypted factor storage, single-use hashed recovery codes, trusted key rotation and replacement, scoped session inventory and individual/bulk revocation, and recent verification for sensitive actions. Existing accounts can continue using the password-only demo until enrolled. [ADR 0003](adr/0003-factor-and-session-assurance.md)
+- The working branch is `upgrade/urs-enterprise` at entry HEAD `51253ae` with local changes. Migration 0006 adds four identity tables and new audit event values. Updated the canonical grants without giving the runtime audit/history mutation or key rotation privileges. Exported a fresh reference `database/schema.sql`.
+- Exit 0 for both full regressions (108/108 each), fresh two-container startup, migration checks, five-role smoke, upgrade fingerprints and enclosed HTTPS backup/restore drill. The exact entry upgrade retained all 12 historical data fingerprints. All 15 persistent fingerprints matched on restore. Restored TOTP and unused recovery codes worked and the spent code stayed invalid. Corrected a mobile overflow and a verification-script issue before gate acceptance. [Results and scope](../../evidence/enterprise/2026-12-05-v3-u8a/verification.md)
+- Hosted CI for the new work remains unverified. U8B starts with independently signed audit checkpoints and the Auditor's read-only security indicators.
+
+## V3 U8B · 2026-12-05
+
+- **VERIFIED_LOCAL** on `upgrade/urs-enterprise` with entry HEAD `51253ae` and local R1–U8B changes. Added bounded Ed25519 checkpoint commands, an externally supplied key and expected receipt, read-only Auditor indicators, a UTC volume table and correlated request history. No migration or grant changes. [ADR 0004](adr/0004-audit-checkpoints.md)
+- Native Edge and Compose Chromium both passed 114/114, with zero skips. The real restored database matched all nine independently covered entries. Negative tests verified tampered and missing rows, wrong keys, stale receipts and uncheckpointed late commits. The Auditor-only 375-pixel workflow passed. [Commands and results](../../evidence/enterprise/2026-12-05-v3-u8b/verification.md)
+- The protected scope is the checkpoint's signed row set. External signer custody and continuous verification remain operational matters. U8C starts with scoped CSV and the Registrar's bounded enrollment preview.
+
+## V3 U8C · 2026-12-05
+
+- **VERIFIED_LOCAL** on `upgrade/urs-enterprise` at entry `51253ae` with local changes. Implemented scoped Student and Lecturer CSV, formula-shaped cell neutralization, and a bounded, auditable Registrar enrollment preview and commit. Migration 0007 creates `EnrollmentPreview` and adds audit events. The runtime grant is SELECT/INSERT/DELETE on previews. Existing academic scopes and append-only audit grants remain intact. [ADR 0005](adr/0005-data-exchange.md)
+- Windows/Edge and Compose/Chromium each passed 129/129, with zero skips. The runtime browser workflow confirmed a real enrollment through `urs_app` and downloaded the Student's scoped CSV. The schema reference comes from the migrated database. Corrected the header-action CSS regression before passing the full baseline. [Commands and results](../../evidence/enterprise/2026-12-05-v3-u8c/verification.md)
+- U8D begins with an authorization and input-surface review, followed by dependency verification and scans of built staging images. No hosted verification or institutional deployment has been performed.
+
+## V3 U8D · 2026-12-05
+
+- **VERIFIED_LOCAL** on `upgrade/urs-enterprise` with entry HEAD `51253ae` and local changes through U8D. Reviewed route and method scope, authentication, audit and new data boundaries. Fixed the stale import preview after role or account restoration. No migration or grants delta.
+- Windows/Edge and Docker/Chromium each passed 131/131, with zero skips. pip-audit and the scoped secret check reported no findings. Loopback HTTPS passed, with two documented HSTS environment warnings. Docker Scout reported zero critical/high on the exact three inspected staging images, including the rebuilt web fix. [Findings, image IDs and scope](../../evidence/enterprise/2026-12-05-v3-u8d/verification.md)
+- No confirmed unresolved high or critical issue was found in this supported local scope. E1 starts with scoped course and transcript navigation and actual mobile/keyboard checks. T18 and T19 retain their recorded literal limits.
+
+## V3 E1 · 2026-12-05
+
+- **VERIFIED_LOCAL** on `upgrade/urs-enterprise`, entry HEAD `51253ae` and local E1 changes. Added scoped term/search navigation for assigned offerings and the transcript, grouped transcript results, matching downloaded CSV, roster totals, and a Registrar resume link for pending previews. No migration or grant delta.
+- Windows/Edge and Docker/Chromium each passed 134/134. Browser review covered five roles over HTTPS, with 50 screen/viewport pairs, zero automated violations or overflow, and 16 manual checks passed. Two incomplete axe results on grouped transcript headers were inspected and recorded. Four synthetic captures document the actual UI. [Commands, scope and captures](../../evidence/enterprise/2026-12-05-v3-e1/verification.md)
+- E2 starts with reproducibility, bounded operational logs and a comparable run of the historical workload.
+
+## V3 E2 · 2026-12-05
+
+- **VERIFIED_LOCAL** on `upgrade/urs-enterprise`, entry HEAD `51253ae` and local E2 work. Pinned the demo PostgreSQL source, separated stable browser dependencies from changing test source, configured bounded container logs, added a local health probe and extended the backup helper with an explicit legacy fingerprint mode. No migration or grant changes.
+- Fresh launcher ran two healthy services and the rebuilt test target passed six focused checks. The database outage/recovery exercise produced the expected health exit codes. Three real SPDX SBOMs were generated. [Operational evidence](../../evidence/enterprise/2026-12-05-v3-e2/verification.md)
+- Ten actors ran 392 actual HTTPS requests over the U6 fixture. Zero errors or missing correlations. Warmed read p95 was 35.62 ms inside Django and 149.57 ms at the client, with 84.57 requests/s. Eight grade writes matched eight audit events. Query counts were bounded across the two measured datasets. [Performance comparison](v3/performance-comparison.md)
+- R2 starts with the clean source package, cross-environment regression, recovery and release gates. Hosted verification remains pending for this local candidate.
+
+## V3 R2 · 2026-12-05
+
+- **VERIFIED_LOCAL** for the R2 technical candidate. Tested a clean extraction of the 272-entry preliminary review ZIP on `upgrade/urs-enterprise` based on `51253ae`. Native Edge and Compose Chromium each passed 134/134 with zero skips. All 89 historical case names and T01–T53 remain present. The two-container demo and restored HTTPS passed the five-role browser flow. [R2 evidence](../../evidence/enterprise/2026-12-05-v3-r2/verification.md)
+- Fresh and repeated staging setup worked with three healthy non-root services. Original U5 restore and migration retained 12 historical business fingerprints. Current backup and restore matched all 15 persistent fingerprints and verified the enrolled authenticator, recovery-code use and runtime grants. Independent checkpoint verification found 2 intact, 0 changed, 0 missing and 9 later uncheckpointed rows.
+- The Python staging dependency audit and Docker Scout scans of all three extracted staging images passed. The [gate checklist](release-checklist.md) retains partial literal T18/T19, the incomplete human submission inputs and pending candidate-hosted CI. R3 begins with the final report, extended dossier and neutral review ZIP. The final package must retain the R2-tested source manifest.
+
+## V3 R3 · 2026-12-05
+
+- **VERIFIED_LOCAL** for the engineering dossier, eight-page A4 report and neutral technical review package. All eight report pages were rendered and reviewed. Seven Mermaid diagrams rendered successfully. Updated the requirements, role matrix, test summary, operating handoff and 7:55 demo outline. [R3 evidence](../../evidence/enterprise/2026-12-05-v3-r3/verification.md)
+- The release artifact is `output/URS_V3_REVIEW.zip`. A separate output receipt and checksum bind the checked package to its contents and to the 95 R2-tested files. The earlier archives remain intact. Review data and test evidence are synthetic.
+- **PARTIAL** for official submission and literal T18/T19. The project owner's progression decision is recorded above. Official class/group/student IDs, genuine contribution PDFs, recording and accessible link remain open. Hosted CI is pending for the uncommitted V3 working tree. The qualifying checks were local.

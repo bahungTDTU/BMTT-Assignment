@@ -22,6 +22,18 @@ from .workspaces import navigation_for
 operations_log = logging.getLogger("urs.operations")
 
 
+def limit_enrollment_upload(get_response):
+    def middleware(request):
+        if request.path_info == "/registrar/enrollments/import/" and request.method == "POST":
+            length = request.META.get("CONTENT_LENGTH", "")
+            if not isinstance(length, str) or not length.isascii() or not length.isdecimal() or len(length) > 10:
+                return error(request, 400)
+            if int(length) > settings.FILE_UPLOAD_MAX_MEMORY_SIZE:
+                return error(request, 413)
+        return get_response(request)
+    return middleware
+
+
 def security_headers(get_response):
     def middleware(request):
         started_at = perf_counter()
@@ -60,6 +72,7 @@ def error(request, status):
         403: ("Access denied", "Your session does not allow this action."),
         404: ("Page or record unavailable", "Check the address or return to your workspace."),
         409: ("The record changed", "Refresh the page and try again."),
+        413: ("File is too large", "Upload a smaller CSV file."),
         500: ("Service temporarily unavailable", "Try again in a moment."),
     }
     title, detail = messages[status]
@@ -120,12 +133,18 @@ def account_state(request, lock_user_ids=()):
             current = None
     else:
         current = request.user
+    old_activity = request.session.get(session_lifecycle.ACTIVITY)
     if (current is None or not current.is_authenticated or not current.is_active
             or not session_lifecycle.check(request.session)):
         if request.session.session_key is not None:
             logout(request)
         return False
     request.user = current
+    if not session_lifecycle.tracked(
+        request, touched=old_activity != request.session[session_lifecycle.ACTIVITY],
+    ):
+        logout(request)
+        return False
     request.role_choices = role_ids(current)
     selected = request.session.get("active_role")
     request.active_role = selected if selected in request.role_choices else ""

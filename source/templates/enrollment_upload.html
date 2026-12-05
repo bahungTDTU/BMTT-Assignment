@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Import enrollment CSV{% endblock %}
+{% block main %}
+<a class="back" href="{% url 'enrollments' %}">← Enrollments</a>
+<h1>Import enrollment CSV</h1>
+<p>Use verified student and offering codes. The file can contain up to 50 new enrollments and be no larger than 48 KiB.</p>
+<p><a href="{% url 'import_template' %}">Download CSV template</a></p>
+{% if pending %}<p><a href="{% url 'enrollment_preview' pending.id %}">Resume your pending preview</a></p>{% endif %}
+<form class="panel edit-form" method="post" enctype="multipart/form-data">
+  {% csrf_token %}{{ form.as_div }}
+  <button class="button">Preview enrollments</button>
+</form>
+{% endblock %}

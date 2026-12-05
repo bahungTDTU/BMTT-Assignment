@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Set up authenticator{% endblock %}
+{% block main %}
+<a class="back" href="{% url 'account_security' %}">← Account security</a>
+<h1>Set up authenticator</h1>
+{% if setup_key %}
+  <p>Add a time-based account in your authenticator app. Enter this key as the setup key.</p>
+  <p><code class="identity-code" data-testid="setup-key">{{ setup_key }}</code></p>
+{% endif %}
+{% if failed %}<p role="alert" class="notice">That code could not be verified. Use a current code from your authenticator.</p>{% endif %}
+<form class="panel edit-form" method="post">{% csrf_token %}{{ form.as_div }}
+  <button class="button">Enable authenticator</button>
+</form>
+{% endblock %}

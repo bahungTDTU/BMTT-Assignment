@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Verify your identity{% endblock %}
+{% block main %}
+<a class="back" href="{% url 'account_security' %}">← Account security</a>
+<h1>Verify your identity</h1>
+<p>Verification lets you change account security settings for the next five minutes.</p>
+{% if failed %}<p class="notice" role="alert">Identity verification failed. Check your password and use a current code if required.</p>{% endif %}
+<form method="post" class="panel edit-form">{% csrf_token %}{{ form.as_div }}
+  <button class="button">Verify identity</button>
+</form>
+{% endblock %}

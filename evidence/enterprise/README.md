@@ -68,3 +68,39 @@ Run date 2026-12-05. [Clean verification method](2026-12-05-u7/review-method.md)
 ## Release follow-up
 
 [Runtime container counts, staging recovery and scanner verification](2026-12-05-release/verification.md), 2026-12-05. The evidence records the tested database image and links to the baseline and follow-up CI checks.
+
+## V3 R1
+
+[R1 local verification](2026-12-05-v3-r1/verification.md) · [Windows JUnit, 92/92](2026-12-05-v3-r1/native-junit.xml). T04 is verified against the literal scenario. T18 and T19 have additional defensive coverage and are tracked as partial matches. [Entry checkpoint](../../docs/upgrade/v3/checkpoint-assessment.md)
+
+## V3 U8A
+
+[Identity, database upgrade and MFA restore verification](2026-12-05-v3-u8a/verification.md). Both full suites passed 108/108. The restore verified the enrolled authenticator and recovery behavior over HTTPS.
+
+## V3 U8B
+
+[Audit checkpoint, recovery and Auditor workspace evidence](2026-12-05-v3-u8b/verification.md). Both full suites passed 114/114 and the signed checkpoint matched the covered rows after restore.
+
+## V3 U8C
+
+[CSV exchange, runtime browser flow and transaction evidence](2026-12-05-v3-u8c/verification.md). Both full suites passed 129/129 after the action-layout regression was corrected.
+
+## V3 U8D
+
+[Scoped security review, remediation and image/dependency evidence](2026-12-05-v3-u8d/verification.md). Both full suites passed 131/131 and all three inspected staging images passed the critical/high scan.
+
+## V3 E1
+
+[Scoped workflow, accessibility and reviewed captures](2026-12-05-v3-e1/verification.md). The 134-case suites and 50-screen-pair review are recorded with their environment and limits.
+
+## V3 E2
+
+[Operations, workload comparison and SBOM receipts](2026-12-05-v3-e2/verification.md). The 392-request HTTPS workload had no unexpected results, and readiness recovered after a controlled database outage.
+
+## V3 R2
+
+[Clean-source qualification, restore and exact image evidence](2026-12-05-v3-r2/verification.md) · [134-case Windows JUnit](2026-12-05-v3-r2/native-junit.xml) · [tested source manifest](2026-12-05-v3-r2/runtime-sha256.json).
+
+## V3 R3
+
+[Report and technical handoff verification](2026-12-05-v3-r3/verification.md) · [Pages 1–4](2026-12-05-v3-r3/report-pages-1-4.png) · [Pages 5–8](2026-12-05-v3-r3/report-pages-5-8.png).

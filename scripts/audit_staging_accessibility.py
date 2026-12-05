@@ -10,14 +10,18 @@ from playwright.sync_api import sync_playwright
 
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]
 SCREENS = {
-    "student01": {"student-home": "/", "transcript": "/student/transcript/", "sessions": "/account/sessions/"},
+    "student01": {"student-home": "/", "transcript": "/student/transcript/", "sessions": "/account/sessions/",
+                  "account-security": "/account/security/"},
     "lecturer01": {"lecturer-home": "/", "assigned-courses": "/lecturer/courses/"},
     "registrar01": {"registrar-home": "/", "students": "/registrar/students/",
-                    "create-student": "/registrar/students/new/", "enrollments": "/registrar/enrollments/"},
-    "auditor01": {"auditor-home": "/", "audit-history": "/auditor/logs/", "access-policy": "/auditor/policy/"},
+                    "create-student": "/registrar/students/new/", "enrollments": "/registrar/enrollments/",
+                    "enrollment-import": "/registrar/enrollments/import/"},
+    "auditor01": {"auditor-home": "/", "audit-history": "/auditor/logs/", "access-policy": "/auditor/policy/",
+                  "security-activity": "/auditor/activity/"},
     "admin01": {"admin-home": "/", "accounts": "/accounts/users/", "create-account": "/accounts/users/new/"},
 }
-CAPTURE = {"signin", "students", "grade-error", "audit-history"}
+CAPTURE = {"signin", "students", "grade-error", "audit-history", "roster", "transcript", "enrollment-import",
+           "security-activity", "account-security", "enrollment-preview"}
 
 
 def scan(page, axe, width, label, output):
@@ -65,7 +69,6 @@ def login(page, base, username, password):
 
 
 def grade_editor(page):
-    page.get_by_role("row", name="IS101").get_by_role("link", name="Open roster").click()
     page.get_by_role("row", name="S-001").get_by_role("link", name="Edit grade").click()
 
 
@@ -168,6 +171,8 @@ def review(browser, base, password, axe, output):
                     page.goto(f"{base}/")
                     manual.append(keyboard(page, f"registrar-{width}"))
             if username == "lecturer01":
+                page.get_by_role("row", name="IS101").get_by_role("link", name="Open roster").click()
+                scans.append(scan(page, axe, width, "roster", output))
                 grade_editor(page)
                 scans.append(scan(page, axe, width, "grade-edit", output))
                 page.locator("main form").evaluate("form => form.noValidate = true")
@@ -179,6 +184,15 @@ def review(browser, base, password, axe, output):
                 page.goto(f"{base}/auditor/logs/")
                 page.get_by_role("table").get_by_role("link").first.click()
                 scans.append(scan(page, axe, width, "audit-detail", output))
+            if username == "registrar01":
+                page.goto(f"{base}/registrar/enrollments/import/")
+                page.get_by_label("Enrollment CSV").set_input_files({
+                    "name": "synthetic.csv", "mimeType": "text/csv",
+                    "buffer": b"student_code,offering_code\nS-001,NW110\n",
+                })
+                page.get_by_role("button", name="Preview enrollments").click()
+                page.get_by_role("table", name="Proposed enrollments").wait_for()
+                scans.append(scan(page, axe, width, "enrollment-preview", output))
             if width == 390 and username in {"student01", "registrar01", "auditor01"}:
                 page.set_viewport_size({"width": 320, "height": height})
                 route = {"student01": "/student/transcript/", "registrar01": "/registrar/students/",

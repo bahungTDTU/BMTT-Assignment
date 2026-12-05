@@ -58,7 +58,15 @@ Run against a disposable PostgreSQL test database. S1/S2 are two students, L1 te
 | T52 | Runtime PostgreSQL connection | urs_app | Inspect quota and account epoch privileges | Runtime can write counters and epoch only within granted columns, cleanup remains trusted |
 | T53 | Seeded accounts with different roles | Trusted operator and L1/L2 | Provision course, assign L1, refuse Student and remove L1's assignment | The course is visible to the assigned lecturer only while the teaching assignment exists |
 
-T04 verifies deletion in the server store instead of resubmitting a session token. T18 checks a quoted literal through the authentication query. T19 checks literal HTML rendering and CSP in Microsoft Edge or Chromium. The assignment's literal injection-string and executable script inputs were not exercised. T22 and T33 use PostgreSQL privilege metadata to verify disallowed operations.
+The T01–T53 table records the original tests. R1 adds the following checks in [test_v3_assignment.py](../tests/test_v3_assignment.py), with actual outcomes and scenario-match status in [R1 evidence](../evidence/enterprise/README.md#v3-r1). T22 and T33 use PostgreSQL privilege metadata to verify disallowed operations.
+
+| ID | Preconditions and actor | Action | Expected result |
+|---|---|---|---|
+| E3-ASG-04 | Signed-in synthetic Student, then a separate in-process test client | Log out using the real form contract. Present the former session identifier with a protected GET and CSRF-valid contact POST. Sign in again with fresh credentials. | Both requests redirect to login, neither authenticates, the prior session row is absent, the profile and write audit remain unchanged and fresh login succeeds. |
+| E3-ASG-18 | Anonymous client and real PostgreSQL ORM | Submit benign quoted text as a username, observe the query bindings transiently and then sign in as a valid Student. | Query receives bound data, response is a generic HTTP 400, no unauthorized session or account change occurs, and valid login works. |
+| E3-ASG-19 | Synthetic Student and Registrar in isolated browser contexts | Save a normal address and then inert markup-shaped address text through the contact form. Reopen the profile and inspect both edit forms. | Original text persists. Profile HTML and edit-form HTML contain encoded text, which creates no elements from the input. |
+
+The executed R1 checks cover the T04 scenario and strengthen defensive verification for T18 and T19. The literal injection-string and executable-content scenarios remain unverified.
 
 The separate Compose browser acceptance run uses a fresh synthetic account and all five role workspaces from account creation through withdrawal, credential rotation, disable/re-enable, active-role switching and audit inspection. It also checks the login screen at 375 pixels.
 

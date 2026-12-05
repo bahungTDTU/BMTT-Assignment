@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE = ROOT / ".local"
-TABLES = {
+LEGACY_TABLES = {
     "django_migrations": "id",
     "urs_user": "id",
     "urs_roledefinition": "code",
@@ -25,6 +25,11 @@ TABLES = {
     "urs_grade": "id",
     "urs_graderevision": "id",
     "urs_audit": "id",
+}
+TABLES = {
+    **LEGACY_TABLES,
+    "urs_totpfactor": "user_id",
+    "urs_recoverycode": "id",
 }
 PSQL = ["psql", "-X", "-qAt", "-v", "ON_ERROR_STOP=1", "-U", "urs_owner", "-d", "urs_stage"]
 
@@ -62,7 +67,10 @@ def backup(command, archive, checksum):
                 [*command, "exec", "-T", "db", "pg_dump", "-U", "urs_owner", "-d", "urs_stage",
                  "--format=custom", "--no-acl", "--no-owner",
                  "--exclude-table-data=public.django_session",
-                 "--exclude-table-data=public.urs_loginattemptwindow"],
+                 "--exclude-table-data=public.urs_loginattemptwindow",
+                 "--exclude-table-data=public.urs_trackedsession",
+                 "--exclude-table-data=public.urs_identitychallenge",
+                 "--exclude-table-data=public.urs_enrollmentpreview"],
                 stdout=stream, check=True, cwd=ROOT,
             )
         sha256 = digest(archive)
@@ -94,18 +102,19 @@ def restore(command, archive, checksum):
     print("Archive restored. Run the staging setup service to provision runtime access and apply grants.")
 
 
-def snapshot(command):
+def snapshot(command, *, legacy_schema=False):
+    tables = LEGACY_TABLES if legacy_schema else TABLES
     queries = ["BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;",
                "SET LOCAL TIME ZONE 'UTC';", "SET LOCAL DateStyle TO 'ISO, YMD';"]
-    for table, ordering in TABLES.items():
+    for table, ordering in tables.items():
         queries.extend([
             f"SELECT '{table}';",
             f"SELECT row_to_json(r)::text FROM public.{table} AS r ORDER BY {ordering};",
         ])
     queries.append("COMMIT;")
     results = sql(command, "\n".join(queries)).splitlines()
-    markers = [index for index, line in enumerate(results) if line.decode() in TABLES]
-    if [results[index].decode() for index in markers] != list(TABLES):
+    markers = [index for index, line in enumerate(results) if line.decode() in tables]
+    if [results[index].decode() for index in markers] != list(tables):
         raise ValueError("Could not read the expected staging tables.")
     for start, end in zip(markers, [*markers[1:], len(results)]):
         values = results[start + 1:end]
@@ -120,14 +129,15 @@ def main():
     actions = parser.add_subparsers(dest="action", required=True)
     for action in ("backup", "restore"):
         actions.add_parser(action).add_argument("archive", type=Path)
-    actions.add_parser("snapshot")
+    actions.add_parser("snapshot").add_argument("--legacy-schema", action="store_true",
+                                                help="Fingerprint only the 13 pre-U8A tables.")
     args = parser.parse_args()
     if not re.fullmatch(r"urs-stage-[a-z0-9][a-z0-9_-]*", args.project):
         parser.error("Choose an isolated urs-stage-* project.")
     try:
         command = compose(args)
         if args.action == "snapshot":
-            snapshot(command)
+            snapshot(command, legacy_schema=args.legacy_schema)
             return
         archive = args.archive.resolve()
         if not archive.is_relative_to(PRIVATE.resolve()) or archive.suffix != ".dump":

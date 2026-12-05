@@ -1,13 +1,15 @@
 ARG PYTHON_BASE=python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 ARG STAGE_OPENSSL=3.5.10-1~deb13u1
-FROM ${PYTHON_BASE} AS app
+FROM ${PYTHON_BASE} AS python-deps
 WORKDIR /app
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 COPY source/requirements.txt source/requirements.txt
-RUN python -m pip install --no-cache-dir -r source/requirements.txt
+RUN python -m pip install --no-cache-dir -r source/requirements.txt \
+ && useradd --create-home --uid 10001 urs
+
+FROM python-deps AS app
 COPY source source
 COPY database database
-RUN useradd --create-home --uid 10001 urs
 USER urs
 
 FROM app AS staging
@@ -54,8 +56,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 USER 101
 
-FROM app AS tests
-USER root
+FROM python-deps AS tests
 COPY tests/requirements.txt tests/requirements.txt
 RUN apt-get update \
  && apt-get install -y --no-install-recommends libatomic1 \
@@ -64,6 +65,8 @@ RUN apt-get update \
  && chmod -R a+rX /opt/urs-browser \
  && rm -rf /var/lib/apt/lists/*
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/urs-browser
+COPY source source
+COPY database database
 COPY tests tests
 COPY pytest.ini .
 COPY scripts/smoke_demo.py scripts/smoke_demo.py

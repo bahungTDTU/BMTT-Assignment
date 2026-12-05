@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Account security{% endblock %}
+{% block main %}
+<a class="back" href="{% url 'account_sessions' %}">← Sessions</a>
+<h1>Account security</h1>
+<section class="panel">
+  <h2>Authenticator app</h2>
+  {% if enabled %}
+    <p>Enabled. A code is required at sign-in.</p>
+    <form method="post" action="{% url 'factor_codes' %}">{% csrf_token %}
+      <p>Replacing recovery codes invalidates all previous codes.</p>
+      <button class="button">Replace recovery codes</button>
+    </form>
+    <details>
+      <summary>Disable authenticator</summary>
+      <form method="post" action="{% url 'factor_disable' %}">{% csrf_token %}
+        <p>This removes your second factor and revokes other sessions.</p>
+        <button class="button">Confirm disable</button>
+      </form>
+    </details>
+  {% elif key_available %}
+    <p>Disabled. Set up an authenticator app for a second step at sign-in.</p>
+    <form method="post" action="{% url 'factor_start' %}">{% csrf_token %}
+      <button class="button">Set up authenticator</button>
+    </form>
+  {% else %}
+    <p>Enrollment is unavailable. Contact the trusted operator for assistance.</p>
+  {% endif %}
+  {% if not verified %}<p><a href="{% url 'step_up' %}">Verify your identity to make changes</a></p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Enrollments imported{% endblock %}
+{% block main %}
+<h1>Enrollments imported</h1>
+<p>Created {{ count }} new enrollment{{ count|pluralize }}.</p>
+<a class="button" href="{% url 'enrollments' %}">Open enrollments</a>
+{% endblock %}

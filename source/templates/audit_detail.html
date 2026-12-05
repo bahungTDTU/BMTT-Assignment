@@ -18,4 +18,15 @@
     <dt>Request ID</dt><dd>{{ item.correlation_id|default_if_none:"—" }}</dd>
   </dl>
 </section>
+{% if item.correlation_id %}
+<section class="panel">
+  <h2>Events from this request</h2>
+  <p><a href="{% url 'audit_log' %}?request_id={{ item.correlation_id }}">Open full request history</a></p>
+  <ol>
+    {% for event in timeline %}
+      <li>{{ event.occurred_at|date:"H:i:s" }} UTC · <a href="{% url 'audit_detail' event.pk %}">{{ event.get_event_display }}</a> · {{ event.get_result_display }}</li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
 {% endblock %}

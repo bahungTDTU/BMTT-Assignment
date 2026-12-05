@@ -1,6 +1,13 @@
+x-logging: &bounded-logs
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   db:
-    image: postgres:16
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+    logging: *bounded-logs
     environment:
       POSTGRES_DB: urs
       POSTGRES_USER: urs_owner
@@ -34,8 +41,11 @@ services:
     depends_on:
       setup:
         condition: service_completed_successfully
+    logging: *bounded-logs
     environment:
       URS_SECRET_KEY: ${URS_SECRET_KEY:?Set URS_SECRET_KEY in .env}
+      URS_MFA_KEYS: ${URS_MFA_KEYS:-}
+      URS_MFA_ACTIVE_KEY: ${URS_MFA_ACTIVE_KEY:-}
       URS_DB_HOST: db
       URS_DB_USER: urs_app
       URS_DB_PASSWORD: ${URS_APP_PASSWORD:?Set URS_APP_PASSWORD in .env}
@@ -51,7 +61,7 @@ services:
     command: ["python", "source/manage.py", "runserver", "0.0.0.0:8000", "--noreload"]
   db-test:
     profiles: [test]
-    image: postgres:16
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     environment:
       POSTGRES_DB: urs_test_control
       POSTGRES_USER: urs_owner

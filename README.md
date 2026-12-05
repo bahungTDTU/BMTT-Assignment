@@ -1,10 +1,10 @@
 # University Records System
 
-This Information Security group project implements a university records portal with role-scoped access and a PostgreSQL audit trail. The demo contains synthetic records only. Django 5.2, Python 3.12 and PostgreSQL 16 were selected provisionally. Instructor approval for this stack is pending.
+This Information Security group project implements a university records portal with role-scoped access and a PostgreSQL audit trail. The demo contains synthetic records only. The project owner confirmed the existing Python 3.12, Django 5.2 and PostgreSQL 16 stack for the continuation. [Implementation decisions](docs/decisions.md)
 
 ## Run the demo
 
-Install Docker with Compose v2 and Python 3.12. Generate four independent local secrets with the provided command. To supply your own values, copy `.env.example` to `.env`. The runtime database password must have at least 16 characters, and the synthetic demo password must satisfy Django's validators.
+Install Docker with Compose v2 and Python 3.12. Generate independent local secrets with the provided command. To supply your own values, copy `.env.example` to `.env`. The runtime database password must have at least 16 characters, and the synthetic demo password must satisfy Django's validators.
 
 ```powershell
 python scripts/new_demo_env.py
@@ -44,6 +44,8 @@ Stopping the demo keeps its volume. Use the same project name and environment fi
 Enabled demo accounts initially use the password you set in `URS_DEMO_PASSWORD`. The setup job seeds a fresh database once. Subsequent runs apply migrations and grants and preserve changes to existing accounts and records.
 
 Users can change their own passwords from the account navigation. Administrators can disable and re-enable other accounts. Disabling an account invalidates earlier sessions even if it is later re-enabled. Registrar and administrator lists and lecturer rosters have searchable tables.
+
+Students can download their own transcript CSV, and lecturers can download an assigned roster CSV. Registrars can preview and confirm a bounded batch of new enrollments from the Enrollments workspace. [CSV format, limits and scope](docs/upgrade/adr/0005-data-exchange.md)
 
 ### Run the tests
 
@@ -99,13 +101,15 @@ docker compose run --rm setup python source/manage.py manage_catalog assign SE30
 
 The existing `course` command maintains undated courses in the legacy term. Use `unassign <offering> <username>` to remove a teaching assignment and `term-phase <term> CLOSED` to record term closure. The Student workspace links to a print-friendly transcript. A grade edit always uses the revision loaded with the form, and withdrawal retains existing marks in the transcript.
 
-The **Sessions** page shows when the current session started and lets the account holder revoke other sign-ins. To recover an enabled account, a trusted operator can use the hidden password prompt in an interactive terminal.
+The **Sessions** page lists your other sign-ins and lets you revoke a single session or all other sessions. Open **Account security** from that page to set up an authenticator app and save one-time recovery codes. A recent sign-in or explicit identity verification is required for sensitive changes. For existing environments without an MFA key, see the [key configuration and recovery ADR](docs/upgrade/adr/0003-factor-and-session-assurance.md). To recover an enabled account's password, a trusted operator can use the hidden prompt in an interactive terminal.
 
 ```sh
 docker compose run --rm setup python source/manage.py recover_account student01
 ```
 
-Successful recovery revokes all existing sessions for the account. The Security Auditor can filter audit history by UTC date range, event, result, actor ID or request ID and open a metadata-only event detail.
+Successful recovery revokes all existing sessions for the account. The Security Auditor can filter audit history by UTC date range, event, result, actor ID or request ID and open a metadata-only event detail. The Security activity page links aggregate results to authorized history. Trusted operators can verify independently signed checkpoints. [Checkpoint operation](docs/upgrade/adr/0004-audit-checkpoints.md)
+
+Download a Student's own transcript or a Lecturer's assigned roster using the current on-screen filters. Registrars can upload a bounded enrollment CSV, inspect their private preview and confirm new enrollments after recent verification. [Data exchange scope](docs/upgrade/adr/0005-data-exchange.md)
 
 An operator can remove expired login quota rows and sessions with `docker compose run --rm setup python source/manage.py prune_auth_state`. In a persistent environment, schedule that maintenance under the trusted setup identity.
 
@@ -123,10 +127,10 @@ Use the separate [operations runbook](docs/upgrade/operations-runbook.md) for Gu
 | Tests and evidence | [Results](docs/test-results.md), [test suite](tests/), [evidence index](evidence/evidence-index.md) |
 | Security review and demo | [Remaining risks](docs/security-review.md), [demo script](docs/demo-script.md), [video link status](demo-video-link.txt) |
 | Team materials | [Contribution statement template](contribution/statement-template.md), [open decisions](docs/decisions.md) |
-| Local review and release | [System design](docs/upgrade/system-design.md), [release checklist](docs/upgrade/release-checklist.md), [enterprise evidence](evidence/enterprise/README.md) |
+| Local review and release | [V3 handoff](docs/upgrade/v3/handoff.md), [system design](docs/upgrade/system-design.md), [release checklist](docs/upgrade/release-checklist.md), [enterprise evidence](evidence/enterprise/README.md) |
 
 For the local enterprise upgrade, see [stage progress and test results](docs/upgrade/progress.md).
 
-The current review ZIP uses a neutral name. The official submission name, instructor approval, three individual contribution PDFs and verified video remain team inputs. Build a local review archive with `python scripts/build_submission_review.py`.
+The current review ZIP uses a neutral name. The official submission name, three individual contribution PDFs and verified video remain team inputs. Build the V3 review archive with `python scripts/build_submission_review.py --archive-root URS_V3_REVIEW --output output/URS_V3_REVIEW.zip`.
 
 To regenerate the report from its editable source, run `python scripts/build_report.py` with Pillow and ReportLab available. Rebuild the per-case result sheet with `python scripts/summarize_tests.py` after capturing fresh JUnit output at the documented path.

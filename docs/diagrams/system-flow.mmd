@@ -1,28 +1,24 @@
 flowchart LR
-  subgraph Client["Untrusted client"]
-    Browser["Browser · five application roles"]
+  Browser["Browser · five roles"]
+  Owner["Trusted setup · urs_owner"]
+  subgraph Web["Local HTTPS staging · runtime urs_app"]
+    Proxy["Nginx · TLS and request limits"]
+    App["Gunicorn / Django"]
+    Policy["Scope and transactions"]
+    Proxy -->|"Unix socket"| App
+    App -->|"CSRF, active role"| Policy
   end
-  subgraph Web["Local HTTPS staging"]
-    Proxy["Nginx · loopback TLS and request limits"]
-    Identity["Gunicorn / Django · auth, CSRF and session"]
-    Policy["Active role · permission · scope"]
-    Changes["Record and account transactions"]
-    Logging["Typed audit service"]
-  end
-  subgraph DB["Private PostgreSQL network"]
-    Session[("Session rows")]
-    Records[("Accounts · terms · grades and revisions")]
+  subgraph DB["Private PostgreSQL"]
+    Identity[("Sessions, factors and recovery")]
+    Records[("Records, revisions and previews")]
     Audit[("Audit history")]
   end
-  Browser -->|"HTTPS credentials, cookie and form data"| Proxy
-  Proxy -->|"Unix socket"| Identity
-  Identity -->|"Actor and active role"| Policy
-  Identity <-->|"Session identifier and state"| Session
-  Policy -->|"Authorized, scoped operation"| Changes
-  Changes <-->|"Scoped query or validated change"| Records
-  Policy -->|"Reason and target after rejection"| Logging
-  Changes -->|"Success after a sensitive change"| Logging
-  Logging -->|"Typed event and request UUID via urs_app"| Audit
-  Audit -->|"Auditor read through policy"| Policy
-  Setup["Trusted setup · urs_owner"] -.->|"Separate connection for migrations, grants, catalog and recovery"| DB
-  Proxy -->|"Scoped HTML or generic error"| Browser
+  Checkpoint["Trusted checkpoint operator"]
+  Receipt["Separate signed artifact and trust receipt"]
+  Browser -->|"HTTPS login and forms"| Proxy
+  App ---|"Session and MFA"| Identity
+  Policy ---|"Scoped queries and writes"| Records
+  Policy -->|"Typed events"| Audit
+  Owner -->|"Migrations and grants"| Records
+  Audit -->|"Read-only snapshot"| Checkpoint
+  Checkpoint -->|"Signed row hashes"| Receipt

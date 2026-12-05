@@ -33,12 +33,12 @@ def contents():
         yield file, relative.as_posix()
 
 
-def build(archive):
+def build(archive, archive_root=ARCHIVE_ROOT):
     files = list(contents())
     archive.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(archive, "x", compression=ZIP_DEFLATED, compresslevel=6) as package:
         for file, relative in files:
-            package.write(file, f"{ARCHIVE_ROOT}/{relative}")
+            package.write(file, f"{archive_root}/{relative}")
     with ZipFile(archive) as package:
         if package.testzip() is not None:
             raise ValueError("Archive integrity check failed.")
@@ -52,9 +52,10 @@ def build(archive):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "output/URS_U7_REVIEW.zip")
+    parser.add_argument("--archive-root", choices=(ARCHIVE_ROOT, "URS_V3_REVIEW"), default=ARCHIVE_ROOT)
     args = parser.parse_args()
     try:
-        build(args.output)
+        build(args.output, args.archive_root)
     except (OSError, ValueError) as exc:
         parser.exit(1, f"{exc}\n")
 

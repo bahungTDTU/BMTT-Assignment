@@ -9,7 +9,7 @@ Group submission identifiers and the names of Students A, B and C await team con
 
 URS records university accounts, student profiles, courses, enrollments, marks and security audit events. Students see their own records. Lecturers manage marks for their assigned classes. Registrars maintain profiles and enrollments and read marks. Security Auditors inspect event metadata and access policies. System Administrators maintain accounts and memberships.
 
-The implementation uses Python 3.12, Django 5.2, PostgreSQL 16, server-rendered templates and Docker Compose. The stack remains provisional pending instructor approval. All recorded verification uses synthetic records and local services.
+The implementation uses Python 3.12, Django 5.2, PostgreSQL 16, server-rendered templates and Docker Compose. The project owner confirmed the existing stack for the continuation. Verification uses synthetic records.
 
 ## Objectives and scope
 
@@ -18,11 +18,11 @@ The implementation uses Python 3.12, Django 5.2, PostgreSQL 16, server-rendered 
 - Make security events reviewable without revealing credentials or academic values.
 - Provide repeatable tests, sanitized evidence and a verified recovery procedure.
 
-The academic upgrade adds dated offerings, grade revisions and private transcripts. The security upgrade adds bounded sessions, session revocation, trusted recovery and filtered audit history. A separate HTTPS profile supports local operating and performance checks.
+Dated offerings, grade revisions and private transcripts support the academic workflow. V3 adds optional authenticator sign-in, session inventory, independent audit checkpoints and controlled enrollment CSV exchange. A separate HTTPS profile supports local operating and performance checks.
 
 ## Evidence status
 
-The final U6 regressions passed 89/89 on each of Windows/Edge and Docker/Chromium. The suite retains all 53 original test IDs. The test section identifies where original requests were covered by a narrower verification method. The package checklist tracks the instructor approval, official identifiers, contribution PDFs and video that remain open.
+The R2 clean extraction passed 134/134 on Windows/Edge and Docker/Chromium, retaining all 89 historical cases and T01-T53. T04 matches the assignment. The project owner accepted the defensive T18/T19 checks for progression and the literal scenarios remain partial. The official IDs, contributions and video await team input.
 
 ---
 
@@ -36,32 +36,32 @@ Figure 1. Local staging data flows. The assignment demo has a separate loopback 
 
 ## Data model and ownership
 
-An account may have one student profile and several memberships. An offering links to a catalog entry and term, and an assignment links an offering to a lecturer. An enrollment connects a student with an offering and may have one current grade. Grade revisions preserve earlier values in academic scope. Audit rows store typed events and opaque targets. The Auditor receives metadata in the audit and policy views.
+An account may have one student profile and several memberships. An offering links to a catalog entry and term, and an assignment links an offering to a lecturer. An enrollment connects a student with an offering and may have one current grade. Grade revisions preserve earlier values in academic scope. Audit rows store typed events and opaque targets. The Auditor receives metadata in the audit and policy views. Account-linked records track sessions, encrypted authenticators, recovery verifiers and expiring identity challenges. Each Registrar may hold one expiring enrollment preview.
 
 ## Deployment and trust decisions
 
-A modular monolith keeps role checks, writes and audit events in the same application transaction boundary. The web process connects as urs_app, and the separate setup process uses urs_owner. The staging profile runs non-root services and isolates the private data network. The runbook documents trusted setup, TLS, backup, restore and credential rotation.
+A modular monolith keeps role checks, writes and audit events in the same application transaction boundary. The web process connects as urs_app, and the separate setup process uses urs_owner. The staging profile runs non-root services and isolates the private data network. The runbook covers TLS, restore and credential rotation. Operators retain MFA keys separately from backups and verify audit checkpoints using an independent public key and checkpoint receipt.
 
 ---
 
 # Threat model
 
-Assets include credentials, sessions, role membership, academic records, security events, backup archives and database credentials. Actors include visitors, the five application roles, compromised accounts, trusted operators and infrastructure owners. Figure 1 shows the browser, application, database and operator boundaries.
+Assets include credentials, sessions, factor keys, role membership, academic records, security events, checkpoints and backups. Actors include visitors, the five application roles, compromised accounts, trusted operators and infrastructure owners. Figure 1 shows the browser, application, database and operator boundaries.
 
 | Threat | Potential impact | Implemented control | Verification |
 |---|---|---|---|
-| Account compromise | Access within the victim's role | Argon2id, generic failures, quotas, session bounds and revocation | T02-T05, T26, T44-T50, U4 |
+| Account compromise | Access within the victim's role | Argon2id, quotas, bounded sessions, revocation and optional TOTP | T02-T05, T26, U8A |
 | Privilege escalation | Unauthorized record or role changes | Explicit permissions, one active role, account recheck and limited write fields | T08, T13-T17, T23-T27, T50 |
 | Direct object access | Exposure of a student's data or roster | Ownership and teaching predicates in lookups | T06-T11, T37, T51 |
-| Unsafe query construction | Database disclosure or changes | Django ORM, bound SQL and restricted grants | T18 literal-input variant, T22, T33, T51 |
-| Script injection in stored text | Browser execution and session exposure | Template escaping and restrictive content policy | T19 benign-markup variant, browser checks |
+| Unsafe query construction | Database disclosure or changes | Django ORM, bound SQL and restricted grants | T18 defensive check, T22, T33, T51 |
+| Script injection in stored text | Browser execution and session exposure | Template escaping and restrictive content policy | T19 defensive check, browser checks |
 | Unauthorized or stale grade edit | Loss of grading integrity | Assigned active enrollment, row lock, revision check and range constraint | T10-T11, T13, T21, T28, U3 race checks |
-| Audit tampering | Loss of evidence | Runtime append privileges and read-only Auditor | T22, T36, T39, U5 denied writes |
+| Audit tampering | Loss of evidence | Append-only runtime grants, read-only Auditor and signed checkpoints | T22, T36, U8B, R2 |
 | Credential or record leakage | Exposure through logs and responses | Typed metadata, generic errors, no-store and generated credentials | T30, T32, T34, U4 and U5 |
 | Cross-site request forgery | Unwanted authenticated action | CSRF validation and POST for sensitive operations | T25 and U4 session checks |
-| Recovery or grant drift | Missing data or elevated runtime rights | Checksum, empty-target restore, data comparison and setup grants | U3/U4 migration and U5 restore |
-
-The detailed threat model and release checklist identify residual risks that require deployment or operator decisions.
+| Recovery or grant drift | Missing data or elevated runtime rights | Checksum, empty-volume restore, data fingerprints and grants | U5, U8A, R2 |
+| Factor replay | Unauthorized session | Time-step high-water mark and atomic single-use recovery codes | U8A, R2 |
+| Untrusted CSV and stale import | Spreadsheet or academic-record risk | Formula-shaped cell prefix, bounded input, owner-scoped preview and atomic commit | U8C, U8D, R2 |
 
 ---
 
@@ -79,16 +79,18 @@ Own uses the stored account-to-profile relation. Assigned requires current teach
 | Create or change enrollment | Deny | Deny | All | Deny | Deny |
 | Read current grades or revisions | Own | Assigned | All | Deny | Deny |
 | Create or update a grade | Deny | Assigned and active | Deny | Deny | Deny |
-| Private transcript | Own | Deny | All | Deny | Deny |
-| Audit events and access policy | Deny | Deny | Deny | Read only | Deny |
+| Private transcript view | Own | Deny | All | Deny | Deny |
+| Transcript or roster CSV | Own transcript | Assigned roster | Deny | Deny | Deny |
+| Enrollment CSV preview and commit | Deny | Deny | Create only | Deny | Deny |
+| Audit events, indicators and policy | Deny | Deny | Deny | Read only | Deny |
 | Accounts, status and roles | Deny | Deny | Deny | Deny | List all; manage others |
 | Delete records or edit catalog, policy or audit over the web | Deny | Deny | Deny | Deny | Deny |
 
 ## Policy explanation
 
-Default denial comes from the action-to-role policy. Record selectors apply least privilege to each lookup. Registrars maintain enrollments with grade-read access. Administrators manage other accounts and gain academic permissions only by selecting a separately assigned role.
+Default denial comes from the action-to-role policy. Scoped lookups enforce least privilege. Registrar manages enrollments with grade-read access. Administrator access extends to academic records only through a separately selected, assigned role.
 
-One session uses one active role. Membership, account and session state are checked on protected requests. Ownership uses the linked profile account. Teaching scope follows the offering assignment. The grade transaction rechecks enrollment status and the submitted revision. Scope misses return 404 and disallowed roles receive 403. Common account settings apply to the current user.
+A session has one active role. Protected requests recheck membership, account and session. Grade writes also recheck enrollment status and revision. Out-of-scope lookups return 404 and disallowed roles receive 403. Common account settings apply to the current user.
 
 ---
 
@@ -98,7 +100,7 @@ One session uses one active role. Membership, account and session state are chec
 
 Django uses Argon2id as its primary password hasher. Incorrect, disabled and unknown logins receive the same general failure. The local five-minute quota allows eight attempts per source and username and 48 per source. Successful login rotates the session key. Sessions expire after 30 minutes of recorded inactivity or eight hours from sign-in. Logout removes the server session.
 
-Password changes keep the current browser and invalidate other sessions. Account disabling invalidates existing sessions, including after re-enabling. Users can revoke other sessions from their account. An interactive owner command resets an enabled account's password and revokes all sessions.
+Password changes keep the current browser and invalidate other sessions. Account disabling invalidates existing sessions, including after re-enabling. Users can revoke one or all other sessions. A trusted owner can reset an enabled account's password and revoke all sessions. Enrolled accounts complete a pending TOTP or recovery challenge before session creation. Secrets use Fernet encryption, recovery verifiers use Argon2 and each recovery code is consumed once. Sensitive actions require recent verification bound to the active role.
 
 ## Validation and database privileges
 
@@ -111,11 +113,11 @@ Forms allow explicit fields and validate range, precision and type. Django ORM a
 | Audit and grade revisions | Runtime SELECT and INSERT; no runtime UPDATE or DELETE |
 | Academic integrity | Unique student/offering enrollments and revision numbers; marks from 0.00 to 10.00 |
 
-Grade writes lock the enrollment. A stale version returns 409. Withdrawal retains the enrollment and mark and prevents further grade changes while withdrawn. Transaction tests verify grade rollback when required audit insertion fails.
+Grade writes and withdrawals lock the enrollment. A stale grade version returns 409 and withdrawal retains grades. The Registrar's 50-row preview expires after ten minutes and confirmation rechecks scope and references. Exports stop at 500 rows or 256 KiB. Protected changes roll back if required audit insertion fails.
 
 ## Audit events
 
-The log includes sign-in success/failure and logout, account creation and disabling, role assignment and removal, grade creation and changes, denied grade writes and out-of-scope record access. Events carry time, actor when known, type, target, result and safe reason metadata. HTTP events have a server-generated request ID. Success events commit with protected changes. Denial events are recorded after the rejected transaction ends.
+The log includes sign-in success/failure and logout, account creation and disabling, role assignment and removal, grade creation and changes, denied grade writes and out-of-scope record access. Events carry time, actor when known, type, target, result and safe reason metadata. HTTP events have a server-generated request ID. Success events commit with protected changes. Denied writes are recorded after rollback. Independently signed Ed25519 checkpoints cover selected audit rows. Verification identifies changed, missing and later uncheckpointed rows. Recorder metadata excludes factor codes and CSV contents.
 
 ---
 
@@ -123,23 +125,23 @@ The log includes sign-in success/failure and logout, account creation and disabl
 
 [[results]]
 
-Linux with Chromium also passed 89/89. Pytest runs on disposable PostgreSQL. Integration tests verify scope and CSRF, while a dedicated runtime connection checks database privileges. The five-role browser workflow runs against the normal web service.
+Linux/Chromium also passed 134/134 with zero skips. Both runs used disposable PostgreSQL and freshly extracted source. Integration tests verify scope, CSRF, MFA, CSV, transaction and checkpoint behavior. Five-role browser workflows passed on the demo and restored HTTPS.
 
 | Assignment case range | Verified behavior and scope |
 |---|---|
-| T01-T05 | Valid, incorrect and disabled logins, logout and password storage. T04 verifies session-row deletion and a denied protected request after logout. |
+| T01-T05 | Valid, incorrect and disabled logins, logout and password storage. The R1 T04 check verifies session-row deletion and rejections when the former session is presented. |
 | T06-T13 | Student self-access and denial; Lecturer assigned roster and grade changes; denied writes preserve grades; Registrar enrollment and grade-write denial. |
 | T14-T17 | Auditor read-only scope, Administrator role assignment and Administrator grade-access denial. |
-| T18-T19 | Defensive variants cover bound literal login input and harmless markup encoded as text. |
+| T18-T19 | Defensive variants verify PostgreSQL parameter binding and inert text encoded in the profile and edit forms. |
 | T20 | A denied privileged operation appears in the security log with a controlled reason. |
 
 ## Scope of mandatory scenarios
 
-T04 does not resubmit a previous session identifier. T18 does not use the assignment's active injection input. T19 uses benign markup instead of executable stored content. These cases are partial matches to the original scenarios although their implemented tests pass.
+T04 confirms an already invalidated synthetic session cannot read or write the profile. A new login succeeds and the prior session remains invalid. The project owner accepted the defensive checks for T18 and T19 to continue engineering. The literal assignment scenarios remain unverified.
 
-T21-T53 are 33 original additional cases covering grade and field validation, safe filters, database constraints and audit isolation, account lifecycle and rollback. The category table in docs/traceability.md maps the five authentication, ten authorization, three injection or validation and two audit-log minimums separately from the three partially matched scenarios.
+T21-T53 are 33 original additional cases covering grade and field validation, safe filters, database constraints and audit isolation, account lifecycle and rollback. The category table in docs/traceability.md maps the five authentication, ten authorization, three injection or validation and two audit-log minimums separately from the partial scenarios.
 
-The test plan specifies role, setup, action, expected and actual behavior. The evidence indexes connect case IDs to source, JUnit and screenshots of created users, allowed and denied actions, masked hash evidence and audit entries.
+The test plan specifies role, setup, action, expected and actual behavior. The evidence index maps case IDs to source, the R2 JUnit, scoped browser results, masked hash evidence and audit entries.
 
 ---
 
@@ -147,21 +149,21 @@ The test plan specifies role, setup, action, expected and actual behavior. The e
 
 ## Setup, migration and recovery
 
-U3 and U4 migrated an isolated baseline fixture. All eight group digests matched across the migration and repeated setup. Historical records retained IDs, grades, enrollment and audit data. Baseline revisions represent the last known marks.
+The clean extraction ran two demo services and three HTTPS staging services. In R2, the original U5 archive matched all 13 historical fingerprints before migration. After V3 migration, 12 historical business fingerprints remained identical. Restore rejected an occupied destination and an invalid checksum.
 
-U5 used an independent PostgreSQL source and empty destination. The 70,494-byte backup took 0.45 seconds. Restore and database startup took 4.53 seconds. HTTPS login and protected routes were verified in 16.06 seconds from destination startup. All 13 persistent table digests matched. Trusted setup recreated runtime access. The tool refused an invalid checksum and an occupied destination.
+A current 81,442-byte archive matched all 15 persistent table fingerprints. Restored HTTPS accepted TOTP and an unused recovery code and rejected the consumed code. The independently verified audit checkpoint found 2 intact, 0 changed, 0 missing and 9 later uncheckpointed rows. Trusted setup reinstated the restricted runtime grants.
 
-The release follow-up verified that the staging image omits the old layer containing gosu. All 13 restored table digests matched after restarting with the rebuilt image. HTTPS Student sign-in succeeded, and Docker Scout found zero critical or high findings on the inspected database image.
+The extracted Linux/amd64 staging images had zero critical or high Docker Scout findings. The Python dependency audit reported no known vulnerabilities. Hosted CI for this working-tree candidate remains pending.
 
 ## Staging workload and accessibility
 
-| Verification | Actual U6 result |
+| Verification | Actual E1 and E2 result |
 |---|---|
 | Fixture and load | 1,000 synthetic students, 50 lecturers, 100 offerings, 5,000 enrollments and 15,020 illustrative audit rows; 10 simultaneous actors |
-| Warm reads | 240 requests, 90.09 requests/s, Django p95 27.95 ms and client p95 130.84 ms |
+| Warm reads | 240 requests, 84.57 requests/s, Django p95 35.62 ms and client p95 149.57 ms. U6 p95 was 27.95 ms and 130.84 ms respectively. |
 | Mixed reads and writes | 88 requests, including eight grade saves with eight matched audit events and the expected revisions |
-| Login and errors | Ten-login client p95 808.11 ms; no unexpected responses or HTTP 5xx across 392 requests |
-| Accessibility | 40 desktop/mobile pairs with zero axe violations after the target-size fix; 16 companion checks passed |
+| Login and errors | No unexpected responses or HTTP 5xx across 392 requests |
+| Accessibility | 50 desktop/mobile screen pairs with zero axe violations. Two incomplete table checks reviewed manually. All 16 companion checks passed. |
 
 During a controlled PostgreSQL stop, staging returned HTTP 200 for liveness and HTTP 503 for readiness. Readiness and sign-in recovered after restart. Accessibility checks used browser viewports and selected criteria. The workload was a short same-host measurement.
 
@@ -173,15 +175,15 @@ Ratings estimate likelihood and impact for institutional deployment. Verificatio
 
 | Remaining limitation | Likelihood / impact / risk | Recommended improvement and status |
 |---|---|---|
-| Privileged accounts use passwords only | Medium / High / High | Add phishing-resistant MFA. Deferred. |
-| Privileged database owners can alter audit records | Low / High / Medium | Use an independent audit sink. Runtime protection verified; external sink pending. |
-| Backups are local and manual | Medium / High / High | Schedule encrypted retention and restores. Isolated restore verified; operational controls pending. |
+| Optional, phishable MFA | Medium / High / High | Optional TOTP verified. Enforced phishing-resistant MFA remains deployment work. |
+| Privileged owners can alter audit rows | Low / High / Medium | Independent signed checkpoints tested. Continuous external audit storage remains open. |
+| Backup or MFA key custody failure | Medium / High / High | Key separation and isolated restore tested. Managed retention and custody remain open. |
 | Login quotas can aggregate proxy traffic | Medium / Medium / Medium | Review gateway quotas and monitoring. Local quotas implemented. |
 | Public TLS and operational ownership are open | Medium / High / High | Provision an approved domain and operational ownership. Loopback TLS verified. |
 
 ## Conclusion and individual contributions
 
-The local review demonstrates scoped roles, controlled grade history, append-only runtime auditing and verified recovery. Instructor approval, official identifiers, contribution PDFs and the video are still required for submission.
+The local review demonstrates scoped university workflows, MFA and session control, bounded CSV exchange, signed audit checks and recovery. T18/T19 retain their literal verification limits. Official identifiers, contribution PDFs and the video remain pending.
 
 The assignment allocates A to threat modeling and policy, B to implementation and C to database, audit and testing. Actual tasks, hours, decisions, commits and peer contributions await the three members' confirmation.
 

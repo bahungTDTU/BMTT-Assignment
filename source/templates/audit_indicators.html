@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Security activity{% endblock %}
+{% block main %}
+<h1>Security activity</h1>
+<section class="panel">
+  <h2>Last 24 hours</h2>
+  <p>Signals use the thresholds below. They flag activity for review and do not establish an incident.</p>
+  <div class="table-wrap" role="region" aria-label="Security indicators" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Activity</th><th scope="col">Events</th><th scope="col">Threshold</th><th scope="col">Signal</th></tr></thead>
+      <tbody>
+      {% for item in indicators %}
+        <tr><th scope="row"><a href="{{ item.url }}">{{ item.label }}</a></th><td>{{ item.count }}</td>
+          <td>{{ item.threshold|default_if_none:"—" }}</td><td>{% if item.signal %}Review{% elif item.threshold %}Below threshold{% else %}—{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="panel">
+  <h2>Audit volume by day</h2>
+  <p>Seven UTC calendar days including today.</p>
+  <div class="table-wrap" role="region" aria-label="Audit volume trend" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Day (UTC)</th><th scope="col">Events</th><th scope="col">Relative volume</th></tr></thead>
+      <tbody>
+      {% for day, count in trend %}
+        <tr><th scope="row">{{ day|date:"Y-m-d" }}</th><td>{{ count }}</td>
+          <td><meter aria-label="{{ day|date:'Y-m-d' }} event count" min="0" max="{{ peak }}" value="{{ count }}">{{ count }}</meter></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

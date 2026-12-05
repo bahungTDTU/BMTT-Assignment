@@ -151,6 +151,8 @@ U3 and U4 migrated an isolated baseline fixture. All eight group digests matched
 
 U5 used an independent PostgreSQL source and empty destination. The 70,494-byte backup took 0.45 seconds. Restore and database startup took 4.53 seconds. HTTPS login and protected routes were verified in 16.06 seconds from destination startup. All 13 persistent table digests matched. Trusted setup recreated runtime access. The tool refused an invalid checksum and an occupied destination.
 
+The release follow-up verified that the staging image omits the old layer containing gosu. All 13 restored table digests matched after restarting with the rebuilt image. HTTPS Student sign-in succeeded, and Docker Scout found zero critical or high findings on the inspected database image.
+
 ## Staging workload and accessibility
 
 | Verification | Actual U6 result |
@@ -176,7 +178,6 @@ Ratings estimate likelihood and impact for institutional deployment. Verificatio
 | Backups are local and manual | Medium / High / High | Schedule encrypted retention and restores. Isolated restore verified; operational controls pending. |
 | Login quotas can aggregate proxy traffic | Medium / Medium / Medium | Review gateway quotas and monitoring. Local quotas implemented. |
 | Public TLS and operational ownership are open | Medium / High / High | Provision an approved domain and operational ownership. Loopback TLS verified. |
-| PostgreSQL image report flags an upstream gosu layer | Low / Medium / Medium | Review base-image distribution. Runtime binary removed and non-root operation verified. |
 
 ## Conclusion and individual contributions
 

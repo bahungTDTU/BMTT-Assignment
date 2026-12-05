@@ -24,14 +24,26 @@ RUN apt-get update \
     python source/manage.py collectstatic --noinput
 USER urs
 
-FROM postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a AS staging-db
+FROM postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a AS staging-db-rootfs
 ARG STAGE_OPENSSL
 # The upstream entrypoint invokes gosu only when started as root.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends --only-upgrade "libssl3t64=${STAGE_OPENSSL}" "openssl=${STAGE_OPENSSL}" \
  && rm -rf /var/lib/apt/lists/* \
  && rm /usr/local/bin/gosu
+
+# Ship the patched filesystem without the upstream layer containing gosu.
+# Keep these runtime settings aligned with the pinned PostgreSQL image.
+FROM scratch AS staging-db
+COPY --from=staging-db-rootfs / /
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin \
+    LANG=en_US.utf8 PG_MAJOR=16 PG_VERSION=16.16-1.pgdg13+1 PGDATA=/var/lib/postgresql/data
 USER postgres
+VOLUME ["/var/lib/postgresql/data"]
+EXPOSE 5432
+STOPSIGNAL SIGINT
+ENTRYPOINT ["docker-entrypoint.sh"]
+CMD ["postgres"]
 
 FROM ghcr.io/nginx/nginx-unprivileged:1.30.8-trixie@sha256:7ade16444ac7cb913655376bf965606e77244aa56e0c1deed4327fc335b0bb10 AS staging-proxy
 USER root

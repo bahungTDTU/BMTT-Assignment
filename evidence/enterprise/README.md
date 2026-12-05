@@ -64,3 +64,7 @@ Run date 2026-12-05. [Clean verification method](2026-12-05-u7/review-method.md)
 - [First clean run failure](2026-12-05-u7/clean-first-failure.txt) and [focused fresh-role retest](2026-12-05-u7/clean-fixture-retest.txt) retain the original failure and the successful verification after fixing the fixture.
 - [Clean demo startup](2026-12-05-u7/clean-demo-start.txt), [89/89 Linux regression from the extracted source](2026-12-05-u7/clean-docker-pytest.txt), [five-role browser acceptance](2026-12-05-u7/clean-browser-smoke.txt), and [clean staging HTTPS verification](2026-12-05-u7/clean-staging-https.txt).
 - [89/89 native regression](2026-12-05-u7/native-pytest.txt), [native JUnit](2026-12-05-u7/native-junit.xml), and [rendered overview of all eight report pages](2026-12-05-u7/report-pages.png).
+
+## Release follow-up
+
+[Runtime container counts, staging recovery and scanner verification](2026-12-05-release/verification.md), 2026-12-05. The evidence records the tested database image and links to the baseline and follow-up CI checks.

@@ -14,6 +14,26 @@ docker compose logs setup
 
 Compose starts PostgreSQL, runs the trusted setup job, and starts the web process after setup succeeds. Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The demo binds to loopback and uses local HTTP. The Django development server is intended for this local demonstration.
 
+### Docker container count
+
+| Use | Services |
+|---|---|
+| Demo running | `db` and `web` |
+| HTTPS staging running | `db`, `web` and `proxy` |
+| Startup | `setup` runs migrations and grants once, then exits |
+| Verification | `db-test` is the test database, `tests` runs pytest and `smoke` runs Chromium |
+
+Docker Desktop can show both running and exited containers. Separate Compose project names keep demo, tests and backup or restore exercises on separate databases and volumes. Use `docker compose ps` for running services in the current project and `docker compose ps -a` to include exited setup. To start a fresh demo project that keeps only the two long-running service containers, prepare `.env` as above and run the trusted setup under `--rm`.
+
+```sh
+docker compose -p urs-demo up -d --wait db
+docker compose -p urs-demo run --build --rm --no-deps setup
+docker compose -p urs-demo up -d --build --no-deps --wait web
+docker compose -p urs-demo ps
+```
+
+Run these steps in order and proceed to `web` after setup succeeds. Keep using the same project name for that demo. `docker compose -p urs-demo stop` stops the services and keeps their data volume.
+
 | Role | Synthetic username |
 |---|---|
 | Student | `student01`, `student02` |

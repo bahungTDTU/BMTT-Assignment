@@ -10,6 +10,7 @@ Likelihood and impact are rated Low, Medium, or High for an institutional deploy
 | Administrator may assign privileged roles to other accounts | Medium | High | High | Require independent approval for high-risk grants and verify alerts and revocation | Self-management restriction and audit implemented; second approval pending |
 | Public TLS and operational ownership remain open | Medium | High | High | Provision an approved domain, trust chain, monitoring and incident ownership | Loopback TLS, secure cookie flags and proxy behavior verified in U5 |
 | Backup retention and disaster recovery are manual and local | Medium | High | High | Add encryption, protected off-host storage and scheduled restore exercises | Isolated PostgreSQL backup, restore and runtime grant checks verified in U5 |
-| Scanner flags the inherited PostgreSQL `gosu` layer | Low | Medium | Medium | Review base-image distribution before public release | Runtime file absent and non-root PostgreSQL verified; base-layer finding remains visible |
+
+The U5 scan recorded findings in an inherited layer containing `gosu`. The follow-up staging image ships the patched filesystem in one layer. The running image used an unprivileged account, retained the restored database and passed the scoped critical and high Docker Scout scan. [Release verification](../evidence/enterprise/2026-12-05-release/verification.md)
 
 [U5 operational and scanner evidence](../evidence/enterprise/README.md#u5) · [U7 release checklist](upgrade/release-checklist.md)

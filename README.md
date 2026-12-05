@@ -8,11 +8,10 @@ Install Docker with Compose v2 and Python 3.12. Generate four independent local 
 
 ```powershell
 python scripts/new_demo_env.py
-docker compose up --build --wait web
-docker compose logs setup
+python scripts/run_demo.py start
 ```
 
-Compose starts PostgreSQL, runs the trusted setup job, and starts the web process after setup succeeds. Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The demo binds to loopback and uses local HTTP. The Django development server is intended for this local demonstration.
+Generate `.env` once, then reuse it. The launcher starts PostgreSQL, runs the trusted setup job, and starts the web process after setup succeeds. Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The demo binds to loopback and uses local HTTP. The Django development server is intended for this local demonstration.
 
 ### Docker container count
 
@@ -23,16 +22,14 @@ Compose starts PostgreSQL, runs the trusted setup job, and starts the web proces
 | Startup | `setup` runs migrations and grants once, then exits |
 | Verification | `db-test` is the test database, `tests` runs pytest and `smoke` runs Chromium |
 
-Docker Desktop can show both running and exited containers. Separate Compose project names keep demo, tests and backup or restore exercises on separate databases and volumes. Use `docker compose ps` for running services in the current project and `docker compose ps -a` to include exited setup. To start a fresh demo project that keeps only the two long-running service containers, prepare `.env` as above and run the trusted setup under `--rm`.
+Docker Desktop groups the demo's `db` and `web` under one Compose project. PostgreSQL keeps its own volume and the web service connects with its restricted database account. The launcher removes the one-time `setup` container after it runs. A fresh demo project shows only `db` and `web`. Exited containers from earlier Compose runs can still appear in Docker Desktop.
 
-```sh
-docker compose -p urs-demo up -d --wait db
-docker compose -p urs-demo run --build --rm --no-deps setup
-docker compose -p urs-demo up -d --build --no-deps --wait web
-docker compose -p urs-demo ps
+```powershell
+python scripts/run_demo.py status
+python scripts/run_demo.py stop
 ```
 
-Run these steps in order and proceed to `web` after setup succeeds. Keep using the same project name for that demo. `docker compose -p urs-demo stop` stops the services and keeps their data volume.
+Stopping the demo keeps its volume. Use the same project name and environment file when restarting. Pass `--project` and `--env-file` on each launcher command if you chose a separate project or configuration. Setup output appears directly in the launcher. The standard `docker compose up --build --wait web` command also works and leaves a completed setup container whose logs can be inspected later.
 
 | Role | Synthetic username |
 |---|---|
@@ -51,14 +48,17 @@ Users can change their own passwords from the account navigation. Administrators
 ### Run the tests
 
 ```sh
-docker compose --profile test run --build --rm tests
+docker compose -p urs-tests --profile test run --build --rm tests
+docker compose -p urs-tests --profile test down
 ```
 
 Run the separate browser acceptance flow in a disposable Compose project. It creates a synthetic account, profile, enrollment and grade, then exercises that record through all five roles and uses audit events to confirm the changes.
 
 ```sh
 python scripts/new_demo_env.py .env.qa --port 8001
-docker compose -p urs-qa --env-file .env.qa --profile test run --build --rm smoke
+python scripts/run_demo.py start --project urs-qa --env-file .env.qa
+docker compose -p urs-qa --env-file .env.qa --profile test run --build --rm --no-deps smoke
+python scripts/run_demo.py stop --project urs-qa --env-file .env.qa
 ```
 
 The [GitHub verification workflow](.github/workflows/verification.yml) runs both suites. The browser acceptance flow uses the normal web service and its runtime database privileges.
@@ -85,7 +85,7 @@ python source/manage.py runserver 127.0.0.1:8000 --noreload
 | `URS_LOCAL_HTTP=1` | Permits non-Secure cookies for the loopback demo |
 | `URS_ALLOWED_HOSTS` | Comma-separated approved hostnames. Defaults to `127.0.0.1,localhost` |
 
-For an empty setup without synthetic data, omit `--demo` and set `URS_BOOTSTRAP_USER` and `URS_BOOTSTRAP_PASSWORD`. Keep owner credentials out of the web process. For setup failures, read `docker compose logs db setup` and verify that `.env` values match the initialized database. Container configuration and Windows native validation are documented in the evidence index.
+For an empty setup without synthetic data, omit `--demo` and set `URS_BOOTSTRAP_USER` and `URS_BOOTSTRAP_PASSWORD`. Keep owner credentials out of the web process. For a demo launch failure, review the setup output and `docker compose logs db`, and verify that `.env` values match the initialized database. Container configuration and Windows native validation are documented in the evidence index.
 
 Use the trusted setup account to maintain the catalog, terms, offerings and teaching assignments. The lecturer must already have an enabled Lecturer membership.
 

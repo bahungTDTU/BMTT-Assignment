@@ -2,6 +2,8 @@
 
 Plan for seven minutes and thirty seconds using a fresh synthetic demo. Verify each speaker's name and actual individual work. Enter the local demo password off camera and keep session identifiers and environment files outside the recording.
 
+Before recording, start the demo with `python scripts/run_demo.py start` using a prepared environment. Confirm `db` and `web` are healthy with `python scripts/run_demo.py status`. See the [demo instructions](../README.md#run-the-demo) for a separate project and environment file.
+
 | Time | Segment |
 |---|---|
 | 0:00–0:40 | Introduce the University Records System and name its five roles. |

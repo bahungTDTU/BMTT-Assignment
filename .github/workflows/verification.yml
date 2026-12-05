@@ -74,10 +74,14 @@ jobs:
           persist-credentials: false
       - name: Generate configuration for the ephemeral stack
         run: python3 scripts/new_demo_env.py
+      - name: Start and verify the two-container demo
+        run: |
+          python3 scripts/run_demo.py start --project urs-ci
+          diff -u <(printf '%s\n' db web) <(docker compose -p urs-ci ps --all --services | sort)
       - name: Run security and integration tests
         run: docker compose -p urs-ci --profile test run --build --rm tests
       - name: Run all-role browser acceptance flow
-        run: docker compose -p urs-ci --profile test run --build --rm smoke
+        run: docker compose -p urs-ci --profile test run --build --rm --no-deps smoke
       - name: Stop the ephemeral stack
         if: always()
         run: docker compose -p urs-ci --profile test down --volumes

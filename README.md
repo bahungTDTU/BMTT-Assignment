@@ -133,6 +133,6 @@ Use the separate [operations runbook](docs/upgrade/operations-runbook.md) for Gu
 
 For the local enterprise upgrade, see [stage progress and test results](docs/upgrade/progress.md).
 
-Build the neutral review ZIP with `python scripts/build_submission_review.py --archive-root URS_V4_REVIEW --output output/URS_V4_REVIEW.zip`. Compare the ZIP's SHA-256 with its release receipt and use the [runtime manifest](evidence/enterprise/2026-12-05-v4-09/runtime-sha256.json) to compare executable inputs. Both extracted V4 suites passed 150 tests. Hosted V4 CI is open. The official submission name, three individual contribution PDFs and verified video remain team inputs.
+Build the neutral review ZIP with `python scripts/build_submission_review.py --archive-root URS_V4_REVIEW --output output/URS_V4_REVIEW.zip`. Compare the ZIP's SHA-256 with its release receipt and use the [runtime manifest](evidence/enterprise/2026-12-05-v4-09/runtime-sha256.json) to compare executable inputs. Both extracted V4 suites passed 150 tests. The [progress ledger](docs/upgrade/progress.md#v4-github-verification--2026-12-05) records the hosted V4 result. The official submission name, three individual contribution PDFs and verified video remain team inputs.
 
 To regenerate the report from its editable source, run `python scripts/build_report.py` with Pillow and ReportLab available. Rebuild the per-case result sheet with `python scripts/summarize_tests.py` after capturing fresh JUnit output at the documented path.

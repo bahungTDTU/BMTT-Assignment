@@ -252,3 +252,12 @@ The current continuation begins at [V3 R0](#v3-r0--2026-12-05). The project owne
 - **staging: success.** The dependency advisory check, fresh HTTPS deployment and health checks, and restoration of a PostgreSQL archive into an empty database passed. The restore step compared database fingerprints and verified restored sign-in. [Staging job](https://github.com/bahungTDTU/BMTT-Assignment/actions/runs/47515956751/job/145661432392)
 - Compared all 164 staged paths with the V4 review ZIP. All 117 runtime and test inputs matched in content, with seven line-ending normalizations in Git. The local package and raw-byte manifest retain their original checksums.
 - Hosted verification covers the steps above. The 238-pair accessibility matrix remains local evidence. The literal T18/T19 scenarios, official identifiers, genuine contribution PDFs and verified video remain open.
+
+## V4 merge to main · 2026-12-05
+
+- [PR #2](https://github.com/bahungTDTU/BMTT-Assignment/pull/2) merged `upgrade/urs-enterprise` into `main` after the PR-specific `compose` and `staging` jobs passed at 19:08:55 UTC+07:00. The PR run used source `793352b4da7e909b8f51279a61ccb56b20711182` and base `67a9d24b8d313ff7d13ec93d6f32517640e67352`. [Pull request CI](https://github.com/bahungTDTU/BMTT-Assignment/actions/runs/47517796100)
+- The actual [merge commit](https://github.com/bahungTDTU/BMTT-Assignment/commit/c29ac42c1e877c848c246564c8850ecfbbf2ee0c) has the expected two parents and the same tree as the tested PR merge ref `0ab914ce67aedbb65f5d48d383bf77ef4169262e`.
+- **VERIFIED_CI** for actual merge commit `c29ac42c1e877c848c246564c8850ecfbbf2ee0c`. The `URS verification` push run 47518176107, attempt 1, on `main` concluded **success** at 19:12:37 UTC+07:00. [Exact merge run](https://github.com/bahungTDTU/BMTT-Assignment/actions/runs/47518176107)
+- **compose: success.** Two-container launcher, security and integration regression, and five-role Chromium browser acceptance passed. [Job](https://github.com/bahungTDTU/BMTT-Assignment/actions/runs/47518176107/job/145668315671)
+- **staging: success.** Dependency advisory checks, HTTPS staging and health checks, archive restore with fingerprint comparison, and restored sign-in passed. [Job](https://github.com/bahungTDTU/BMTT-Assignment/actions/runs/47518176107/job/145668315889)
+- The local accessibility matrix remains separate evidence. The literal T18/T19 scenarios and official submission materials remain open.

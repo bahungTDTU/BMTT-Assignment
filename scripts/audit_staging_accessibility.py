@@ -24,7 +24,7 @@ CAPTURE = {"signin", "students", "grade-error", "audit-history", "roster", "tran
            "security-activity", "account-security", "enrollment-preview"}
 
 
-def scan(page, axe, width, label, output):
+def scan(page, axe, width, label, output, *, capture=True):
     page.evaluate(axe)
     result = page.evaluate(
         """async (tags) => {
@@ -37,7 +37,7 @@ def scan(page, axe, width, label, output):
     )
     result.update(screen=label, width=width, viewport_ok=page.evaluate(
         "document.documentElement.scrollWidth <= window.innerWidth"))
-    if label in CAPTURE and width in (390, 1440):
+    if capture and label in CAPTURE and width in (390, 1440):
         page.screenshot(path=output / f"{label}-{width}.png")
     return result
 
@@ -147,7 +147,7 @@ def review(browser, base, password, axe, output):
         guest.goto(f"{base}/login/")
         scans.append(scan(guest, axe, width, "signin", output))
         if width == 1440:
-            manual.append(contrast(guest, "sign-in-button-contrast", ".login-form button"))
+            manual.append(contrast(guest, "sign-in-button-contrast", ".login-form .button"))
             manual.append(contrast(guest, "sign-in-intro-contrast", ".login-intro .eyebrow"))
         guest.goto(f"{base}/login/")
         manual.append(keyboard(guest, f"signin-{width}"))

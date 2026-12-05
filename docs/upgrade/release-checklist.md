@@ -1,5 +1,7 @@
 # V3 release review
 
+See [V4 release gates](v4/release-gates.md) for the V4 candidate. This checklist records the historical V3 review.
+
 Review date 2026-12-05. The local candidate is the working tree based on `51253aee2dce9507e87984efae9c2031da6134b0` on `upgrade/urs-enterprise`. The [R2 verification receipt](../../evidence/enterprise/2026-12-05-v3-r2/verification.md) binds the executed source to its SHA-256 manifest. Hosted verification for the new work and official submission remain pending.
 
 ## Original engineering gates

@@ -1,8 +1,6 @@
-{% extends "base.html" %}
+{% extends "auth.html" %}
 {% block title %}Verify sign-in{% endblock %}
-{% block body_class %} class="signin"{% endblock %}
-{% block main %}
-<section class="panel edit-form">
+{% block authentication %}
   <h1>Verify sign-in</h1>
   <p>Enter a code from your authenticator app or a saved recovery code.</p>
   {% if failed %}<p class="notice" role="alert">The code could not be verified. Try a current code or sign in again.</p>{% endif %}
@@ -10,5 +8,4 @@
     <button class="button">Verify sign-in</button>
   </form>
   <p><a href="{% url 'login' %}">Back to sign-in</a></p>
-</section>
 {% endblock %}

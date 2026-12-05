@@ -191,3 +191,19 @@ class AcademicFilter(SearchForm):
     def __init__(self, *args, terms, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["term"].queryset = terms
+
+
+class EnrollmentSearchForm(SearchForm):
+    status = forms.ChoiceField(choices=[("", "All statuses"), *EnrollmentStatus.choices], required=False)
+
+
+class AccountDirectoryFilter(SearchForm):
+    status = forms.ChoiceField(choices=[("", "Any status"), ("enabled", "Enabled"), ("disabled", "Disabled")],
+                               required=False)
+    role = forms.ChoiceField(choices=[("", "All roles"), *Role.choices], required=False)
+
+
+class StudentEnrollmentFilter(AcademicFilter):
+    status = forms.ChoiceField(choices=[("", "All statuses"), *EnrollmentStatus.choices], required=False)
+    grade = forms.ChoiceField(label="Grade availability", required=False,
+                             choices=[("", "Any grade"), ("recorded", "Recorded"), ("pending", "Not recorded")])

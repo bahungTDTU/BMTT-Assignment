@@ -17,7 +17,7 @@ from django.views.decorators.http import require_http_methods
 from . import session_lifecycle
 from .models import Audit, Event, Result, Role, User
 from .policy import allowed, role_ids
-from .workspaces import navigation_for
+from .workspaces import current_page, navigation_for
 
 operations_log = logging.getLogger("urs.operations")
 
@@ -41,7 +41,7 @@ def security_headers(get_response):
         response = get_response(request)
         response.headers["X-Request-ID"] = str(request.correlation_id)
         response.headers.setdefault("Content-Security-Policy",
-                                    "default-src 'none'; style-src 'self'; form-action 'self'; "
+                                    "default-src 'none'; script-src 'self'; style-src 'self'; form-action 'self'; "
                                     "base-uri 'none'; frame-ancestors 'none'")
         if getattr(settings, "URS_OPERATIONAL_LOGGING", False):
             log_request(request, response, started_at)
@@ -66,7 +66,7 @@ def log_request(request, response, started_at):
     }))
 
 
-def error(request, status):
+def error(request, status, *, recovery_url=""):
     messages = {
         400: ("Request could not be processed", "Check the submitted information and try again."),
         403: ("Access denied", "Your session does not allow this action."),
@@ -76,9 +76,14 @@ def error(request, status):
         500: ("Service temporarily unavailable", "Try again in a moment."),
     }
     title, detail = messages[status]
+    if recovery_url:
+        detail = "This grade changed during editing. Open the current grade and review its revision before saving again."
     # Rendering a 500 must work even when the database-backed session cannot be read.
-    response = render(None if status == 500 else request, "error.html",
-                      {"title": title, "detail": detail, "status": status}, status=status)
+    response = render(None if status == 500 else request, "error.html", {
+        "title": title, "detail": detail, "status": status,
+        "request_reference": getattr(request, "correlation_id", None),
+        "recovery_url": recovery_url,
+    }, status=status)
     add_never_cache_headers(response)
     return response
 
@@ -111,9 +116,10 @@ def csrf_failure(request, reason=""):
 
 
 class Denial(Exception):
-    def __init__(self, reason, status=403):
+    def __init__(self, reason, status=403, *, recovery_url=""):
         self.reason = reason
         self.status = status
+        self.recovery_url = recovery_url
 
 
 def audit(request, event, target, target_id=None, *, result=Result.SUCCESS, reason=""):
@@ -150,6 +156,8 @@ def account_state(request, lock_user_ids=()):
     request.active_role = selected if selected in request.role_choices else ""
     request.role_label = Role(request.active_role).label if request.active_role else ""
     request.workspace_navigation = navigation_for(request.active_role)
+    match = request.resolver_match
+    request.workspace_current = current_page(match.url_name, request.active_role) if match else None
     return True
 
 
@@ -184,7 +192,7 @@ def protected(action=None, *, methods=("GET",), target="workspace",
                     event = Event.RECORD_ACCESS_DENIED
                 audit(request, event, target, kwargs.get("pk"), result=Result.DENIED,
                       reason=exc.reason)
-                return error(request, exc.status)
+                return error(request, exc.status, recovery_url=exc.recovery_url)
         return wrapped
     return decorate
 

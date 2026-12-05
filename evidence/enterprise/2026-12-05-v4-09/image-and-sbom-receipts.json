@@ -1,0 +1,26 @@
+{
+  "db": {
+    "image": "sha256:4001dd1b35892d7d7e381e98bdff0ee29da7b9d008e2782123060f8ab3adcf8e",
+    "platform": "linux/amd64",
+    "scout_exit": 0,
+    "spdx": "SPDX-2.3",
+    "packages": 260,
+    "spdx_sha256": "428cff85b22ed6599d1d1ed30de451e45e037cee6f95a903b732bbde317cf36f"
+  },
+  "web": {
+    "image": "sha256:83411c6dba436278a62b5646c842ee5746dc11b5f39ba1ed86ac8eb295740cca",
+    "platform": "linux/amd64",
+    "scout_exit": 0,
+    "spdx": "SPDX-2.3",
+    "packages": 179,
+    "spdx_sha256": "3f2538deeaf66f9b86aa5f4927818fbe559d8baba2eaffac491ba2adbf84741a"
+  },
+  "proxy": {
+    "image": "sha256:1631e3ca7579af2ae02ad6ad903b2f00ef1347fcdef3ab273df92e89676db125",
+    "platform": "linux/amd64",
+    "scout_exit": 0,
+    "spdx": "SPDX-2.3",
+    "packages": 208,
+    "spdx_sha256": "a3fb38a2d96df9fc7d30eadb0e6b364233088301689580bf01b715d775c1aff8"
+  }
+}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body_class %} class="signin"{% endblock %}
+{% block main %}
+<section class="login-panel">
+  <div class="login-intro">
+    <div class="auth-illustration" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p class="eyebrow">University Records</p>
+    <p>Academic records and account services in one workspace.</p>
+  </div>
+  <div class="login-form">{% block authentication %}{% endblock %}</div>
+</section>
+{% endblock %}

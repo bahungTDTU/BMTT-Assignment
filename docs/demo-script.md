@@ -1,16 +1,17 @@
 # Demonstration outline
 
-The assignment permits a recording up to eight minutes. The outline ends at 7:55. Use isolated synthetic demo accounts and a disposable database. Record in separate browser sessions for each role. Exact test names and results are linked in the [test plan](test-plan.md) and [R2 evidence](../evidence/enterprise/2026-12-05-v3-r2/verification.md).
+The recording limit is 8:00. This outline budgets 7:55. The five-role application flow has run on the extracted V4 demo. A timed narrated rehearsal, recording and permission check are still pending. Use a fresh synthetic demo, separate browser sessions, and the [test plan](test-plan.md) and [V4 results](../evidence/enterprise/2026-12-05-v4-09/verification.md).
 
 | Time | Action and expected result |
 |---|---|
-| 0:00–0:40 | Introduce the group, the University Records System and its five roles. Open the system diagram and point to the two demo services and separate HTTPS staging proxy. |
-| 0:40–1:40 | Sign in as an already enrolled synthetic Student. Show that the workspace appears after a factor challenge. Use a private authenticator display. Open the private transcript, then sign out. |
-| 1:40–2:40 | In the Lecturer session, open the assigned IS101 roster. Save a valid grade and open its revision history. |
-| 2:40–4:20 | Demonstrate three scope denials with prepared synthetic cases. Student access to another record returns HTTP 404 (T07), Registrar grade submission returns HTTP 403 (T13) and Administrator grade-register access returns HTTP 403 (T17). Show unchanged grades after the denied write. |
-| 4:20–5:10 | Submit grade 11 and show the allowed range message and T21 result. Show the T18 defensive test result for parameter binding and its recorded literal scenario limit. |
-| 5:10–6:15 | In the Auditor session, filter for the permitted grade update and a denial, then open event detail and Security activity. Show the independent checkpoint verification result for its covered rows. |
-| 6:15–7:05 | Show Student session revocation or the Registrar's bounded enrollment preview and the Student's own transcript CSV. Show the 134-case result summary if time permits. |
-| 7:05–7:55 | A, B and C each describe their genuine contribution and the team concludes with a remaining risk. |
+| 0:00–0:35 | Introduce URS and its five roles. Point to the two demo services and the separate HTTPS proxy in the [system diagram](diagrams/system-flow.png). |
+| 0:35–1:25 | Start with a previously enrolled synthetic Student. Show the factor challenge with empty input. Resume the capture after private verification to show the active role and workspace. |
+| 1:25–2:45 | Open the Student's private transcript from the workspace. In the Lecturer browser, open the assigned IS101 roster, save a valid grade and open its revision history. |
+| 2:45–3:35 | In Registrar, open an enrollment preview, show its count and expiry, and discard it. Open the read-only grade register. |
+| 3:35–4:50 | Show the prepared synthetic T07, T13 and T17 denials and the unchanged grade. Student access to another record returns 404. Registrar grade submission and Administrator access to the grade register return 403. |
+| 4:50–5:20 | In the assigned Lecturer form, enter grade 11 and show the allowed-range error and T21 result. State that T18/T19 retain the documented defensive coverage and literal verification gaps. |
+| 5:20–6:35 | Filter Auditor events for the grade change and a denial, then open event detail. Switch to the Administrator identity directory, or show how to review and revoke another session. State the scope of the independent checkpoint if presenting it. |
+| 6:35–7:10 | Show the actual healthy `db` and `web` status, both 150-test totals and the mobile drawer. |
+| 7:10–7:55 | A, B and C state their genuine contributions and conclude with one residual risk. |
 
 Keep passwords, active session material, authenticator setup keys, one-time codes, private dumps and real records out of the capture. Confirm the final runtime and link permissions with a permitted viewer before recording the link in [demo-video-link.txt](../demo-video-link.txt).

@@ -1,28 +1,28 @@
 {% extends "base.html" %}
 {% block title %}Transcript summary{% endblock %}
 {% block main %}
-<h1>Transcript summary</h1>
-<p>{{ student.full_name }} · {{ student.code }} · {{ student.program }}</p>
-{% if download %}
-<p><a href="{{ download }}">Download transcript CSV</a></p>
-{% endif %}
-<p class="muted">Unofficial academic record. Page {{ page.number }} of {{ page.paginator.num_pages }}.</p>
+<div class="page-head">
+  <div><h1>Transcript summary</h1><p class="page-description">{{ student.full_name }} · {{ student.code }} · {{ student.program }}</p></div>
+  {% if download %}<a class="button secondary export-action" href="{{ download }}">Download transcript CSV</a>{% endif %}
+</div>
+<p class="muted transcript-note">Unofficial academic record. {% if download %}The CSV uses your current filters.{% endif %}</p>
 <form method="get" class="filters panel" aria-label="Filter transcript">
+  {% include "form_errors.html" with form=filters %}
   {{ filters.as_div }}<button class="button">Apply filters</button>
   {% if query %}<a class="filter-reset" href="{{ request.path }}">Clear filters</a>{% endif %}
 </form>
 <div class="table-wrap" role="region" aria-label="Transcript results" tabindex="0">
   <table aria-label="Transcript results">
-    <thead><tr><th scope="col">Offering</th><th scope="col">Status</th><th scope="col">Grade / 10</th></tr></thead>
+    <thead><tr><th id="offering-column" scope="col">Offering</th><th id="status-column" scope="col">Status</th><th id="grade-column" scope="col">Grade / 10</th></tr></thead>
     {% regroup page.object_list by course.term as term_groups %}
     {% for term in term_groups %}
       <tbody>
-        <tr class="transcript-term"><th scope="rowgroup" colspan="3">{{ term.grouper.label|default:"Undated offerings" }}</th></tr>
+        <tr class="transcript-term"><th id="term-{{ forloop.counter }}" scope="rowgroup" colspan="3">{{ term.grouper.label|default:"Undated offerings" }}</th></tr>
         {% for item in term.list %}
         <tr>
-          <td>{{ item.course }}</td>
-          <td>{{ item.get_status_display }}</td>
-          <td>{% if item.grade %}<a href="{% url 'grade_history' item.grade.pk %}">{{ item.grade.score }}</a>{% else %}Pending{% endif %}</td>
+          <td headers="offering-column term-{{ forloop.parentloop.counter }}">{{ item.course }}</td>
+          <td headers="status-column term-{{ forloop.parentloop.counter }}"><span class="status-label {% if item.status == 'ACTIVE' %}status-active{% else %}status-warning{% endif %}">{{ item.get_status_display }}</span></td>
+          <td headers="grade-column term-{{ forloop.parentloop.counter }}">{% if item.grade %}<a href="{% url 'grade_history' item.grade.pk %}">{{ item.grade.score }}</a>{% else %}Not recorded{% endif %}</td>
         </tr>
         {% endfor %}
       </tbody>

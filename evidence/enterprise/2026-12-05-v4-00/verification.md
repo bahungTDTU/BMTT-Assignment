@@ -1,0 +1,11 @@
+# V4-00 checkpoint verification
+
+Date 2026-12-05. Branch `upgrade/urs-enterprise` entered V4 at `43ac059ab738da2eeaac96e5c4245554d0eef045`, with only the owner's untracked `PROJECT_STATUS.md`. Git verified the ancestry of `dcc1726e7edfa625656b29abbebf217c3a468504`. The intervening diff contains only the hosted CI entry in the progress ledger. The original assignment and the earlier master prompts, access policy, route views, Compose and tests were inspected. The working-tree ledger was available. The separately named `progress(1).md` was absent from Downloads.
+
+- GitHub returned success for [V3 implementation run 47492323271](https://github.com/bahungTDTU/BMTT-Assignment/actions/runs/47492323271) and [ledger-only HEAD run 47492632710](https://github.com/bahungTDTU/BMTT-Assignment/actions/runs/47492632710).
+- Native Windows/Python 3.12.16/Edge `python -m pytest -v --tb=line` passed 134/134. The first native command used a control database name outside the test fixture safety prefix and had eight setup errors. A corrected disposable control database passed with no test changes.
+- Docker Engine 29.10.1, Compose 5.8.1. Fresh `scripts/run_demo.py start` in project `urs-v4-before` left exactly `db` and `web` healthy. `docker compose --profile test run --build --rm -T tests` passed 134/134 and the Linux Chromium smoke passed across all five roles and mobile sign-in.
+- Runtime system and migration drift checks passed. All seven migrations are applied. A live SQL privilege query confirmed `urs_app`, no database CREATE/TEMP, audit INSERT, and denied audit/grade history mutation and factor ciphertext update.
+- The capture runner visited 120 distinct screen/viewport pairs at 390, 768 and 1440, with no whole-page overflow, uncaught page errors or external network origins. Keyboard skip links worked. One initial capture selector targeted the wrong contact link label. The corrected runner passed without an application change. The full safe capture set remains in ignored `output/playwright/v4-before/`.
+
+The montage uses actual screenshots rendered before V4. [Desktop, sign-in and all roles](ui/before/desktop.png) · [Mobile worklists and transcript](ui/before/mobile.png) · [Route inventory](../../../docs/upgrade/v4/route-inventory.md) · [Observed issue backlog](../../../docs/upgrade/v4/ux-audit.md)

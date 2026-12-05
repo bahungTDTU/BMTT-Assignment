@@ -1,13 +1,21 @@
 {% extends "base.html" %}
 {% block title %}Import enrollment CSV{% endblock %}
 {% block main %}
-<a class="back" href="{% url 'enrollments' %}">← Enrollments</a>
-<h1>Import enrollment CSV</h1>
-<p>Use verified student and offering codes. The file can contain up to 50 new enrollments and be no larger than 48 KiB.</p>
-<p><a href="{% url 'import_template' %}">Download CSV template</a></p>
+<a class="context-back" href="{% url 'enrollments' %}">← Enrollments</a>
+<div class="page-head"><div><h1>Import enrollment CSV</h1><p class="page-description">Upload a file, review its rows, then confirm the new enrollments.</p></div>
+  <a class="button secondary" href="{% url 'import_template' %}">Download CSV template</a>
+</div>
+<section class="panel form-context" aria-labelledby="file-requirements">
+  <h2 id="file-requirements">File requirements</h2>
+  <ul class="compact-list">
+    <li>UTF-8 CSV with headers <code>student_code,offering_code</code>.</li>
+    <li>Up to 50 new enrollment rows and 48 KiB.</li>
+    <li>Use existing student and offering codes. Each pair must be unique.</li>
+  </ul>
+</section>
 {% if pending %}<p><a href="{% url 'enrollment_preview' pending.id %}">Resume your pending preview</a></p>{% endif %}
 <form class="panel edit-form" method="post" enctype="multipart/form-data">
-  {% csrf_token %}{{ form.as_div }}
+  {% csrf_token %}{% include "form_errors.html" %}{{ form.as_div }}
   <button class="button">Preview enrollments</button>
 </form>
 {% endblock %}

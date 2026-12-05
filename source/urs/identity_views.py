@@ -4,12 +4,17 @@ from django.contrib.auth import login, update_session_auth_hash
 from django.contrib.auth.hashers import check_password
 from django.db import transaction
 from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from . import forms, identity, policy, session_lifecycle
 from .http import Denial, audit, protected
-from .models import ChallengeKind, Event, Result, TotpFactor, User
+from .models import ChallengeKind, Event, Result, Role, TotpFactor, User
+
+
+STEP_UP_RETURN = "urs_step_up_return"
 
 
 def complete_sign_in(request, user, *, backend=None):
@@ -63,6 +68,11 @@ def step_up(request):
         if allowed and (factor is None or identity.consume_factor(factor, form.cleaned_data["code"])):
             session_lifecycle.mark_verified(request.session, request.active_role)
             audit(request, Event.STEP_UP, "user", request.user.pk)
+            destination = request.session.pop(STEP_UP_RETURN, {})
+            path = destination.get("path", "")
+            if (destination.get("role") == request.active_role and path.startswith("/")
+                    and url_has_allowed_host_and_scheme(path, allowed_hosts=set())):
+                return redirect(path)
             return redirect("account_security")
         audit(request, Event.STEP_UP, "user", request.user.pk, result=Result.FAILURE,
               reason="VERIFICATION_REJECTED")
@@ -71,8 +81,11 @@ def step_up(request):
     return render(request, "verify_identity.html", {"form": form})
 
 
-def require_recent(request):
+def require_recent(request, *, return_to="account_security", return_kwargs=None):
     if not session_lifecycle.recently_verified(request.session, request.active_role):
+        request.session[STEP_UP_RETURN] = {
+            "role": request.active_role, "path": reverse(return_to, kwargs=return_kwargs),
+        }
         return redirect("step_up")
     return None
 
@@ -88,6 +101,7 @@ def account_security(request):
         "enabled": TotpFactor.objects.filter(user=request.user).exists(),
         "key_available": available,
         "verified": session_lifecycle.recently_verified(request.session, request.active_role),
+        "assigned_roles": [Role(role).label for role in request.role_choices],
     })
 
 

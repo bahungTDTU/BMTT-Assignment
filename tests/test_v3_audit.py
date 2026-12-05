@@ -150,6 +150,7 @@ def test_E3_AUD_06_auditor_mobile_activity_links_to_filtered_history(live_server
         page.get_by_label("Username").fill(sample.auditor.username)
         page.get_by_label("Password").fill(sample.password)
         page.get_by_role("button", name="Sign in").click()
+        page.get_by_role("button", name="Workspace menu").click()
         page.get_by_role("link", name="Security activity").click()
         indicator_table = page.get_by_role("region", name="Security indicators")
         indicator_table.focus()

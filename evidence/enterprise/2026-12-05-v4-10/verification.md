@@ -1,0 +1,9 @@
+# V4-10 review handoff
+
+5 December 2026. [Release handoff](../../../docs/upgrade/v4/handoff.md) · [Release gates](../../../docs/upgrade/v4/release-gates.md) · [Demo outline](../../../docs/demo-script.md)
+
+- Rebuilt the report from Markdown and the exact V4-09 JUnit results. Verified eight A4 pages, per-page footer and numbering, the 150/150 result, performance and recovery measurements, and the literal T18/T19 caveat. Rendered and reviewed [pages 1–4](ui/report-pages-1-4.png) and [pages 5–8](ui/report-pages-5-8.png). The regenerated DFD matched the existing PNG byte-for-byte.
+- Rendered and inspected the [role switching and session revocation sequence](../../../docs/diagrams/role-session.png). The source and scope are linked from [system design](../../../docs/upgrade/system-design.md).
+- On a fresh extracted demo in Edge, verified 375 CSS px keyboard opening, Escape close, focus return, current-page navigation and whole-viewport reflow for five roles. [Actual checks](drawer-375.json) · [Student drawer capture](ui/workspace-drawer-375.png)
+- The [atlas](../../../docs/upgrade/v4/screenshot-atlas.md) references actual before/after screenshots. The dated [V4-09 receipt](../2026-12-05-v4-09/verification.md) covers the behavioral five-role smoke. The 7:55 video outline is a script budget. Group identifiers, individual contribution statements and recorded video remain pending.
+- The 397-file review rehearsal ZIP passed CRC, canonical path, exclusion checks and individual file comparison. All 117 runtime and test inputs matched the qualification manifest. A new extraction reached exactly `db|healthy` and `web|healthy`, passed Django checks with no migration drift and completed the five-role Chromium smoke. The detached receipt paired with `output/URS_V4_REVIEW.zip` binds the exact final archive checksum and fresh-extraction result.

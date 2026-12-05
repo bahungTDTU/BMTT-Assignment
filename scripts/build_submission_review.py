@@ -52,7 +52,7 @@ def build(archive, archive_root=ARCHIVE_ROOT):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "output/URS_U7_REVIEW.zip")
-    parser.add_argument("--archive-root", choices=(ARCHIVE_ROOT, "URS_V3_REVIEW"), default=ARCHIVE_ROOT)
+    parser.add_argument("--archive-root", choices=(ARCHIVE_ROOT, "URS_V3_REVIEW", "URS_V4_REVIEW"), default=ARCHIVE_ROOT)
     args = parser.parse_args()
     try:
         build(args.output, args.archive_root)

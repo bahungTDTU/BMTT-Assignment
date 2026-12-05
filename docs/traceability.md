@@ -1,5 +1,7 @@
 # Assignment traceability
 
+The [V4 qualification receipt](../evidence/enterprise/2026-12-05-v4-09/verification.md) confirms that the 134 V3 cases, including T01–T53, passed within the 150-case suite. The original input-scope distinctions below still apply. The [V4 scenario matrix](upgrade/v4/acceptance-matrix.md) covers the product extension.
+
 | ID | Assignment pages | Control or deliverable | Implementation | Verification | Status | Primary area |
 |---|---|---|---|---|---|---|
 | REQ-01 | 1 | URS data model, five roles, multiple memberships, default deny | `source/urs/models.py`, `policy.py`, `views.py` | T01, T06–T17, T23, T40–T43 | Verified | B |

@@ -1,0 +1,14 @@
+{
+  "width_css_px": 375,
+  "height_css_px": 812,
+  "browser": "158.0.4370.45",
+  "roles": [
+    "student01",
+    "lecturer01",
+    "registrar01",
+    "auditor01",
+    "admin01"
+  ],
+  "keyboard_open_escape_focus_and_reflow": "PASS",
+  "transport": "fresh loopback HTTP demo"
+}

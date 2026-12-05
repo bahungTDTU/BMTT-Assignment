@@ -176,3 +176,71 @@ The current continuation begins at [V3 R0](#v3-r0--2026-12-05). The project owne
 - **staging: success.** The Python dependency audit, fresh HTTPS deployment and health checks, and restoration of a PostgreSQL archive into an empty database each passed. The restore step compared database fingerprints and verified restored sign-in. [Job](https://github.com/bahungTDTU/BMTT-Assignment/actions/runs/47492323271/job/145587634085)
 - Before push, all 105 staged paths were compared against the local review archive. All 95 runtime and test inputs matched in content. Git stored seven migration files with LF endings. The R2 raw-byte manifest and earlier review artifacts retain their recorded local scope.
 - Hosted verification covers the workflow above. Literal T18 and T19 remain partial under the accepted engineering decision. Official identifiers, genuine contribution PDFs and an accessible demo recording remain pending.
+
+## V4-00 · 2026-12-05
+
+- **VERIFIED_LOCAL** at V3 base `43ac059` on `upgrade/urs-enterprise`. `dcc1726` is an ancestor and the intervening change is the CI ledger entry. Both historical V3 runs were checked live. No schema or grants change.
+- Re-ran the baseline. Windows/Edge passed 134/134 after correcting the disposable fixture database name. Docker/Chromium passed 134/134. The fresh two-service demo, migrations, runtime least privilege and five-role browser smoke passed.
+- Catalogued browser routes and reviewed 120 real screen/viewport pairs at 390, 768 and 1440 px. Captures cover shared pages and all five workspaces. The usability backlog records the observed mobile chrome, task navigation, worklist and form issues. [Verification and before images](../../evidence/enterprise/2026-12-05-v4-00/verification.md)
+- V4-01 implements design tokens and a browser-tested shell/list/form/state slice. T04 exact coverage, accepted defensive T18/T19 scope and the pending literal and human submission items carry forward.
+
+## V4-01 · 2026-12-05
+
+- **VERIFIED_LOCAL** on `upgrade/urs-enterprise` based on `43ac059`. Added local semantic tokens and layered CSS, a real desktop shell, and shared worklist, form and empty states. Added design and journey specifications tied to the actual routes. No schema or grants changes.
+- Native focused tests passed 31/31 with zero skips after correcting a test-path typo in the command. Edge reviewed 120 screen/viewport combinations across desktop, tablet and mobile. Fixed table header alignment and repeated 80 desktop/mobile checks with zero whole-page overflow. [Verification and actual images](../../evidence/enterprise/2026-12-05-v4-01/verification.md)
+- V4-02 begins mobile navigation, shared authentication, validation and errors on the same primitives.
+
+## V4-02 · 2026-12-05
+
+- **VERIFIED_LOCAL** on `upgrade/urs-enterprise` based on `43ac059`. Implemented desktop/narrow navigation with a keyboard-controlled native drawer, current section context, inline account links, shared sign-in and factor challenge, password visibility, linked validation summaries and safe error references. No schema or grants change.
+- Native Edge and Docker Chromium each passed 139/139. Fixed a password-label locator in the new tests, retained all historical assertions and made mobile tests use the new navigation. The final demo recorded 167 screen/viewport pairs and zero whole-page overflow. [Evidence and responsive captures](../../evidence/enterprise/2026-12-05-v4-02/verification.md)
+- V4-03 starts the end-to-end Student journey, with linked scoped totals, enrollment filters, profile details, history and export presentation.
+
+## V4-03 · 2026-12-05
+
+- **VERIFIED_LOCAL** on `upgrade/urs-enterprise` based on `43ac059`. Student workspace links its actual counts to scoped filters. Profile distinguishes academic identity and editable contact, and transcript adds explicit table associations and visible export scope. Contact saves confirm on the next page. No schema or grants changes.
+- 75 focused native tests passed after correcting the new test's CSRF setup. The live five-role Chromium smoke and 125 Edge screen/viewport observations passed. [Evidence and actual captures](../../evidence/enterprise/2026-12-05-v4-03/verification.md)
+- V4-04 starts assigned offerings, scoped roster totals and safer grade editing/review.
+
+## V4-04 · 2026-12-05
+
+- **VERIFIED_LOCAL**. The Lecturer workbench uses real offering and roster counts, grade context, saved feedback, revision history and a safe stale-revision review action. No schema or grants changes.
+- 71 focused native tests passed. Two real Edge browser sessions verified one successful grade save and an HTTP 409 on the stale save, with the winning grade retained. The final mobile status-label adjustment passed seven focused tests and 42 additional browser observations. [Evidence and screenshots](../../evidence/enterprise/2026-12-05-v4-04/verification.md)
+- V4-05 starts the Registrar record detail, enrollment workbench and explicit CSV review workflow.
+
+## V4-05 · 2026-12-05
+
+- **VERIFIED_LOCAL**. The Registrar can review a scoped student detail, filter enrollment state, confirm status changes and follow read-only academic history. The CSV workflow explains limits, displays actual preview expiry, allows owner-only discard and shows the actual committed count. No schema or grants change.
+- 76 focused native checks passed after narrowing an older browser locator to its navigation landmark. The regular synthetic demo and a separate fresh import project produced 130 browser observations in total. Actual invalid upload, discard and one-row commit succeeded through `urs_app`. [Evidence and actual captures](../../evidence/enterprise/2026-12-05-v4-05/verification.md)
+- V4-06 starts the Auditor and Administrator workspaces plus the complete own-account security flow.
+
+## V4-06 · 2026-12-05
+
+- **VERIFIED_LOCAL**. Redesigned Auditor, Administrator and self-service security views. Implemented account directory filters, a role-scoped account detail and safe GET-only step-up continuation. The integrity panel clearly distinguishes signed evidence from unresolved browser-view status. No schema or grants changes.
+- 91 focused native cases passed. Two real Edge projects produced 133 browser observations including actual authenticator enrollment, invalid-code handling and recovery sign-in. The five-role smoke passed after tightening its workspace locator while preserving whole-page cross-role denial checks. [Evidence and images](../../evidence/enterprise/2026-12-05-v4-06/verification.md)
+- V4-07 starts filter context, dense table accessibility and the all-route consistency review.
+
+## V4-07 · 2026-12-05
+
+- **VERIFIED_LOCAL** for workflow changes and affected regression scope. All 50 named routes were reconciled against the inventory, including 41 HTML surfaces and nine CSV, JSON or redirect actions. Added scoped filter and roster return continuity, audit advanced filters and mobile access to dense tables. No schema or grants changes.
+- 143 browser observations and the live five-role Edge smoke passed. Both full runs surfaced one Auditor period context compatibility failure after the UI update. Restored the context contract and reran 15 affected cases successfully on both environments. The full candidate rerun belongs to V4-09. [Evidence and actual captures](../../evidence/enterprise/2026-12-05-v4-07/verification.md)
+- V4-08 starts expanded axe/keyboard review, exact-workload comparison and the redesigned-surface security review.
+
+## V4-08 · 2026-12-05
+
+- **VERIFIED_LOCAL** for expanded QA and synthetic performance. Edge over staging HTTPS recorded 238 distinct screen/viewport pairs over five widths, with zero axe violations, incomplete checks, whole-page overflow or unexpected asset errors. The separate E1 companion passed 50 pairs and all 16 behavioral/manual checks. Screen reader and physical-device review remain outside this evidence. [QA evidence](../../evidence/enterprise/2026-12-05-v4-08/verification.md)
+- Removed a redundant roster term lookup and passed seven directly affected tests. Final small/full roster profiles both returned to eight queries. Three final 392-request trials all completed without unexpected responses, 5xx or missing timing correlation. Actual audit events matched all 24 committed grade writes. Median warmed Django p95 was 34.93 ms. [Performance comparison](v4/performance-comparison.md)
+- V4-09 begins with exact clean-extracted source, complete cross-environment regression, isolation/restore, and candidate dependency and image receipts. No schema or grants change.
+
+## V4-09 · 2026-12-05
+
+- **VERIFIED_LOCAL** for release qualification. Fresh extraction of the preliminary ZIP bound 117 runtime and test inputs and passed 150/150 each on Windows/Edge and Docker/Chromium. All 134 V3 test names remain. The launcher reached two healthy services, rejected a weak synthetic password before starting the web service and passed a five-role Chromium smoke.
+- Verified V3-to-V4 restart and repeat setup with 15 matched table fingerprints. A second in-place run preserved enrolled MFA, grade revisions and a pending CSV preview, verified recovery-code consumption and revoked a carried-over browser session. A separate 81,433-byte backup restored all 15 fingerprints, accepted existing MFA and passed five-role HTTPS Edge acceptance and independent signed checkpoint verification.
+- Verified safe runtime privileges, database outage/recovery, a safe browser 500 and 320 px long-record reflow. Docker Scout v1.28.0 exited 0 for Critical/High across all three exact staging images. SPDX receipts and the Python dependency check were recorded. Hosted V4 CI and literal T18/T19 remain open. [Qualification evidence](../../evidence/enterprise/2026-12-05-v4-09/verification.md)
+- V4-10 begins with the assignment PDF, extended dossier, browser screenshot atlas, demo outline and final neutral ZIP.
+
+## V4-10 · 2026-12-05
+
+- **VERIFIED_LOCAL** for the V4 review handoff. Rebuilt and visually checked all eight A4 report pages, kept the existing DFD byte-for-byte, and rendered the active role and session sequence. Added the screenshot atlas, product acceptance matrix, release gates, reviewer walkthrough and 7:55 demo outline. [Handoff and PDF evidence](../../evidence/enterprise/2026-12-05-v4-10/verification.md)
+- A new 375 px five-role Edge check passed keyboard open, Escape, focus return, current navigation and reflow. The assembled review ZIP passed path, CRC and privacy checks plus all 117 runtime/test hashes. The fresh extraction reached exactly two healthy demo services, passed migration drift and system checks, and completed the five-role Chromium smoke. The detached receipt accompanies the exact final ZIP.
+- Hosted V4 CI remains **NOT RUN**. Official submission stays **BLOCKED** on identifiers, real contributions and a verified video of at most eight minutes. T18/T19 retain their separate literal verification limits. [Release gates](v4/release-gates.md)

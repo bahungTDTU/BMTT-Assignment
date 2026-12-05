@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from django import forms as django_forms
+from django.contrib import messages
 from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
 from django.utils import timezone
@@ -23,6 +24,10 @@ class EnrollmentUploadForm(forms.AllowedFields, django_forms.Form):
         if set(self.files) != {"file"} or len(self.files.getlist("file")) != 1:
             raise django_forms.ValidationError("Upload one CSV file.")
         return cleaned
+
+
+class PreviewDiscardForm(forms.AllowedFields, django_forms.Form):
+    cancel = django_forms.ChoiceField(choices=(("discard", "Discard"),))
 
 
 def audited_export(request, filename, headers, rows, target_id, purpose):
@@ -99,7 +104,16 @@ def enrollment_preview(request, preview_id):
         if preview is None:
             raise Denial("PREVIEW_UNAVAILABLE", 404)
         return render(request, "enrollment_preview.html", {"preview": preview})
-    if response := require_recent(request):
+    if "cancel" in request.POST:
+        if not PreviewDiscardForm(request.POST).is_valid():
+            raise Denial("INVALID_CONFIRMATION", 400)
+        deleted, _ = previews.delete()
+        if not deleted:
+            raise Denial("PREVIEW_UNAVAILABLE", 404)
+        audit(request, Event.DATA_IMPORT, "enrollment", reason="PREVIEW_DISCARDED")
+        messages.success(request, "Enrollment preview discarded.")
+        return redirect("enrollment_upload")
+    if response := require_recent(request, return_to="enrollment_preview", return_kwargs={"preview_id": preview_id}):
         return response
     if not forms.ConfirmForm(request.POST).is_valid():
         raise Denial("INVALID_CONFIRMATION", 400)
@@ -122,4 +136,6 @@ def enrollment_preview(request, preview_id):
             preview.delete()
     except (exchange.CsvProblem, IntegrityError):
         raise Denial("PREVIEW_STALE", 409) from None
-    return render(request, "enrollment_import_done.html", {"count": len(rows)})
+    return render(request, "enrollment_import_done.html", {
+        "count": len(rows), "request_reference": request.correlation_id,
+    })

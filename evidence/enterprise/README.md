@@ -104,3 +104,19 @@ Run date 2026-12-05. [Clean verification method](2026-12-05-u7/review-method.md)
 ## V3 R3
 
 [Report and technical handoff verification](2026-12-05-v3-r3/verification.md) · [Pages 1–4](2026-12-05-v3-r3/report-pages-1-4.png) · [Pages 5–8](2026-12-05-v3-r3/report-pages-5-8.png).
+
+## V4-00 to V4-10
+
+| Stage | Actual evidence |
+|---|---|
+| V4-00 | [Revalidated baseline and before screens](2026-12-05-v4-00/verification.md) |
+| V4-01 | [Design system and real first slice](2026-12-05-v4-01/verification.md) |
+| V4-02 | [Responsive shell, sign-in and keyboard controls](2026-12-05-v4-02/verification.md) |
+| V4-03 | [Student workspaces, contact and transcript](2026-12-05-v4-03/verification.md) |
+| V4-04 | [Lecturer workflow and stale revision](2026-12-05-v4-04/verification.md) |
+| V4-05 | [Registrar record and bounded CSV import](2026-12-05-v4-05/verification.md) |
+| V4-06 | [Auditor, Administrator and security](2026-12-05-v4-06/verification.md) |
+| V4-07 | [Route inventory, filters and responsive consistency](2026-12-05-v4-07/verification.md) |
+| V4-08 | [HTTPS browser, accessibility and performance](2026-12-05-v4-08/verification.md) |
+| V4-09 | [Clean qualification, startup, upgrade, recovery and scans](2026-12-05-v4-09/verification.md) · [150-case JUnit](2026-12-05-v4-09/native-junit.xml) · [Exact runtime manifest](2026-12-05-v4-09/runtime-sha256.json) |
+| V4-10 | [Report, final review and handoff](2026-12-05-v4-10/verification.md) |

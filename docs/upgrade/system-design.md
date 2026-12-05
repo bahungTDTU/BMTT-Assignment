@@ -149,6 +149,8 @@ sequenceDiagram
 
 ## Workflow lifecycles
 
+V4 keeps these component, trust and data boundaries. The active Django role controls which navigation, tasks and rows the server renders. Same-origin CSS and JavaScript enhance the server-rendered shell and focus behavior. Account and academic detail routes reuse the existing action policy. Sensitive writes still require POST, CSRF, and recent role-bound verification where applicable. [V4 implementation decision](v4/adr/0001-server-rendered-design-system.md)
+
 ~~~mermaid
 stateDiagram-v2
     state "Sign-in" as Identity {
@@ -169,3 +171,9 @@ stateDiagram-v2
         Committed --> Empty
     }
 ~~~
+
+### Switching roles and revoking sessions
+
+![Role selection and session revocation sequence](../diagrams/role-session.png)
+
+The selected role changes the workspace after the server rechecks the account and memberships. Verification is cleared for the new role. Session revocation rechecks the user's own scope. If the user needs to verify again, Django returns to the sessions page and the user confirms separately. [Mermaid source](../diagrams/role-session.mmd)

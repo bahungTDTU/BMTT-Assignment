@@ -1,6 +1,6 @@
 # University Records System
 
-This Information Security group project implements a university records portal with role-scoped access and a PostgreSQL audit trail. The demo contains synthetic records only. The project owner confirmed the existing Python 3.12, Django 5.2 and PostgreSQL 16 stack for the continuation. [Implementation decisions](docs/decisions.md)
+URS Enterprise 4.0 is a university records portal with five role-based workspaces and a PostgreSQL audit trail. The local demo uses synthetic records and runs Python 3.12, Django 5.2 and PostgreSQL 16. [Screenshot atlas](docs/upgrade/v4/screenshot-atlas.md) · [Release notes and scope](docs/upgrade/v4/release-notes.md)
 
 ## Run the demo
 
@@ -46,6 +46,8 @@ Enabled demo accounts initially use the password you set in `URS_DEMO_PASSWORD`.
 Users can change their own passwords from the account navigation. Administrators can disable and re-enable other accounts. Disabling an account invalidates earlier sessions even if it is later re-enabled. Registrar and administrator lists and lecturer rosters have searchable tables.
 
 Students can download their own transcript CSV, and lecturers can download an assigned roster CSV. Registrars can preview and confirm a bounded batch of new enrollments from the Enrollments workspace. [CSV format, limits and scope](docs/upgrade/adr/0005-data-exchange.md)
+
+Start with the [five-role walkthrough](docs/upgrade/v4/handoff.md#reviewer-walkthrough). If setup fails, check the launcher output for the generated environment file, local port and password validation. Reuse the same project name and environment file to retain the demo volume.
 
 ### Run the tests
 
@@ -127,10 +129,10 @@ Use the separate [operations runbook](docs/upgrade/operations-runbook.md) for Gu
 | Tests and evidence | [Results](docs/test-results.md), [test suite](tests/), [evidence index](evidence/evidence-index.md) |
 | Security review and demo | [Remaining risks](docs/security-review.md), [demo script](docs/demo-script.md), [video link status](demo-video-link.txt) |
 | Team materials | [Contribution statement template](contribution/statement-template.md), [open decisions](docs/decisions.md) |
-| Local review and release | [V3 handoff](docs/upgrade/v3/handoff.md), [system design](docs/upgrade/system-design.md), [release checklist](docs/upgrade/release-checklist.md), [enterprise evidence](evidence/enterprise/README.md) |
+| Local review and release | [V4 handoff](docs/upgrade/v4/handoff.md), [system design](docs/upgrade/system-design.md), [V4 release gates](docs/upgrade/v4/release-gates.md), [enterprise evidence](evidence/enterprise/README.md) |
 
 For the local enterprise upgrade, see [stage progress and test results](docs/upgrade/progress.md).
 
-The current review ZIP uses a neutral name. The official submission name, three individual contribution PDFs and verified video remain team inputs. Build the V3 review archive with `python scripts/build_submission_review.py --archive-root URS_V3_REVIEW --output output/URS_V3_REVIEW.zip`.
+Build the neutral review ZIP with `python scripts/build_submission_review.py --archive-root URS_V4_REVIEW --output output/URS_V4_REVIEW.zip`. Compare the ZIP's SHA-256 with its release receipt and use the [runtime manifest](evidence/enterprise/2026-12-05-v4-09/runtime-sha256.json) to compare executable inputs. Both extracted V4 suites passed 150 tests. Hosted V4 CI is open. The official submission name, three individual contribution PDFs and verified video remain team inputs.
 
 To regenerate the report from its editable source, run `python scripts/build_report.py` with Pillow and ReportLab available. Rebuild the per-case result sheet with `python scripts/summarize_tests.py` after capturing fresh JUnit output at the documented path.

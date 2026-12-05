@@ -88,7 +88,7 @@ def draw_diagram(destination):
 
 
 def result_text():
-    junit = ROOT / "evidence/enterprise/2026-12-05-v3-r2/native-junit.xml"
+    junit = ROOT / "evidence/enterprise/2026-12-05-v4-09/native-junit.xml"
     cases = list(ElementTree.parse(junit).iter("testcase"))
     failed = sum(case.find("failure") is not None or case.find("error") is not None for case in cases)
     skipped = sum(case.find("skipped") is not None for case in cases)

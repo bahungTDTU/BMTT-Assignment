@@ -15,6 +15,13 @@ class WorkspaceLink(NamedTuple):
     action: Action
 
 
+class WorkspaceTask(NamedTuple):
+    label: str
+    description: str
+    route: str
+    action: Action
+
+
 LINKS = {
     Role.STUDENT: (
         WorkspaceLink("My profile", "my_profile", Action.PROFILE),
@@ -39,9 +46,91 @@ LINKS = {
     ),
 }
 
+PARENT_PAGES = {
+    "contact": "my_profile",
+    "student_grades": "my_enrollments",
+    "roster": "courses",
+    "new_grade": "courses",
+    "edit_grade": "courses",
+    "create_student": "students",
+    "student_record": "students",
+    "edit_student": "students",
+    "registrar_transcript": "students",
+    "create_enrollment": "enrollments",
+    "edit_enrollment": "enrollments",
+    "enrollment_upload": "enrollments",
+    "enrollment_preview": "enrollments",
+    "audit_detail": "audit_log",
+    "create_account": "accounts",
+    "account_detail": "accounts",
+    "manage_roles": "accounts",
+    "disable_account": "accounts",
+    "enable_account": "accounts",
+    "factor_enroll": "account_security",
+    "factor_codes": "account_security",
+    "factor_disable": "account_security",
+    "step_up": "account_security",
+}
+
+TASKS = {
+    Role.STUDENT: (
+        WorkspaceTask("Read transcript", "Review your grades by academic term and download your own CSV.",
+                      "my_transcript", Action.GRADE_READ),
+        WorkspaceTask("Review enrollments", "Find a course, see its enrollment status and check grade availability.",
+                      "my_enrollments", Action.GRADE_READ),
+        WorkspaceTask("Review contact details", "Open your own profile to update email, phone or address.",
+                      "my_profile", Action.PROFILE),
+    ),
+    Role.LECTURER: (
+        WorkspaceTask("Find an assigned offering", "Open a roster and review enrollment status before recording grades.",
+                      "courses", Action.ROSTER),
+    ),
+    Role.REGISTRAR: (
+        WorkspaceTask("Find a student", "Review an academic record, edit contact details or open a transcript.",
+                      "students", Action.STUDENT_EDIT),
+        WorkspaceTask("Manage enrollment", "Create an enrollment or change its status while preserving grade history.",
+                      "enrollments", Action.ENROLLMENT_MANAGE),
+        WorkspaceTask("Import new enrollments", "Review a bounded CSV before creating any enrollment.",
+                      "enrollment_upload", Action.ENROLLMENT_MANAGE),
+    ),
+    Role.AUDITOR: (
+        WorkspaceTask("Investigate an event", "Filter the audit timeline by UTC date, actor, result or request.",
+                      "audit_log", Action.AUDIT),
+        WorkspaceTask("Review activity signals", "Open the daily volume and observe the documented review thresholds.",
+                      "audit_indicators", Action.AUDIT),
+        WorkspaceTask("Read the policy", "Inspect the role permissions and current role assignments.",
+                      "policy", Action.POLICY),
+    ),
+    Role.ADMIN: (
+        WorkspaceTask("Review user access", "Find enabled and disabled accounts and review their assigned roles.",
+                      "accounts", Action.ACCOUNT_READ),
+        WorkspaceTask("Provision an account", "Create sign-in access before assigning roles separately.",
+                      "create_account", Action.ACCOUNT_CREATE),
+    ),
+}
+
+WORKSPACE_INTROS = {
+    Role.STUDENT: "Review your enrollment activity and private academic record.",
+    Role.LECTURER: "Work with assigned offerings, examine your rosters and record grades.",
+    Role.REGISTRAR: "Maintain student records and enrollments, and review academic results.",
+    Role.AUDITOR: "Review the UTC event timeline and read-only security indicators.",
+    Role.ADMIN: "Manage user accounts and role assignments.",
+}
+
 
 def navigation_for(role):
     return tuple(link for link in LINKS.get(role, ()) if policy.allowed(role, link.action))
+
+
+def tasks_for(role):
+    return tuple(task for task in TASKS.get(role, ()) if policy.allowed(role, task.action))
+
+
+def current_page(route, role):
+    if route == "grade_history":
+        return {Role.STUDENT: "my_transcript", Role.LECTURER: "courses",
+                Role.REGISTRAR: "registrar_grades"}.get(role)
+    return PARENT_PAGES.get(route, route)
 
 
 def metrics_for(user, role):

@@ -192,7 +192,9 @@ def test_E3_XCH_09_browser_upload_preview_confirm_and_download(live_server, samp
         registrar.get_by_label("Username").fill(sample.registrar.username)
         registrar.get_by_label("Password").fill(sample.password)
         registrar.get_by_role("button", name="Sign in").click()
-        registrar.get_by_role("link", name="Enrollments").click()
+        registrar.get_by_role("button", name="Workspace menu").click()
+        registrar.get_by_role("navigation", name="Workspace", exact=True).get_by_role(
+            "link", name="Enrollments", exact=True).click()
         registrar.get_by_role("link", name="Import enrollment CSV").click()
         registrar.get_by_label("Enrollment CSV").set_input_files({
             "name": "synthetic.csv", "mimeType": "text/csv",

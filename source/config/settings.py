@@ -8,7 +8,7 @@ ALLOWED_HOSTS = os.getenv("URS_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 INSTALLED_APPS = ["django.contrib.auth", "django.contrib.contenttypes",
-                  "django.contrib.sessions", "django.contrib.staticfiles", "urs"]
+                  "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles", "urs"]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "urs.http.security_headers",
@@ -18,6 +18,7 @@ MIDDLEWARE = [
     "urs.http.limit_enrollment_upload",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 DATABASES = {"default": {
@@ -36,6 +37,7 @@ TEMPLATES = [{
     "OPTIONS": {"context_processors": [
         "django.template.context_processors.request",
         "django.contrib.auth.context_processors.auth",
+        "django.contrib.messages.context_processors.messages",
     ]},
 }]
 AUTH_USER_MODEL = "urs.User"
@@ -52,6 +54,7 @@ PASSWORD_HASHERS = [
 ]
 LOGIN_URL = "login"
 SESSION_ENGINE = "django.contrib.sessions.backends.db"
+MESSAGE_STORAGE = "django.contrib.messages.storage.session.SessionStorage"
 SESSION_COOKIE_AGE = 1800
 URS_SESSION_ABSOLUTE_SECONDS = 8 * 60 * 60
 URS_SESSION_TOUCH_SECONDS = 60

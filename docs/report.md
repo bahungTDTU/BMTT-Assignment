@@ -20,9 +20,13 @@ The implementation uses Python 3.12, Django 5.2, PostgreSQL 16, server-rendered 
 
 Dated offerings, grade revisions and private transcripts support the academic workflow. V3 adds optional authenticator sign-in, session inventory, independent audit checkpoints and controlled enrollment CSV exchange. A separate HTTPS profile supports local operating and performance checks.
 
+Enterprise 4.0 gives the five roles a consistent navigation, form and table system. The design adds scoped worklist links, a visible stale-grade recovery path, clear CSV preview and discard actions, and responsive views for academic and security work.
+
+Django renders role-scoped HTML. Local CSS and JavaScript handle layout, focus and native control interactions. The browser uses no third-party UI service or client-side store for protected data.
+
 ## Evidence status
 
-The R2 clean extraction passed 134/134 on Windows/Edge and Docker/Chromium, retaining all 89 historical cases and T01-T53. T04 matches the assignment. The project owner accepted the defensive T18/T19 checks for progression and the literal scenarios remain partial. The official IDs, contributions and video await team input.
+The V4 clean extraction passed 150/150 on Windows/Edge and Docker/Chromium, retaining all 134 V3 cases, the original 89-case baseline and T01-T53. T04 matches the assignment. The project owner accepted the defensive T18/T19 checks for progression and the literal scenarios remain partial. The official IDs, contributions and video await team input.
 
 ---
 
@@ -81,7 +85,7 @@ Own uses the stored account-to-profile relation. Assigned requires current teach
 | Create or update a grade | Deny | Assigned and active | Deny | Deny | Deny |
 | Private transcript view | Own | Deny | All | Deny | Deny |
 | Transcript or roster CSV | Own transcript | Assigned roster | Deny | Deny | Deny |
-| Enrollment CSV preview and commit | Deny | Deny | Create only | Deny | Deny |
+| Enrollment CSV preview, discard and commit | Deny | Deny | Own preview and create only | Deny | Deny |
 | Audit events, indicators and policy | Deny | Deny | Deny | Read only | Deny |
 | Accounts, status and roles | Deny | Deny | Deny | Deny | List all; manage others |
 | Delete records or edit catalog, policy or audit over the web | Deny | Deny | Deny | Deny | Deny |
@@ -113,7 +117,7 @@ Forms allow explicit fields and validate range, precision and type. Django ORM a
 | Audit and grade revisions | Runtime SELECT and INSERT; no runtime UPDATE or DELETE |
 | Academic integrity | Unique student/offering enrollments and revision numbers; marks from 0.00 to 10.00 |
 
-Grade writes and withdrawals lock the enrollment. A stale grade version returns 409 and withdrawal retains grades. The Registrar's 50-row preview expires after ten minutes and confirmation rechecks scope and references. Exports stop at 500 rows or 256 KiB. Protected changes roll back if required audit insertion fails.
+Grade writes and withdrawals lock the enrollment. A stale grade returns 409 and offers a link to reread the authorized current revision. Withdrawal retains grades. The Registrar's 50-row preview expires after ten minutes. The owner can discard it. Confirmation rechecks scope and references. Exports stop at 500 rows or 256 KiB. Protected changes roll back if required audit insertion fails.
 
 ## Audit events
 
@@ -125,7 +129,7 @@ The log includes sign-in success/failure and logout, account creation and disabl
 
 [[results]]
 
-Linux/Chromium also passed 134/134 with zero skips. Both runs used disposable PostgreSQL and freshly extracted source. Integration tests verify scope, CSRF, MFA, CSV, transaction and checkpoint behavior. Five-role browser workflows passed on the demo and restored HTTPS.
+Docker/Chromium also passed 150/150 with zero skips. Both runs used disposable PostgreSQL and freshly extracted source. Integration tests verify scope, CSRF, MFA, CSV, transaction and checkpoint behavior. Five-role browser workflows passed on the demo and restored HTTPS.
 
 | Assignment case range | Verified behavior and scope |
 |---|---|
@@ -141,7 +145,7 @@ T04 confirms an already invalidated synthetic session cannot read or write the p
 
 T21-T53 are 33 original additional cases covering grade and field validation, safe filters, database constraints and audit isolation, account lifecycle and rollback. The category table in docs/traceability.md maps the five authentication, ten authorization, three injection or validation and two audit-log minimums separately from the partial scenarios.
 
-The test plan specifies role, setup, action, expected and actual behavior. The evidence index maps case IDs to source, the R2 JUnit, scoped browser results, masked hash evidence and audit entries.
+The test plan specifies role, setup, action, expected and actual behavior. The evidence index maps case IDs to source, the V4 JUnit and scoped browser results. Historical masked hash evidence and audit entries are retained.
 
 ---
 
@@ -149,21 +153,20 @@ The test plan specifies role, setup, action, expected and actual behavior. The e
 
 ## Setup, migration and recovery
 
-The clean extraction ran two demo services and three HTTPS staging services. In R2, the original U5 archive matched all 13 historical fingerprints before migration. After V3 migration, 12 historical business fingerprints remained identical. Restore rejected an occupied destination and an invalid checksum.
+The V4 clean extraction ran two demo services and three HTTPS staging services. All 15 persistent fingerprints matched when a synthetic V3 database was started with V4 and again after reopening the project. Restore rejected an occupied destination and an invalid checksum.
 
-A current 81,442-byte archive matched all 15 persistent table fingerprints. Restored HTTPS accepted TOTP and an unused recovery code and rejected the consumed code. The independently verified audit checkpoint found 2 intact, 0 changed, 0 missing and 9 later uncheckpointed rows. Trusted setup reinstated the restricted runtime grants.
+A current 81,433-byte archive restored with all 15 persistent fingerprints intact. Restored HTTPS accepted TOTP and an unused recovery code and rejected the consumed code. The independent checkpoint found 2 intact, 0 changed, 0 missing and 9 later uncheckpointed rows. Trusted setup reinstated the restricted runtime grants.
 
 The extracted Linux/amd64 staging images had zero critical or high Docker Scout findings. The Python dependency audit reported no known vulnerabilities. Hosted CI for this working-tree candidate remains pending.
 
 ## Staging workload and accessibility
 
-| Verification | Actual E1 and E2 result |
+| Verification | Actual V4 result |
 |---|---|
-| Fixture and load | 1,000 synthetic students, 50 lecturers, 100 offerings, 5,000 enrollments and 15,020 illustrative audit rows; 10 simultaneous actors |
-| Warm reads | 240 requests, 84.57 requests/s, Django p95 35.62 ms and client p95 149.57 ms. U6 p95 was 27.95 ms and 130.84 ms respectively. |
-| Mixed reads and writes | 88 requests, including eight grade saves with eight matched audit events and the expected revisions |
-| Login and errors | No unexpected responses or HTTP 5xx across 392 requests |
-| Accessibility | 50 desktop/mobile screen pairs with zero axe violations. Two incomplete table checks reviewed manually. All 16 companion checks passed. |
+| Fixture and load | Original V3 full fixture plus the synthetic seed. Ten concurrent actors ran three trials of 392 requests, with 240 warm reads per trial. |
+| Warm reads | Median trial p95 was 34.93 ms in Django and 150.03 ms at the client. V3 measured 35.62 ms and 149.57 ms respectively. |
+| Writes and errors | All 24 grade saves matched audit events and expected revisions. Zero unexpected responses, HTTP 5xx or missing timing correlation in measured trials. |
+| Accessibility | Edge and axe covered 238 screen/viewport pairs at five widths. Zero axe violations, incomplete checks or whole-page overflow. The 50-pair companion passed all 16 manual and behavioral checks. |
 
 During a controlled PostgreSQL stop, staging returned HTTP 200 for liveness and HTTP 503 for readiness. Readiness and sign-in recovered after restart. Accessibility checks used browser viewports and selected criteria. The workload was a short same-host measurement.
 
@@ -183,7 +186,7 @@ Ratings estimate likelihood and impact for institutional deployment. Verificatio
 
 ## Conclusion and individual contributions
 
-The local review demonstrates scoped university workflows, MFA and session control, bounded CSV exchange, signed audit checks and recovery. T18/T19 retain their literal verification limits. Official identifiers, contribution PDFs and the video remain pending.
+The local review demonstrates redesigned university workspaces, scoped authorization, MFA and session control, bounded CSV exchange, signed audit checks and recovery. Literal T18/T19, official identifiers, contribution PDFs and the video remain pending. Institutional operation and screen-reader or physical-device assessment require separate verification.
 
 The assignment allocates A to threat modeling and policy, B to implementation and C to database, audit and testing. Actual tasks, hours, decisions, commits and peer contributions await the three members' confirmation.
 

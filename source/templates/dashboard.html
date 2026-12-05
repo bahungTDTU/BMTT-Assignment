@@ -1,16 +1,37 @@
 {% extends "base.html" %}
 {% block title %}Workspace{% endblock %}
 {% block main %}
-<div class="workspace-head">
+<div class="workspace-head{% if workspace_intro %} workspace-intro{% endif %}">
   <h1>Your workspace</h1>
-  {% if summary_period %}<p class="muted">{{ summary_period }}</p>{% endif %}
+  {% if workspace_intro %}<p>{{ workspace_intro }}</p>{% endif %}
+  {% if summary_period %}<p class="muted">{{ summary_period }} · UTC</p>{% endif %}
 </div>
 <dl class="workspace-metrics" aria-label="Workspace summary">
-  {% for label, value in metrics %}
+  {% for label, value, url in metric_cards %}
     <div class="panel metric">
-      <dt>{{ label }}</dt>
+      <dt>{% if url %}<a href="{{ url }}">{{ label }}</a>{% else %}{{ label }}{% endif %}</dt>
       <dd>{{ value }}</dd>
     </div>
   {% endfor %}
 </dl>
+{% if pending_preview %}
+<div class="panel content-section">
+  <h2>Pending enrollment preview</h2>
+  <p class="muted">Expires at {{ pending_preview.expires_at|date:"H:i" }} UTC.</p>
+  <a href="{% url 'enrollment_preview' pending_preview.pk %}">Resume your pending preview</a>
+</div>
+{% endif %}
+{% if tasks %}
+<section class="workspace-tasks" aria-labelledby="workspace-tasks-title">
+  <h2 id="workspace-tasks-title">Quick actions</h2>
+  <div class="task-grid">
+    {% for task in tasks %}
+    <article class="panel task-card">
+      <h3><a href="{% url task.route %}">{{ task.label }}</a></h3>
+      <p>{{ task.description }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 {% endblock %}

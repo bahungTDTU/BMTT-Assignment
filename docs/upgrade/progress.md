@@ -21,7 +21,7 @@
 
 ## Resume
 
-The current continuation begins at [V3 R0](#v3-r0--2026-12-05). The project owner confirmed the existing stack as an approved engineering assumption. Use the [release checklist](release-checklist.md) for the remaining submission inputs and distinguish current verification from historical checks below.
+The current continuation begins at [V3 R0](#v3-r0--2026-12-05). The project owner confirmed the existing stack as an approved engineering assumption. See [V3 GitHub verification](#v3-github-verification--2026-12-05) for the published candidate and the [release checklist](release-checklist.md) for the remaining submission inputs.
 
 ## U0 verification · 2026-12-05
 
@@ -168,3 +168,11 @@ The current continuation begins at [V3 R0](#v3-r0--2026-12-05). The project owne
 - **VERIFIED_LOCAL** for the engineering dossier, eight-page A4 report and neutral technical review package. All eight report pages were rendered and reviewed. Seven Mermaid diagrams rendered successfully. Updated the requirements, role matrix, test summary, operating handoff and 7:55 demo outline. [R3 evidence](../../evidence/enterprise/2026-12-05-v3-r3/verification.md)
 - The release artifact is `output/URS_V3_REVIEW.zip`. A separate output receipt and checksum bind the checked package to its contents and to the 95 R2-tested files. The earlier archives remain intact. Review data and test evidence are synthetic.
 - **PARTIAL** for official submission and literal T18/T19. The project owner's progression decision is recorded above. Official class/group/student IDs, genuine contribution PDFs, recording and accessible link remain open. Hosted CI is pending for the uncommitted V3 working tree. The qualifying checks were local.
+
+## V3 GitHub verification · 2026-12-05
+
+- **VERIFIED_CI** for `dcc1726e7edfa625656b29abbebf217c3a468504` on `upgrade/urs-enterprise`. The `URS verification` push run 47492323271, attempt 1, concluded **success** at 14:09:10 UTC+07:00. [Exact GitHub Actions run](https://github.com/bahungTDTU/BMTT-Assignment/actions/runs/47492323271)
+- **compose: success.** The two-container startup, security and integration test step, and five-role browser acceptance step each passed. [Job](https://github.com/bahungTDTU/BMTT-Assignment/actions/runs/47492323271/job/145587633912)
+- **staging: success.** The Python dependency audit, fresh HTTPS deployment and health checks, and restoration of a PostgreSQL archive into an empty database each passed. The restore step compared database fingerprints and verified restored sign-in. [Job](https://github.com/bahungTDTU/BMTT-Assignment/actions/runs/47492323271/job/145587634085)
+- Before push, all 105 staged paths were compared against the local review archive. All 95 runtime and test inputs matched in content. Git stored seven migration files with LF endings. The R2 raw-byte manifest and earlier review artifacts retain their recorded local scope.
+- Hosted verification covers the workflow above. Literal T18 and T19 remain partial under the accepted engineering decision. Official identifiers, genuine contribution PDFs and an accessible demo recording remain pending.

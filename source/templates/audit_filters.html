@@ -1,0 +1,14 @@
+{% include "filter_field.html" with field=form.event %}
+{% include "filter_field.html" with field=form.result %}
+{% include "filter_field.html" with field=form.window %}
+<details class="advanced-filters"{% if form.errors or form.actor.value or form.from_date.value or form.to_date.value or form.request_id.value or form.signal.value %} open{% endif %}>
+  <summary>More audit filters</summary>
+  <div class="filter-fields">
+    {% include "filter_field.html" with field=form.actor %}
+    {% include "filter_field.html" with field=form.from_date %}
+    {% include "filter_field.html" with field=form.to_date %}
+    {% include "filter_field.html" with field=form.request_id %}
+    {% include "filter_field.html" with field=form.signal %}
+  </div>
+</details>
+{{ form.date }}

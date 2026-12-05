@@ -64,3 +64,59 @@ Run date 2026-12-05. [Clean verification method](2026-12-05-u7/review-method.md)
 - [First clean run failure](2026-12-05-u7/clean-first-failure.txt) and [focused fresh-role retest](2026-12-05-u7/clean-fixture-retest.txt) retain the original failure and the successful verification after fixing the fixture.
 - [Clean demo startup](2026-12-05-u7/clean-demo-start.txt), [89/89 Linux regression from the extracted source](2026-12-05-u7/clean-docker-pytest.txt), [five-role browser acceptance](2026-12-05-u7/clean-browser-smoke.txt), and [clean staging HTTPS verification](2026-12-05-u7/clean-staging-https.txt).
 - [89/89 native regression](2026-12-05-u7/native-pytest.txt), [native JUnit](2026-12-05-u7/native-junit.xml), and [rendered overview of all eight report pages](2026-12-05-u7/report-pages.png).
+
+## Release follow-up
+
+[Runtime container counts, staging recovery and scanner verification](2026-12-05-release/verification.md), 2026-12-05. The evidence records the tested database image and links to the baseline and follow-up CI checks.
+
+## V3 R1
+
+[R1 local verification](2026-12-05-v3-r1/verification.md) · [Windows JUnit, 92/92](2026-12-05-v3-r1/native-junit.xml). T04 is verified against the literal scenario. T18 and T19 have additional defensive coverage and are tracked as partial matches. [Entry checkpoint](../../docs/upgrade/v3/checkpoint-assessment.md)
+
+## V3 U8A
+
+[Identity, database upgrade and MFA restore verification](2026-12-05-v3-u8a/verification.md). Both full suites passed 108/108. The restore verified the enrolled authenticator and recovery behavior over HTTPS.
+
+## V3 U8B
+
+[Audit checkpoint, recovery and Auditor workspace evidence](2026-12-05-v3-u8b/verification.md). Both full suites passed 114/114 and the signed checkpoint matched the covered rows after restore.
+
+## V3 U8C
+
+[CSV exchange, runtime browser flow and transaction evidence](2026-12-05-v3-u8c/verification.md). Both full suites passed 129/129 after the action-layout regression was corrected.
+
+## V3 U8D
+
+[Scoped security review, remediation and image/dependency evidence](2026-12-05-v3-u8d/verification.md). Both full suites passed 131/131 and all three inspected staging images passed the critical/high scan.
+
+## V3 E1
+
+[Scoped workflow, accessibility and reviewed captures](2026-12-05-v3-e1/verification.md). The 134-case suites and 50-screen-pair review are recorded with their environment and limits.
+
+## V3 E2
+
+[Operations, workload comparison and SBOM receipts](2026-12-05-v3-e2/verification.md). The 392-request HTTPS workload had no unexpected results, and readiness recovered after a controlled database outage.
+
+## V3 R2
+
+[Clean-source qualification, restore and exact image evidence](2026-12-05-v3-r2/verification.md) · [134-case Windows JUnit](2026-12-05-v3-r2/native-junit.xml) · [tested source manifest](2026-12-05-v3-r2/runtime-sha256.json).
+
+## V3 R3
+
+[Report and technical handoff verification](2026-12-05-v3-r3/verification.md) · [Pages 1–4](2026-12-05-v3-r3/report-pages-1-4.png) · [Pages 5–8](2026-12-05-v3-r3/report-pages-5-8.png).
+
+## V4-00 to V4-10
+
+| Stage | Actual evidence |
+|---|---|
+| V4-00 | [Revalidated baseline and before screens](2026-12-05-v4-00/verification.md) |
+| V4-01 | [Design system and real first slice](2026-12-05-v4-01/verification.md) |
+| V4-02 | [Responsive shell, sign-in and keyboard controls](2026-12-05-v4-02/verification.md) |
+| V4-03 | [Student workspaces, contact and transcript](2026-12-05-v4-03/verification.md) |
+| V4-04 | [Lecturer workflow and stale revision](2026-12-05-v4-04/verification.md) |
+| V4-05 | [Registrar record and bounded CSV import](2026-12-05-v4-05/verification.md) |
+| V4-06 | [Auditor, Administrator and security](2026-12-05-v4-06/verification.md) |
+| V4-07 | [Route inventory, filters and responsive consistency](2026-12-05-v4-07/verification.md) |
+| V4-08 | [HTTPS browser, accessibility and performance](2026-12-05-v4-08/verification.md) |
+| V4-09 | [Clean qualification, startup, upgrade, recovery and scans](2026-12-05-v4-09/verification.md) · [150-case JUnit](2026-12-05-v4-09/native-junit.xml) · [Exact runtime manifest](2026-12-05-v4-09/runtime-sha256.json) |
+| V4-10 | [Report, final review and handoff](2026-12-05-v4-10/verification.md) |

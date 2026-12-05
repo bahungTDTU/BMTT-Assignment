@@ -2,19 +2,48 @@
 {% block title %}Sessions{% endblock %}
 {% block main %}
 <a class="back" href="{% url 'dashboard' %}">← Workspace</a>
-<div class="page-head"><h1>Sessions</h1></div>
+<div class="page-head"><div><h1>Sessions</h1><p class="page-description">Review sign-ins for your own account. All timestamps use UTC.</p></div>
+  <a class="button secondary" href="{% url 'account_security' %}">Open account security</a>
+</div>
 <section class="panel">
   <h2>Current session</h2>
-  <dl>
+  <dl class="definition-list">
     <dt>Signed in (UTC)</dt><dd>{{ started_at|date:"Y-m-d H:i:s" }}</dd>
     <dt>Last recorded activity (UTC)</dt><dd>{{ last_activity|date:"Y-m-d H:i:s" }}</dd>
     <dt>Expires without more activity (UTC)</dt><dd>{{ expires_at|date:"Y-m-d H:i:s" }}</dd>
   </dl>
-  <form method="post">
-    {% csrf_token %}
-    {{ form.non_field_errors }}
-    <p>Require a new sign-in on every other browser. This browser stays signed in.</p>
-    <button class="button">Revoke other sessions</button>
-  </form>
+  <details class="action-disclosure">
+    <summary>Review revoking other sessions</summary>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <p>Require a new sign-in on every other browser. This browser stays signed in.</p>
+      <button class="button danger">Revoke other sessions</button>
+    </form>
+  </details>
+</section>
+<section class="panel content-section">
+  <h2>Other active sessions</h2>
+  {% for entry in sessions %}
+    <dl class="definition-list">
+      <dt>Signed in (UTC)</dt><dd>{{ entry.created|date:"Y-m-d H:i:s" }}</dd>
+      <dt>Last recorded activity (UTC)</dt><dd>{{ entry.active|date:"Y-m-d H:i:s" }}</dd>
+      <dt>Expires without more activity (UTC)</dt><dd>{{ entry.expires|date:"Y-m-d H:i:s" }}</dd>
+    </dl>
+    <details class="action-disclosure">
+      <summary>Revoke this session</summary>
+      <form method="post" action="{% url 'revoke_session' entry.id %}">
+        {% csrf_token %}
+        <button class="button danger">Confirm revocation</button>
+      </form>
+    </details>
+  {% empty %}<p class="muted">There are no other active sessions.</p>{% endfor %}
+  {% if page.has_other_pages %}
+    <nav aria-label="Sessions pages">
+      {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Previous</a>{% endif %}
+      <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Next</a>{% endif %}
+    </nav>
+  {% endif %}
 </section>
 {% endblock %}

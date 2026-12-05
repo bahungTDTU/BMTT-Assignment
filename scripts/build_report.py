@@ -69,11 +69,11 @@ def draw_diagram(destination):
 
     node((27, 147, 204, 260), "Browser", "Forms and\nopaque cookie")
     node((269, 147, 461, 260), "Nginx", "Loopback HTTPS\nand proxy limits")
-    node((536, 147, 868, 260), "Gunicorn / Django", "Authentication, CSRF\nand sessions")
+    node((536, 147, 868, 260), "Gunicorn / Django", "Authentication, MFA,\nCSRF and sessions")
     node((536, 325, 868, 433), "Role and record policy", "Scoped ORM queries\nand atomic writes")
     node((269, 325, 461, 433), "Audit service", "Typed events and\nrequest correlation")
-    node((940, 76, 1250, 175), "Sessions", "Server-side session state")
-    node((940, 237, 1250, 345), "Academic records", "Accounts, terms, grades\nand grade revisions")
+    node((940, 76, 1250, 175), "Session and identity", "Server sessions, factors\nand recovery verifiers")
+    node((940, 237, 1250, 345), "Academic records", "Accounts, records, grades,\nrevisions and previews")
     node((940, 407, 1250, 504), "Security audit", "Runtime append and read")
     node((27, 550, 416, 638), "Trusted setup / urs_owner", "Migrations, grants, catalog and recovery")
     arrow([(204, 202), (269, 202)], "TLS", (217, 174))
@@ -88,7 +88,7 @@ def draw_diagram(destination):
 
 
 def result_text():
-    junit = ROOT / "evidence/enterprise/2026-12-05-u6/native-junit.xml"
+    junit = ROOT / "evidence/enterprise/2026-12-05-v4-09/native-junit.xml"
     cases = list(ElementTree.parse(junit).iter("testcase"))
     failed = sum(case.find("failure") is not None or case.find("error") is not None for case in cases)
     skipped = sum(case.find("skipped") is not None for case in cases)
@@ -123,7 +123,7 @@ def report_table(blocks):
     columns = [[item.strip() for item in row.strip("|").split("|")] for row in blocks]
     count = len(columns[0])
     proportions = {2: [0.29, 0.71], 3: [0.27, 0.31, 0.42], 4: [0.22, 0.27, 0.29, 0.22],
-                   6: [0.27, 0.13, 0.145, 0.135, 0.145, 0.175]}
+                   6: [0.30, 0.13, 0.135, 0.135, 0.135, 0.165]}
     rows = [[paragraph(cell, "th") for cell in columns[0]]]
     rows.extend([paragraph(cell, "td") for cell in row] for row in columns[2:])
     table = Table(rows, colWidths=[WIDTH * scale for scale in proportions[count]], repeatRows=1,
@@ -133,8 +133,8 @@ def report_table(blocks):
         ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.HexColor(LIGHT), colors.white]),
         ("LINEBELOW", (0, 1), (-1, -1), .4, colors.HexColor(LINE)),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("TOPPADDING", (0, 0), (-1, -1), 6),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+        ("TOPPADDING", (0, 0), (-1, -1), 4),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
     ]))
     return table
 

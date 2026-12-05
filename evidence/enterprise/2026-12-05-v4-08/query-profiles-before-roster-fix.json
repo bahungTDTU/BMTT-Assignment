@@ -1,0 +1,242 @@
+{
+  "small": {
+    "workload_seeded": false,
+    "runtime": "urs_app",
+    "database_bytes": 9739287,
+    "students": 2,
+    "enrollments": 3,
+    "audit_events": 3,
+    "counts": {
+      "students": 6,
+      "students-one": 6,
+      "enrollments": 6,
+      "grade-register": 6,
+      "audit": 7,
+      "roster": 9
+    },
+    "plans": {
+      "audit-timeline": {
+        "nodes": [
+          [
+            "Limit",
+            null
+          ],
+          [
+            "Sort",
+            null
+          ],
+          [
+            "Index Scan",
+            "urs_audit_event_0e62de8d_like"
+          ]
+        ],
+        "execution_ms": 0.044,
+        "rows": 0,
+        "shared_hits": 7,
+        "shared_reads": 0
+      },
+      "assigned-roster": {
+        "nodes": [
+          [
+            "Limit",
+            null
+          ],
+          [
+            "Sort",
+            null
+          ],
+          [
+            "Nested Loop",
+            null
+          ],
+          [
+            "Nested Loop",
+            null
+          ],
+          [
+            "Nested Loop",
+            null
+          ],
+          [
+            "Index Scan",
+            "urs_course_pkey"
+          ],
+          [
+            "Seq Scan",
+            "urs_academicterm"
+          ],
+          [
+            "Nested Loop",
+            null
+          ],
+          [
+            "Hash Join",
+            null
+          ],
+          [
+            "Seq Scan",
+            "urs_student"
+          ],
+          [
+            "Hash",
+            null
+          ],
+          [
+            "Bitmap Heap Scan",
+            "urs_enrollment"
+          ],
+          [
+            "Bitmap Index Scan",
+            "urs_enrollment_course_id_c529ef19"
+          ],
+          [
+            "Materialize",
+            null
+          ],
+          [
+            "Nested Loop",
+            null
+          ],
+          [
+            "Index Only Scan",
+            "urs_course_pkey"
+          ],
+          [
+            "Index Only Scan",
+            "one_teaching_assignment"
+          ],
+          [
+            "Index Scan",
+            "urs_grade_enrollment_id_key"
+          ]
+        ],
+        "execution_ms": 0.14,
+        "rows": 2,
+        "shared_hits": 13,
+        "shared_reads": 0
+      }
+    }
+  },
+  "full": {
+    "workload_seeded": true,
+    "runtime": "urs_app",
+    "database_bytes": 16366615,
+    "students": 1002,
+    "enrollments": 5003,
+    "audit_events": 15026,
+    "counts": {
+      "students": 6,
+      "students-one": 6,
+      "enrollments": 6,
+      "grade-register": 6,
+      "audit": 7,
+      "roster": 9
+    },
+    "plans": {
+      "audit-timeline": {
+        "nodes": [
+          [
+            "Limit",
+            null
+          ],
+          [
+            "Sort",
+            null
+          ],
+          [
+            "Bitmap Heap Scan",
+            "urs_audit"
+          ],
+          [
+            "Bitmap Index Scan",
+            "urs_audit_event_0e62de8d_like"
+          ]
+        ],
+        "execution_ms": 9.019,
+        "rows": 20,
+        "shared_hits": 266,
+        "shared_reads": 0
+      },
+      "assigned-roster": {
+        "nodes": [
+          [
+            "Limit",
+            null
+          ],
+          [
+            "Sort",
+            null
+          ],
+          [
+            "Nested Loop",
+            null
+          ],
+          [
+            "Hash Join",
+            null
+          ],
+          [
+            "Nested Loop",
+            null
+          ],
+          [
+            "Nested Loop",
+            null
+          ],
+          [
+            "Index Scan",
+            "urs_course_pkey"
+          ],
+          [
+            "Seq Scan",
+            "urs_academicterm"
+          ],
+          [
+            "Nested Loop",
+            null
+          ],
+          [
+            "Bitmap Heap Scan",
+            "urs_enrollment"
+          ],
+          [
+            "Bitmap Index Scan",
+            "urs_enrollment_course_id_c529ef19"
+          ],
+          [
+            "Materialize",
+            null
+          ],
+          [
+            "Nested Loop",
+            null
+          ],
+          [
+            "Index Only Scan",
+            "urs_course_pkey"
+          ],
+          [
+            "Index Only Scan",
+            "one_teaching_assignment"
+          ],
+          [
+            "Hash",
+            null
+          ],
+          [
+            "Seq Scan",
+            "urs_student"
+          ],
+          [
+            "Index Scan",
+            "urs_grade_enrollment_id_key"
+          ]
+        ],
+        "execution_ms": 0.736,
+        "rows": 20,
+        "shared_hits": 190,
+        "shared_reads": 0
+      }
+    }
+  }
+}

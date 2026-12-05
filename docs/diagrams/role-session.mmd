@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor User
+    participant Browser
+    participant Django
+    participant PostgreSQL
+
+    User->>Browser: Choose an assigned role
+    Browser->>Django: POST role selection and CSRF
+    Django->>PostgreSQL: Recheck enabled account and current memberships
+    Django->>PostgreSQL: Rotate session key, set role and append audit
+    Django-->>Browser: Reload workspace for the selected role
+    Note over Browser,Django: Earlier role-scoped verification is cleared
+
+    User->>Browser: Review and confirm revocation
+    Browser->>Django: POST own-session revocation and CSRF
+    alt Recent verification needed
+        Django-->>Browser: Open verification form
+        Browser->>Django: Verify identity for the active role
+        Django-->>Browser: Return to sessions for confirmation
+        Browser->>Django: Confirm again with POST and CSRF
+    end
+    Django->>PostgreSQL: Scope and revoke target session, append audit
+    Django-->>Browser: Refresh own sessions with outcome
+    Browser->>Django: Later request from a revoked session
+    Django-->>Browser: Demand fresh sign-in

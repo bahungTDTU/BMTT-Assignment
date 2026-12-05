@@ -1,3 +1,9 @@
+x-logging: &bounded-logs
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 x-stage-app: &stage-app
   build:
     context: .
@@ -9,6 +15,7 @@ x-stage-app: &stage-app
   security_opt: [no-new-privileges:true]
   tmpfs: [/tmp:mode=1777]
   networks: [data]
+  logging: *bounded-logs
 
 x-stage-env: &stage-env
   DJANGO_SETTINGS_MODULE: config.settings_staging
@@ -22,6 +29,7 @@ services:
       context: .
       target: staging-db
     cap_drop: [ALL]
+    logging: *bounded-logs
     security_opt: [no-new-privileges:true]
     environment:
       POSTGRES_DB: urs_stage
@@ -57,6 +65,8 @@ services:
         condition: service_completed_successfully
     environment:
       <<: *stage-env
+      URS_MFA_KEYS: ${URS_MFA_KEYS:-}
+      URS_MFA_ACTIVE_KEY: ${URS_MFA_ACTIVE_KEY:-}
       URS_DB_USER: urs_app
       URS_DB_PASSWORD: ${URS_APP_PASSWORD:?Generate the staging runtime password}
     command:
@@ -88,6 +98,7 @@ services:
     command: ["nginx", "-g", "daemon off;"]
     read_only: true
     cap_drop: [ALL]
+    logging: *bounded-logs
     security_opt: [no-new-privileges:true]
     tmpfs: [/tmp:mode=1777]
     networks: [edge]

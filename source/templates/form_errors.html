@@ -1,0 +1,14 @@
+{% if form.is_bound and form.errors %}
+<div class="notice form-summary" role="alert" tabindex="-1" data-error-summary>
+  <p><strong>Check the following before continuing.</strong></p>
+  <ul>
+    {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+    {% for field in form.visible_fields %}
+      {% if field.errors %}<li><a href="#{{ field.id_for_label }}">{{ field.label }}</a></li>{% endif %}
+    {% endfor %}
+    {% if form.hidden_fields %}{% for field in form.hidden_fields %}{% if field.errors %}
+      <li>Reload the form and try again.</li>
+    {% endif %}{% endfor %}{% endif %}
+  </ul>
+</div>
+{% endif %}

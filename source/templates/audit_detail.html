@@ -1,10 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Audit event {{ item.pk }}{% endblock %}
 {% block main %}
-<a class="back" href="{% url 'audit_log' %}">← Audit history</a>
-<div class="page-head"><h1>{{ item.get_event_display }}</h1></div>
-<section class="panel">
-  <dl>
+<a class="context-back" href="{% url 'audit_log' %}">← Audit history</a>
+<div class="page-head"><div><h1>{{ item.get_event_display }}</h1><p class="page-description">Event {{ item.pk }} · {{ item.occurred_at|date:"Y-m-d H:i:s" }} UTC</p></div>
+  <span class="status-label{% if item.result == 'SUCCESS' %} status-active{% else %} status-warning{% endif %}">{{ item.get_result_display }}</span>
+</div>
+<section class="panel" aria-labelledby="audit-metadata">
+  <h2 id="audit-metadata">Event metadata</h2>
+  <dl class="definition-list">
     <dt>Event ID</dt><dd>{{ item.pk }}</dd>
     <dt>Event code</dt><dd>{{ item.event }}</dd>
     <dt>Time (UTC)</dt><dd>{{ item.occurred_at|date:"Y-m-d H:i:s" }}</dd>
@@ -18,4 +21,17 @@
     <dt>Request ID</dt><dd>{{ item.correlation_id|default_if_none:"—" }}</dd>
   </dl>
 </section>
+{% if item.correlation_id %}
+<section class="panel content-section">
+  <h2>Events from this request</h2>
+  <p><a href="{% url 'audit_log' %}?request_id={{ item.correlation_id }}">Open full request history</a></p>
+  <ol class="request-timeline">
+    {% for event in timeline %}
+      <li>{{ event.occurred_at|date:"H:i:s" }} UTC · <a href="{% url 'audit_detail' event.pk %}">{{ event.get_event_display }}</a> · {{ event.get_result_display }}</li>
+    {% endfor %}
+  </ol>
+</section>
+{% else %}
+<section class="panel content-section"><h2>Request history</h2><p class="muted">This event has no recorded request correlation.</p></section>
+{% endif %}
 {% endblock %}

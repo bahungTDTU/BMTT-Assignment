@@ -4,9 +4,22 @@
 <a class="back" href="{% url 'dashboard' %}">← Workspace</a>
 <h1>{{ title }}</h1>
 {% if detail %}<p class="muted">{{ detail }}</p>{% endif %}
+{% if facts %}
+<section class="panel form-context" aria-label="Record context">
+  <dl class="definition-list">
+    {% for label, value in facts %}<dt>{{ label }}</dt><dd>{{ value }}</dd>{% endfor %}
+  </dl>
+</section>
+{% endif %}
 {% if show_form %}
-<form method="post" class="panel edit-form">{% csrf_token %}{{ form.as_div }}
-  <button class="button">{{ submit }}</button>
+<form method="post" class="panel edit-form">
+  {% csrf_token %}
+  {% include "form_errors.html" %}
+  {{ form.as_div }}
+  <div class="form-actions">
+    <button class="button{% if danger %} danger{% endif %}">{{ submit }}</button>
+    {% if cancel_url %}<a class="button secondary" href="{{ cancel_url }}">Cancel</a>{% endif %}
+  </div>
 </form>
 {% endif %}
 {% endblock %}

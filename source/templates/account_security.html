@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Account security{% endblock %}
+{% block main %}
+<a class="back" href="{% url 'account_sessions' %}">← Sessions</a>
+<div class="page-head"><div><h1>Account security</h1><p class="page-description">Review the protection on your own account and manage your sign-ins.</p></div>
+  <a class="button secondary" href="{% url 'account_sessions' %}">View sessions</a>
+</div>
+<div class="detail-grid">
+<section class="panel detail-card">
+  <h2>Account and roles</h2>
+  <dl class="definition-list">
+    <dt>Username</dt><dd>{{ user.username }}</dd>
+    <dt>Active role</dt><dd>{{ request.role_label|default:"No role selected" }}</dd>
+    <dt>Assigned roles</dt><dd>{{ assigned_roles|join:", "|default:"No assigned roles" }}</dd>
+  </dl>
+  <p class="content-section"><a href="{% url 'change_password' %}">Update password</a></p>
+</section>
+<section class="panel detail-card">
+  <h2>Authenticator app</h2>
+  {% if enabled %}
+    <p><span class="status-label status-active">Enabled</span></p>
+    <p>Use a code from your authenticator or a saved recovery code at sign-in.</p>
+    <details class="action-disclosure">
+      <summary>Review recovery codes replacement</summary>
+      <form method="post" action="{% url 'factor_codes' %}">{% csrf_token %}
+        <p>Replacing recovery codes invalidates all previous codes.</p>
+        <button class="button">Replace recovery codes</button>
+      </form>
+    </details>
+    <details>
+      <summary>Disable authenticator</summary>
+      <form method="post" action="{% url 'factor_disable' %}">{% csrf_token %}
+        <p>This removes your second factor and revokes other sessions.</p>
+        <button class="button danger">Confirm disable</button>
+      </form>
+    </details>
+  {% elif key_available %}
+    <p><span class="status-label">Not enrolled</span></p>
+    <p>Set up an authenticator app for a second step at sign-in.</p>
+    <form method="post" action="{% url 'factor_start' %}">{% csrf_token %}
+      <button class="button">Set up authenticator</button>
+    </form>
+  {% else %}
+    <p>Enrollment is unavailable. Contact the trusted operator for assistance.</p>
+  {% endif %}
+  {% if not verified %}<p class="content-section"><a href="{% url 'step_up' %}">Verify your identity to make changes</a></p>{% endif %}
+</section>
+</div>
+{% endblock %}

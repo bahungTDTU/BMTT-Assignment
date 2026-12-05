@@ -15,4 +15,15 @@
 | ENT-QA-002 Regressions on current upgrade | All 53 original cases and enterprise additions on Windows and Docker, plus five-role HTTPS staging smoke. | `tests/`, `scripts/smoke_demo.py` | [U6 results](../../evidence/enterprise/README.md#u6) | VERIFIED LOCALLY |
 | ENT-UX-002 Scoped accessibility | Desktop and mobile axe scans, keyboard, errors, contrast, reflow and protected browser history. | `scripts/audit_staging_accessibility.py`, E-UX-01–04 | [Accessibility review](accessibility-review.md) | VERIFIED FOR THE TESTED SCOPE |
 | ENT-PERF-001 Bounded staging workload | Full-scale synthetic fixture, representative warmed reads under the local p95 target, query counts and verified concurrent grade writes. | `scripts/staging_workload.py`, `scripts/profile_staging_queries.py`, E-PERF-01/02 | [Performance results](performance-plan.md) | VERIFIED LOCALLY |
-| ENT-DOC-001 Submission consistency | Preserve assignment structure, original test identifiers and genuine team inputs. | U7 | [Submission map](../../README.md#submission-map) | NOT STARTED |
+| ENT-DOC-001 Submission consistency | Preserve assignment structure, original test identifiers and genuine team inputs. | U7 | [Submission map](../../README.md#submission-map) | Historical U7 target. See V3 handoff status below. |
+
+## V3 refinement
+
+| Requirement | Policy or control | Code and tests | Evidence | State |
+|---|---|---|---|---|
+| URS-V3-F01 Account assurance | Verification precedes session creation and sensitive writes. Enrolled users retain secured recovery. | `identity.py`, `identity_views.py`, `session_lifecycle.py`, `test_v3_identity.py` | [U8A](../../evidence/enterprise/README.md#v3-u8a) · [R2](../../evidence/enterprise/README.md#v3-r2) | VERIFIED LOCALLY |
+| URS-V3-F02 Audit integrity | Read-only Auditor workspace and signed row coverage checked against an independent receipt. | `audit_checkpoint.py`, `audit_indicators.py`, `test_v3_audit.py` | [U8B](../../evidence/enterprise/README.md#v3-u8b) | VERIFIED LOCALLY |
+| URS-V3-F03 Exchange | View-matched exports and bounded, atomic create-only import. | `exchange.py`, `exchange_views.py`, `test_v3_exchange.py`, `test_v3_workflows.py` | [U8C](../../evidence/enterprise/README.md#v3-u8c) · [U8D](../../evidence/enterprise/README.md#v3-u8d) | VERIFIED LOCALLY |
+| URS-V3-Q01 Accessible and recoverable | Tested desktop/mobile screens, keyboard paths, legacy recovery and current encrypted identity restore. | `audit_staging_accessibility.py`, `local_recovery.py`, `check_identity_restore.py` | [E1](../../evidence/enterprise/README.md#v3-e1) · [R2](../../evidence/enterprise/README.md#v3-r2) | VERIFIED FOR THE REVIEWED SCOPE |
+| URS-V3-Q02 Observable bounded staging | Probe health and readiness, rotate logs, and compare warmed workload and write correctness. | `check_runtime_health.py`, `staging_workload.py`, `profile_staging_queries.py` | [E2](../../evidence/enterprise/README.md#v3-e2) | VERIFIED LOCALLY |
+| URS-V3-Q03 V3 handoff | Preserve original assignment structure and human inputs as separate submission obligations. | R3 dossier and review package | [V3 handoff](v3/handoff.md) · [release checklist](release-checklist.md) | TECHNICAL REVIEW. OFFICIAL INPUTS PENDING. |

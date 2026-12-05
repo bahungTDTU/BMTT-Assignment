@@ -5,7 +5,8 @@ from django.contrib.auth import password_validation
 from django.contrib.auth.forms import PasswordChangeForm
 from django.core.validators import MaxLengthValidator, RegexValidator
 
-from .models import Enrollment, EnrollmentStatus, Event, Membership, Result, Role, Student, User, WithdrawalReason
+from .audit_indicators import INDICATORS
+from .models import AcademicTerm, Enrollment, EnrollmentStatus, Event, Membership, Result, Role, Student, User, WithdrawalReason
 
 
 class AllowedFields:
@@ -21,6 +22,22 @@ class LoginForm(forms.Form):
         attrs={"autocomplete": "username", "autocapitalize": "none"}))
     password = forms.CharField(max_length=256, strip=False, widget=forms.PasswordInput(
         attrs={"autocomplete": "current-password"}))
+
+
+class FactorCodeForm(AllowedFields, forms.Form):
+    code = forms.CharField(label="Authenticator or recovery code", max_length=64,
+                           widget=forms.TextInput(attrs={"autocomplete": "one-time-code", "spellcheck": "false"}))
+
+
+class StepUpForm(FactorCodeForm):
+    password = forms.CharField(max_length=256, strip=False, widget=forms.PasswordInput(
+        attrs={"autocomplete": "current-password"}))
+    field_order = ("password", "code")
+
+    def __init__(self, *args, enrolled, **kwargs):
+        super().__init__(*args, **kwargs)
+        if not enrolled:
+            self.fields.pop("code")
 
 
 class ChangePasswordForm(AllowedFields, PasswordChangeForm):
@@ -142,12 +159,18 @@ class AuditFilter(forms.Form):
     to_date = forms.DateField(required=False, label="Through date (UTC)",
                               widget=forms.DateInput(attrs={"type": "date"}))
     request_id = forms.UUIDField(label="Request ID", required=False)
+    window = forms.ChoiceField(choices=[("", "Any time"), ("24h", "Last 24 hours")], required=False)
+    signal = forms.ChoiceField(label="Activity", choices=[("", "All activity"), *(
+        (key, indicator.label) for key, indicator in INDICATORS.items()
+    )], required=False)
     date = forms.DateField(required=False, widget=forms.HiddenInput)
 
     def clean(self):
         values = super().clean()
         day = values.get("date")
         start, end = values.get("from_date"), values.get("to_date")
+        if values.get("window") and (day or start or end):
+            raise forms.ValidationError("Choose a recent window or enter dates.")
         if day and (start or end):
             raise forms.ValidationError("Use a date range or a single date.")
         if start and end and start > end:
@@ -160,3 +183,27 @@ class AuditFilter(forms.Form):
 class SearchForm(forms.Form):
     q = forms.CharField(label="Search", required=False, max_length=80,
                         widget=forms.TextInput(attrs={"type": "search"}))
+
+
+class AcademicFilter(SearchForm):
+    term = forms.ModelChoiceField(queryset=AcademicTerm.objects.none(), required=False, empty_label="All terms")
+
+    def __init__(self, *args, terms, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["term"].queryset = terms
+
+
+class EnrollmentSearchForm(SearchForm):
+    status = forms.ChoiceField(choices=[("", "All statuses"), *EnrollmentStatus.choices], required=False)
+
+
+class AccountDirectoryFilter(SearchForm):
+    status = forms.ChoiceField(choices=[("", "Any status"), ("enabled", "Enabled"), ("disabled", "Disabled")],
+                               required=False)
+    role = forms.ChoiceField(choices=[("", "All roles"), *Role.choices], required=False)
+
+
+class StudentEnrollmentFilter(AcademicFilter):
+    status = forms.ChoiceField(choices=[("", "All statuses"), *EnrollmentStatus.choices], required=False)
+    grade = forms.ChoiceField(label="Grade availability", required=False,
+                             choices=[("", "Any grade"), ("recorded", "Recorded"), ("pending", "Not recorded")])

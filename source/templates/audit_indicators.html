@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Security activity{% endblock %}
+{% block main %}
+<div class="page-head"><div><h1>Security activity</h1><p class="page-description">Read-only review of recorded events. Times and day boundaries use UTC.</p></div>
+  <a class="button secondary" href="{% url 'audit_log' %}">Open audit history</a>
+</div>
+<section class="panel content-section">
+  <h2>Last 24 hours</h2>
+  <p>Signals use the thresholds below. They flag activity for review and do not establish an incident.</p>
+  <div class="table-wrap" role="region" aria-label="Security indicators" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Activity</th><th scope="col">Events</th><th scope="col">Threshold</th><th scope="col">Signal</th></tr></thead>
+      <tbody>
+      {% for item in indicators %}
+        <tr><th scope="row"><a href="{{ item.url }}">{{ item.label }}</a></th><td>{{ item.count }}</td>
+          <td>{{ item.threshold|default_if_none:"—" }}</td><td>{% if item.signal %}<span class="status-label status-warning">Review</span>{% elif item.threshold %}<span class="status-label">Below threshold</span>{% else %}—{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="panel content-section">
+  <h2>Audit volume by day</h2>
+  <p>Seven UTC calendar days including today.</p>
+  <div class="table-wrap" role="region" aria-label="Audit volume trend" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Day (UTC)</th><th scope="col">Events</th><th scope="col">Relative volume</th></tr></thead>
+      <tbody>
+      {% for day, count in trend %}
+        <tr><th scope="row">{{ day|date:"Y-m-d" }}</th><td>{{ count }}</td>
+          <td><meter aria-label="{{ day|date:'Y-m-d' }} event count" min="0" max="{{ peak }}" value="{{ count }}">{{ count }}</meter></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="panel content-section">
+  <h2>Independent checkpoint verification</h2>
+  <p><span class="status-label">Not verified in this view</span></p>
+  <p>A trusted operator verifies the signed row set with the independent public key and expected receipt. Later uncheckpointed events are outside that result. A checkpoint comparison reports covered rows that changed or are missing.</p>
+</section>
+{% endblock %}

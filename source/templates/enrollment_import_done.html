@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Enrollments imported{% endblock %}
+{% block main %}
+<section class="panel result-panel">
+  <h1>Enrollments imported</h1>
+  <p class="feedback feedback-success" role="status">Created {{ count }} new enrollment{{ count|pluralize }}.</p>
+  <p class="muted">The import created new records. Existing enrollments and grades were unchanged.</p>
+  <p class="request-reference">Request ID <code>{{ request_reference }}</code></p>
+  <a class="button" href="{% url 'enrollments' %}">Open enrollments</a>
+</section>
+{% endblock %}

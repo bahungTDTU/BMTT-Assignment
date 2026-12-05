@@ -1,0 +1,26 @@
+[
+  {
+    "service": "db",
+    "sha256": "a7dc4e046932dfb9f1f9e82755a201955df785e84fcb65ba67a74d7dee4275ab",
+    "image_id": "sha256:cfc4ae31e3f95b555d20119b9ad2123bcaf529b0ddc5a9948085adf285421eeb",
+    "packages": 260,
+    "format": "SPDX-2.3",
+    "file": "v3-e2-sbom-db.spdx.json"
+  },
+  {
+    "service": "web",
+    "sha256": "c39ca3c4edea24130bafa86ce83386d3d444687dbfb9a0371e3d0523b70f231d",
+    "image_id": "sha256:b0f23d1e95c7b926fea48cbffbe75d4c4f3cb59b2a4ed5c8d995c53fea2053ac",
+    "packages": 179,
+    "format": "SPDX-2.3",
+    "file": "v3-e2-sbom-web.spdx.json"
+  },
+  {
+    "service": "proxy",
+    "sha256": "1ac73b34a077cdbdbe594acd4b1ebca685e8038d75933c8d84ac888b712b229d",
+    "image_id": "sha256:1b90b42aa4ea310e3c3992819fd35f1d0ff5c40a33c5e27140c913794a7d2564",
+    "packages": 208,
+    "format": "SPDX-2.3",
+    "file": "v3-e2-sbom-proxy.spdx.json"
+  }
+]

@@ -1,6 +1,6 @@
 # Access-control policy explanation
 
-**Default deny and least privilege.** Protected academic, Auditor and administration routes invoke named policy actions. Shared session settings require an enabled account and apply only to that account. The policy grants only listed actions and refuses unknown roles or actions. The web process has scoped table and column privileges. The trusted setup identity maintains the course catalog, terms and teaching assignments.
+**Default deny and least privilege.** Protected academic, Auditor and administration routes invoke named policy actions. Shared session and authenticator settings require an enabled account and apply only to that account. Sensitive account-security changes require recent verification. The policy grants only listed actions and refuses unknown roles or actions. The web process has scoped table and column privileges. The trusted setup identity maintains the course catalog, terms and teaching assignments.
 
 **Separation of duties.** The registrar manages records and enrollments and can read the grade register. Grade writes belong to lecturers with the course assignment. The auditor receives read-only audit and policy views. The system administrator provisions accounts and roles and cannot self-manage role membership or disable their own account through the application.
 

@@ -1,16 +1,17 @@
 # Demonstration outline
 
-Plan for seven minutes and thirty seconds using a fresh synthetic demo. Verify each speaker's name and actual individual work. Enter the local demo password off camera and keep session identifiers and environment files outside the recording.
+The recording limit is 8:00. This outline budgets 7:55. The five-role application flow has run on the extracted V4 demo. A timed narrated rehearsal, recording and permission check are still pending. Use a fresh synthetic demo, separate browser sessions, and the [test plan](test-plan.md) and [V4 results](../evidence/enterprise/2026-12-05-v4-09/verification.md).
 
-| Time | Segment |
+| Time | Action and expected result |
 |---|---|
-| 0:00–0:40 | Introduce the University Records System and name its five roles. |
-| 0:40–1:20 | Sign in as Student, show the personal workspace and private transcript, then sign out. |
-| 1:20–2:15 | As Lecturer, open the assigned IS101 roster and save a grade using the normal edit form. Show the result and grade history. |
-| 2:15–3:45 | Use synthetic fixtures to show three scope failures. Show the Student foreign-record 404 from T07, the Registrar denial from T13 and the Administrator grade-register 403 from T17. Point to the corresponding test and explain how denied writes preserve data. |
-| 3:45–4:35 | Show the score validation message for 11 and the T21 server-side range check. |
-| 4:35–5:40 | As Security Auditor, filter for the grade change and a denial. Open event detail and show that the view contains metadata. |
-| 5:40–6:25 | Show the test summary and runtime privilege evidence. |
-| 6:25–7:30 | A, B and C describe their genuine work and one remaining risk. |
+| 0:00–0:35 | Introduce URS and its five roles. Point to the two demo services and the separate HTTPS proxy in the [system diagram](diagrams/system-flow.png). |
+| 0:35–1:25 | Start with a previously enrolled synthetic Student. Show the factor challenge with empty input. Resume the capture after private verification to show the active role and workspace. |
+| 1:25–2:45 | Open the Student's private transcript from the workspace. In the Lecturer browser, open the assigned IS101 roster, save a valid grade and open its revision history. |
+| 2:45–3:35 | In Registrar, open an enrollment preview, show its count and expiry, and discard it. Open the read-only grade register. |
+| 3:35–4:50 | Show the prepared synthetic T07, T13 and T17 denials and the unchanged grade. Student access to another record returns 404. Registrar grade submission and Administrator access to the grade register return 403. |
+| 4:50–5:20 | In the assigned Lecturer form, enter grade 11 and show the allowed-range error and T21 result. State that T18/T19 retain the documented defensive coverage and literal verification gaps. |
+| 5:20–6:35 | Filter Auditor events for the grade change and a denial, then open event detail. Switch to the Administrator identity directory, or show how to review and revoke another session. State the scope of the independent checkpoint if presenting it. |
+| 6:35–7:10 | Show the actual healthy `db` and `web` status, both 150-test totals and the mobile drawer. |
+| 7:10–7:55 | A, B and C state their genuine contributions and conclude with one residual risk. |
 
-After recording, verify the video measures no more than eight minutes and confirm the link opens for the intended viewer. Replace the pending entry in `demo-video-link.txt` only with the verified recording.
+Keep passwords, active session material, authenticator setup keys, one-time codes, private dumps and real records out of the capture. Confirm the final runtime and link permissions with a permitted viewer before recording the link in [demo-video-link.txt](../demo-video-link.txt).

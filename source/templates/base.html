@@ -6,12 +6,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Workspace{% endblock %} | University Records</title>
   <link rel="stylesheet" href="{% static 'urs.css' %}">
+  <script src="{% static 'urs.js' %}" defer></script>
 </head>
 <body{% block body_class %}{% endblock %}>
 <a class="skip" href="#main">Skip to content</a>
+{% if request.workspace_navigation %}
+<div class="app-frame">
+  <aside class="workspace-sidebar" data-sidebar>
+    <a class="brand" href="{% url 'dashboard' %}"><span class="mark" aria-hidden="true">URS</span> University Records</a>
+    <div data-workspace-links>
+      <nav class="workspace-nav" aria-label="Workspace">
+        <ul>
+          <li><a href="{% url 'dashboard' %}"{% if request.workspace_current == 'dashboard' %} aria-current="page"{% endif %}>Overview</a></li>
+        {% for item in request.workspace_navigation %}
+          <li><a href="{% url item.route %}"{% if request.workspace_current == item.route %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+        </ul>
+      </nav>
+      <nav class="workspace-nav" aria-label="Account settings">
+        <ul>
+          <li><a href="{% url 'account_security' %}"{% if request.workspace_current == 'account_security' %} aria-current="page"{% endif %}>Account security</a></li>
+          <li><a href="{% url 'account_sessions' %}"{% if request.workspace_current == 'account_sessions' %} aria-current="page"{% endif %}>Sessions</a></li>
+          <li><a href="{% url 'change_password' %}"{% if request.workspace_current == 'change_password' %} aria-current="page"{% endif %}>Change password</a></li>
+          <li><a href="{% url 'select_role' %}">Change role</a></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+  <div class="app-pane">
+    <header class="workspace-topbar">
+      <div class="workspace-context">
+        <button type="button" class="quiet menu-toggle" data-menu-toggle hidden aria-expanded="false" aria-controls="workspace-menu">
+          <svg viewBox="0 0 24 24" class="control-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span class="visually-hidden">Workspace menu</span>
+        </button>
+        <span class="role-context">{{ request.role_label }}</span>
+      </div>
+      <nav class="account-nav" aria-label="Current account">
+        <strong class="identity">{{ user.username }}</strong>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="quiet">Sign out</button></form>
+      </nav>
+    </header>
+    <dialog class="workspace-drawer" id="workspace-menu" aria-labelledby="workspace-menu-title" data-drawer>
+      <div class="drawer-top">
+        <div>
+          <h2 id="workspace-menu-title">Workspace menu</h2>
+          <p>{{ user.username }} · {{ request.role_label }}</p>
+        </div>
+        <form method="dialog"><button class="quiet" autofocus>Close menu</button></form>
+      </div>
+      <div data-drawer-links></div>
+    </dialog>
+{% else %}
 <header class="site-header">
   <div class="shell bar">
-    <a class="brand" href="{% url 'dashboard' %}"><span class="mark" aria-hidden="true">UR</span> University Records</a>
+    <a class="brand" href="{% url 'dashboard' %}"><span class="mark" aria-hidden="true">URS</span> University Records</a>
     {% if user.is_authenticated %}
       <nav class="account-nav" aria-label="Account">
         <span class="identity">{{ user.username }}{% if request.role_label %}<small>{{ request.role_label }}</small>{% endif %}</span>
@@ -23,18 +72,17 @@
     {% endif %}
   </div>
 </header>
-<div class="shell{% if request.workspace_navigation %} workspace-layout{% endif %}">
-  {% if request.workspace_navigation %}
-    <nav class="workspace-nav" aria-label="Workspace">
-      <ul>
-        <li><a href="{% url 'dashboard' %}"{% if request.resolver_match.url_name == 'dashboard' %} aria-current="page"{% endif %}>Overview</a></li>
-        {% for item in request.workspace_navigation %}
-          <li><a href="{% url item.route %}"{% if request.resolver_match.url_name == item.route %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
-        {% endfor %}
-      </ul>
-    </nav>
-  {% endif %}
-  <main class="main" id="main" tabindex="-1">{% block main %}{% endblock %}</main>
+<div class="shell">
+{% endif %}
+  <main class="main" id="main" tabindex="-1">
+    {% if messages %}
+    <div class="app-feedback" aria-label="Updates">
+      {% for message in messages %}<p class="feedback feedback-{{ message.level_tag }}" role="status">{{ message }}</p>{% endfor %}
+    </div>
+    {% endif %}
+    {% block main %}{% endblock %}
+  </main>
 </div>
+{% if request.workspace_navigation %}</div>{% endif %}
 </body>
 </html>

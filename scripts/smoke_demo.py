@@ -12,12 +12,17 @@ def button(page, name):
 
 
 def link(page, name):
-    page.get_by_role("link", name=name, exact=True).click()
+    workspace = page.get_by_role("navigation", name="Workspace", exact=True)
+    navigation_link = workspace.get_by_role("link", name=name, exact=True)
+    if navigation_link.count():
+        navigation_link.click()
+    else:
+        page.get_by_role("link", name=name, exact=True).click()
 
 
 def open_workspace(page, title):
     link(page, "University Records")
-    page.get_by_role("link", name=title).click()
+    link(page, title)
 
 
 def search(page, value):
@@ -144,6 +149,7 @@ def run(browser, base_url, demo_password, course_code, course_title):
     other_session = sign_in(browser, base_url, username, rotated_password)
     link(student, "Sessions")
     expect(student.get_by_role("heading", name="Current session")).to_be_visible()
+    student.get_by_text("Review revoking other sessions", exact=True).click()
     button(student, "Revoke other sessions")
     expect(student.get_by_role("heading", name="Sessions", exact=True)).to_be_visible()
     other_session.goto(f"{base_url}/student/profile/")
@@ -177,12 +183,13 @@ def run(browser, base_url, demo_password, course_code, course_title):
     dual = sign_in(browser, base_url, "dual01", demo_password, heading="Choose an active role")
     dual.get_by_label("Active role").select_option("LECTURER")
     button(dual, "Continue")
-    expect(dual.get_by_role("link", name="Assigned courses")).to_be_visible()
+    navigation = dual.get_by_role("navigation", name="Workspace", exact=True)
+    expect(navigation.get_by_role("link", name="Assigned courses", exact=True)).to_be_visible()
     expect(dual.get_by_role("link", name="Accounts and roles")).to_have_count(0)
     link(dual, "Change role")
     dual.get_by_label("Active role").select_option("SYSTEM_ADMINISTRATOR")
     button(dual, "Continue")
-    expect(dual.get_by_role("link", name="Accounts and roles")).to_be_visible()
+    expect(navigation.get_by_role("link", name="Accounts and roles", exact=True)).to_be_visible()
     expect(dual.get_by_role("link", name="Assigned courses")).to_have_count(0)
     print("Dual-role account switches between separate Lecturer and Administrator workspaces.")
 
@@ -198,6 +205,7 @@ def run(browser, base_url, demo_password, course_code, course_title):
         "User enabled": f"user #{user_id}",
     })
     auditor.get_by_label("Event").select_option(label="Other sessions revoked")
+    auditor.get_by_text("More audit filters", exact=True).click()
     auditor.get_by_label("Actor ID").fill(str(user_id))
     button(auditor, "Apply filters")
     link(auditor, "Other sessions revoked")

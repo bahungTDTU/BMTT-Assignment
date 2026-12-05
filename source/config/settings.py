@@ -8,15 +8,17 @@ ALLOWED_HOSTS = os.getenv("URS_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 INSTALLED_APPS = ["django.contrib.auth", "django.contrib.contenttypes",
-                  "django.contrib.sessions", "django.contrib.staticfiles", "urs"]
+                  "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles", "urs"]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "urs.http.security_headers",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "urs.http.limit_enrollment_upload",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 DATABASES = {"default": {
@@ -35,6 +37,7 @@ TEMPLATES = [{
     "OPTIONS": {"context_processors": [
         "django.template.context_processors.request",
         "django.contrib.auth.context_processors.auth",
+        "django.contrib.messages.context_processors.messages",
     ]},
 }]
 AUTH_USER_MODEL = "urs.User"
@@ -51,9 +54,18 @@ PASSWORD_HASHERS = [
 ]
 LOGIN_URL = "login"
 SESSION_ENGINE = "django.contrib.sessions.backends.db"
+MESSAGE_STORAGE = "django.contrib.messages.storage.session.SessionStorage"
 SESSION_COOKIE_AGE = 1800
 URS_SESSION_ABSOLUTE_SECONDS = 8 * 60 * 60
 URS_SESSION_TOUCH_SECONDS = 60
+URS_MFA_KEYS = os.getenv("URS_MFA_KEYS", "{}")
+URS_MFA_ACTIVE_KEY = os.getenv("URS_MFA_ACTIVE_KEY", "")
+URS_MFA_LOGIN_SECONDS = 300
+URS_MFA_ENROLL_SECONDS = 600
+URS_MFA_CHALLENGE_LIMIT = 5
+URS_STEP_UP_SECONDS = 300
+URS_IMPORT_CSV_BYTES = 48 * 1024
+FILE_UPLOAD_MAX_MEMORY_SIZE = URS_IMPORT_CSV_BYTES + 8192
 URS_LOGIN_WINDOW_SECONDS = 300
 URS_LOGIN_IDENTITY_LIMIT = 8
 URS_LOGIN_SOURCE_LIMIT = 48

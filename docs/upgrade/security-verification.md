@@ -1,6 +1,6 @@
 # Scoped security verification
 
-This record maps tested U1, U3 and U4 application controls against selected ASVS 5.0.0 requirements. The assessment scope is the local app and synthetic databases.
+This record maps selected controls against ASVS 5.0.0. The assessment scope is the local app and synthetic databases. U0–U7 results retain their original scope. V3 extends the route and control review below.
 
 | Requirement | Scope and result | Evidence |
 |---|---|---|
@@ -10,10 +10,28 @@ This record maps tested U1, U3 and U4 application controls against selected ASVS
 | ENT-ID-001 | Generic error responses carry `Cache-Control: no-store`. CSRF denial still audits the grade write and leaves the mark unchanged. | [E-WEB-01–03](../../evidence/enterprise/2026-12-05-u1/focused.txt) |
 | ASVS 5.0.0 7.2.4, 7.3.1 and 7.3.2 | Existing login rotation tests and U4 server-side tests verify 30-minute idle and eight-hour absolute limits. Activity and role rotation retain the absolute limit. | [U4 regression](../../evidence/enterprise/README.md#u4) |
 | ASVS 5.0.0 7.4.1–7.4.3, selected flows | Existing logout, account-disable and password-change tests remain in the regression suite. U4 tests verify backend session invalidation and trusted recovery with session revocation. | [U4 regression and five-role smoke](../../evidence/enterprise/README.md#u4) |
-| ASVS 5.0.0 7.5.2 | Partial. The current session is visible and the user can revoke all other sessions. Per-session inventory, individual revocation and additional re-authentication for bulk revocation are outside this implementation. | [Session design](adr/0002-session-lifecycle-and-audit-explorer.md) |
+| ASVS 5.0.0 7.5.2, tested session inventory scope | The holder can view their current and other active sessions and revoke one or all other sessions. The rows expose an owner-scoped opaque UUID. A recent verification and CSRF are required for revocation. | [V3 identity checks](../../evidence/enterprise/2026-12-05-v3-u8a/verification.md) |
 | ASVS 5.0.0 16.2.1 and 16.2.5, application audit scope | Scoped audit fields, UTC timestamps, server-generated request UUIDs and redaction are verified for tested events. Trusted catalog and recovery operations use typed metadata and transactional inserts. | [U4 regression and runtime verification](../../evidence/enterprise/README.md#u4) |
 | ENT-ACA-001 | Simultaneous grade updates serialize. One revision is accepted and the stale update receives HTTP 409. Withdrawal and grade writes share the enrollment lock. History and transcript reads remain scoped. | [U3 and U4 regression](../../evidence/enterprise/README.md#u3) |
 
 References include [ASVS 5.0.0 V7](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x16-V7-Session-Management.md), [ASVS 5.0.0 V16](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md), [PostgreSQL role membership](https://www.postgresql.org/docs/16/catalog-pg-auth-members.html), [PostgreSQL REVOKE](https://www.postgresql.org/docs/16/sql-revoke.html), [Django sessions](https://docs.djangoproject.com/en/5.2/topics/http/sessions/) and [Django row locks](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update).
 
-The baseline uses local HTTP, source-based sign-in quotas and a common service account for database access. Transport hardening and restore proof belong to U5. MFA and external audit integrity remain deferred. Review the [assignment risk register](../security-review.md) for operational context.
+The demo uses local HTTP and staging uses loopback HTTPS. The web role connects as `urs_app`. Review the [assignment risk register](../security-review.md) for operational context.
+
+## V3 route and trust inventory
+
+Route names below map to the current Django URL configuration. Unsafe browser requests use CSRF middleware and explicit method restrictions. Protected POST operations recheck account state and authorization under the account lock. The protected response path uses no-store caching, generic errors and least-privilege PostgreSQL grants.
+
+| Routes | Methods and authority | Scope and denial |
+|---|---|---|
+| `health_live`, `health_ready` | GET only, public | Minimal service health. Readiness checks the database. |
+| `login`, `factor_login`, `logout`, `dashboard`, `select_role` | Login, factor and role selection accept GET/POST. Logout is POST. Dashboard is GET. | Bound identity fields and expiring challenge. No active role while a factor is pending. A selected role must be an active membership of the logged-in account. Login errors are generic. |
+| `change_password`, `account_sessions`, `revoke_session`, `account_security`, `step_up`, `factor_start`, `factor_enroll`, `factor_codes`, `factor_disable` | Account self-service. Mutations are POST. Security settings and the enrollment form also have scoped GET routes. | Identity and grants are server-side. Session UUID lookup includes the owner predicate. Recent verification and factor proof apply to sensitive actions. No owner database credential or secret is returned by ordinary account or audit lists. |
+| `my_profile`, `contact`, `my_enrollments`, `my_transcript`, `student_grades`, `transcript_export` | Student read scope. Contact update is the only Student write here. | Queries enforce the Student owner relationship. The CSV has fixed permitted columns and no partial download on limit failures. |
+| `courses`, `roster`, `roster_export`, `edit_grade`, `new_grade`, `grade_history` | Assigned Lecturer for roster and grade writes. History follows existing grade-read policy. Grade forms use GET/POST. | Assignment and enrollment predicates are checked server-side. Writes check active enrollment, revision and locking. Unavailable objects return scoped 404. |
+| `students`, `create_student`, `edit_student`, `registrar_transcript`, `enrollments`, `create_enrollment`, `edit_enrollment`, `enrollment_upload`, `import_template`, `enrollment_preview`, `registrar_grades` | Registrar read/management scope. Student and enrollment forms, upload and confirmation mutate only on POST. | No grade write privilege. A valid enrollment preview is owner-scoped and bound to authorized references. Invalid CSRF, stale preview and revoked authority fail without a partial batch. |
+| `audit_log`, `audit_detail`, `audit_indicators`, `policy` | Security Auditor GET | Bounded audit metadata and indicators only. No grade contents, raw credentials, key controls or web audit mutation. Other roles receive 403. |
+| `accounts`, `create_account`, `disable_account`, `enable_account`, `manage_roles` | System Administrator, with POST for mutations | Account/role administration applies explicit restrictions on self-targeting. No automatic academic or Auditor access. |
+| `setup_urs`, `manage_catalog`, `recover_account`, `manage_factor`, `audit_checkpoint`, backup/restore | Trusted local operations | Owner-only creation or recovery where required. Public-key checkpoint verification reads a bounded snapshot. Runtime has no audit or grade-history mutation permission. |
+
+The V3 review follows selected [ASVS 5.0.0](https://asvs.owasp.org/) requirements for encoding, file handling, authentication, sessions, authorization, security logging and error handling, and the [Django 5.2 deployment checklist](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/). Verification does not claim certification. Residual risks include phishable TOTP, controlled operator access to keys and backups, bounded local availability, and the literal T18 and T19 scope differences recorded in [traceability](../traceability.md#mandatory-test-comparison).

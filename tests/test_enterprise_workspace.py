@@ -97,10 +97,13 @@ def test_E_UX_04_keyboard_focus_and_workspace_reflow(live_server, sample):
         expect(page.get_by_role("main")).to_be_focused()
 
         page.set_viewport_size({"width": 390, "height": 844})
+        page.get_by_role("button", name="Workspace menu").click()
         navigation = page.get_by_role("navigation", name="Workspace", exact=True)
         expect(navigation.get_by_role("link", name="Overview")).to_have_attribute("aria-current", "page")
         navigation.get_by_role("link", name="Student records").click()
+        page.get_by_role("button", name="Workspace menu").click()
         expect(navigation.get_by_role("link", name="Student records")).to_have_attribute("aria-current", "page")
+        page.keyboard.press("Escape")
         expect(page.get_by_role("heading", name="Student records")).to_be_visible()
         expect(page.get_by_role("searchbox", name="Search")).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")

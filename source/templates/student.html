@@ -2,20 +2,32 @@
 {% block title %}My profile{% endblock %}
 {% block main %}
 <a class="back" href="{% url 'dashboard' %}">← Workspace</a>
-<h1>My profile</h1>
+<div class="page-head">
+  <div><h1>My profile</h1><p class="page-description">Review your academic identity and contact information.</p></div>
+  {% if student %}<a class="button" href="{% url 'contact' student.pk %}">Update contact information</a>{% endif %}
+</div>
 {% if student %}
-<div class="panel profile">
-  <h2>{{ student.full_name }}</h2>
-  <dl>
-    <dt>Student ID</dt><dd>{{ student.code }}</dd>
-    <dt>Program</dt><dd>{{ student.program }}</dd>
-    <dt>Email</dt><dd>{{ student.email|default:"—" }}</dd>
-    <dt>Phone</dt><dd>{{ student.phone|default:"—" }}</dd>
-    <dt>Address</dt><dd data-field="address">{{ student.address|default:"—" }}</dd>
-  </dl>
-  <a class="button" href="{% url 'contact' student.pk %}">Update contact information</a>
+<div class="detail-grid">
+  <section class="panel detail-card">
+    <h2>Academic identity</h2>
+    <dl class="definition-list">
+      <dt>Full name</dt><dd>{{ student.full_name }}</dd>
+      <dt>Student ID</dt><dd>{{ student.code }}</dd>
+      <dt>Program</dt><dd>{{ student.program }}</dd>
+    </dl>
+  </section>
+  <section class="panel detail-card">
+    <h2>Contact information</h2>
+    <dl class="definition-list">
+      <dt>Email</dt><dd>{{ student.email|default:"Not provided" }}</dd>
+      <dt>Phone</dt><dd>{{ student.phone|default:"Not provided" }}</dd>
+      <dt>Address</dt><dd data-field="address">{{ student.address|default:"Not provided" }}</dd>
+    </dl>
+  </section>
 </div>
 {% else %}
-<p class="muted">A registrar has yet to link a student record to your account.</p>
+<section class="empty-state"><h2>No student profile is linked</h2>
+  <p>A registrar has yet to link a student record to your account.</p>
+</section>
 {% endif %}
 {% endblock %}

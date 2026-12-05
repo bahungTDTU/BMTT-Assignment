@@ -1,5 +1,7 @@
 # Implementation plan
 
+This table records the original implementation plan. The [current ledger](upgrade/progress.md) contains the continuation state and confirmed technology assumption.
+
 | Phase | Acceptance criteria | Status |
 |---|---|---|
 | Discovery | Check source requirements, workspace, remote, and stack approval | Workspace inspected. Approval pending. |

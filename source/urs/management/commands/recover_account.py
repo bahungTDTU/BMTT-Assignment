@@ -7,6 +7,7 @@ from django.core.exceptions import ValidationError
 from django.core.management import BaseCommand, CommandError
 from django.db import connection, transaction
 
+from urs import session_lifecycle
 from urs.models import Audit, Event, Result, User
 
 
@@ -48,6 +49,8 @@ class Command(BaseCommand):
             user.set_password(password)
             user.auth_epoch += 1
             user.save(update_fields=["password", "auth_epoch"])
+            session_lifecycle.revoke_user_sessions(user)
+            session_lifecycle.discard_pending(user)
             Audit.objects.create(event=Event.ACCOUNT_RECOVERED, target="user", target_id=user.pk,
                                  result=Result.SUCCESS, reason="TRUSTED_RECOVERY")
         self.stdout.write("Account recovered. Sign in again with the replacement password.")

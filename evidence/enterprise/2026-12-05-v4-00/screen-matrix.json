@@ -1,0 +1,967 @@
+{
+  "browser": "158.0.4370.45",
+  "scans": [
+    {
+      "screen": "signin",
+      "width": 1440,
+      "height": 900,
+      "path": "/login/",
+      "heading": "University\nRecords",
+      "overflow": false
+    },
+    {
+      "screen": "signin-error",
+      "width": 1440,
+      "height": 900,
+      "path": "/login/",
+      "heading": "University\nRecords",
+      "overflow": false
+    },
+    {
+      "screen": "not-found",
+      "width": 1440,
+      "height": 900,
+      "path": "/missing-synthetic-route/",
+      "heading": "Page or record unavailable",
+      "overflow": false
+    },
+    {
+      "screen": "student-overview",
+      "width": 1440,
+      "height": 900,
+      "path": "/",
+      "heading": "Your workspace",
+      "overflow": false
+    },
+    {
+      "screen": "student-profile",
+      "width": 1440,
+      "height": 900,
+      "path": "/student/profile/",
+      "heading": "My profile",
+      "overflow": false
+    },
+    {
+      "screen": "student-enrollments",
+      "width": 1440,
+      "height": 900,
+      "path": "/student/enrollments/",
+      "heading": "My enrollments and grades",
+      "overflow": false
+    },
+    {
+      "screen": "transcript",
+      "width": 1440,
+      "height": 900,
+      "path": "/student/transcript/",
+      "heading": "Transcript summary",
+      "overflow": false
+    },
+    {
+      "screen": "password",
+      "width": 1440,
+      "height": 900,
+      "path": "/account/password/",
+      "heading": "Change password",
+      "overflow": false
+    },
+    {
+      "screen": "sessions",
+      "width": 1440,
+      "height": 900,
+      "path": "/account/sessions/",
+      "heading": "Sessions",
+      "overflow": false
+    },
+    {
+      "screen": "security",
+      "width": 1440,
+      "height": 900,
+      "path": "/account/security/",
+      "heading": "Account security",
+      "overflow": false
+    },
+    {
+      "screen": "step-up",
+      "width": 1440,
+      "height": 900,
+      "path": "/account/security/verify/",
+      "heading": "Verify your identity",
+      "overflow": false
+    },
+    {
+      "screen": "student-contact",
+      "width": 1440,
+      "height": 900,
+      "path": "/student/profile/{record}/contact/",
+      "heading": "Update contact information",
+      "overflow": false
+    },
+    {
+      "screen": "forbidden",
+      "width": 1440,
+      "height": 900,
+      "path": "/auditor/logs/",
+      "heading": "Access denied",
+      "overflow": false
+    },
+    {
+      "screen": "lecturer-overview",
+      "width": 1440,
+      "height": 900,
+      "path": "/",
+      "heading": "Your workspace",
+      "overflow": false
+    },
+    {
+      "screen": "assigned-courses",
+      "width": 1440,
+      "height": 900,
+      "path": "/lecturer/courses/",
+      "heading": "Assigned courses",
+      "overflow": false
+    },
+    {
+      "screen": "roster",
+      "width": 1440,
+      "height": 900,
+      "path": "/lecturer/courses/{record}/roster/",
+      "heading": "IS101 \u00b7 Information Security",
+      "overflow": false
+    },
+    {
+      "screen": "grade-edit",
+      "width": 1440,
+      "height": 900,
+      "path": "/grades/{record}/edit/",
+      "heading": "Edit grade",
+      "overflow": false
+    },
+    {
+      "screen": "grade-history",
+      "width": 1440,
+      "height": 900,
+      "path": "/grades/{record}/history/",
+      "heading": "Grade history \u00b7 IS101",
+      "overflow": false
+    },
+    {
+      "screen": "no-matching-courses",
+      "width": 1440,
+      "height": 900,
+      "path": "/lecturer/courses/",
+      "heading": "Assigned courses",
+      "overflow": false
+    },
+    {
+      "screen": "registrar-overview",
+      "width": 1440,
+      "height": 900,
+      "path": "/",
+      "heading": "Your workspace",
+      "overflow": false
+    },
+    {
+      "screen": "student-records",
+      "width": 1440,
+      "height": 900,
+      "path": "/registrar/students/",
+      "heading": "Student records",
+      "overflow": false
+    },
+    {
+      "screen": "student-create",
+      "width": 1440,
+      "height": 900,
+      "path": "/registrar/students/new/",
+      "heading": "Create student record",
+      "overflow": false
+    },
+    {
+      "screen": "registrar-enrollments",
+      "width": 1440,
+      "height": 900,
+      "path": "/registrar/enrollments/",
+      "heading": "Enrollments",
+      "overflow": false
+    },
+    {
+      "screen": "enrollment-create",
+      "width": 1440,
+      "height": 900,
+      "path": "/registrar/enrollments/new/",
+      "heading": "Create enrollment",
+      "overflow": false
+    },
+    {
+      "screen": "grade-register",
+      "width": 1440,
+      "height": 900,
+      "path": "/registrar/grades/",
+      "heading": "Grade register",
+      "overflow": false
+    },
+    {
+      "screen": "import-upload",
+      "width": 1440,
+      "height": 900,
+      "path": "/registrar/enrollments/import/",
+      "heading": "Import enrollment CSV",
+      "overflow": false
+    },
+    {
+      "screen": "student-record-edit",
+      "width": 1440,
+      "height": 900,
+      "path": "/registrar/students/{record}/edit/",
+      "heading": "Edit student record",
+      "overflow": false
+    },
+    {
+      "screen": "registrar-transcript",
+      "width": 1440,
+      "height": 900,
+      "path": "/registrar/students/{record}/transcript/",
+      "heading": "Transcript summary",
+      "overflow": false
+    },
+    {
+      "screen": "import-preview",
+      "width": 1440,
+      "height": 900,
+      "path": "/registrar/enrollments/import/{record}/",
+      "heading": "Preview enrollments",
+      "overflow": false
+    },
+    {
+      "screen": "auditor-overview",
+      "width": 1440,
+      "height": 900,
+      "path": "/",
+      "heading": "Your workspace",
+      "overflow": false
+    },
+    {
+      "screen": "audit-history",
+      "width": 1440,
+      "height": 900,
+      "path": "/auditor/logs/",
+      "heading": "Audit history",
+      "overflow": false
+    },
+    {
+      "screen": "audit-policy",
+      "width": 1440,
+      "height": 900,
+      "path": "/auditor/policy/",
+      "heading": "Access-control configuration",
+      "overflow": false
+    },
+    {
+      "screen": "security-activity",
+      "width": 1440,
+      "height": 900,
+      "path": "/auditor/activity/",
+      "heading": "Security activity",
+      "overflow": false
+    },
+    {
+      "screen": "audit-detail",
+      "width": 1440,
+      "height": 900,
+      "path": "/auditor/logs/{record}/",
+      "heading": "Login succeeded",
+      "overflow": false
+    },
+    {
+      "screen": "admin-overview",
+      "width": 1440,
+      "height": 900,
+      "path": "/",
+      "heading": "Your workspace",
+      "overflow": false
+    },
+    {
+      "screen": "accounts",
+      "width": 1440,
+      "height": 900,
+      "path": "/accounts/users/",
+      "heading": "Accounts and roles",
+      "overflow": false
+    },
+    {
+      "screen": "account-create",
+      "width": 1440,
+      "height": 900,
+      "path": "/accounts/users/new/",
+      "heading": "Create account",
+      "overflow": false
+    },
+    {
+      "screen": "select-role",
+      "width": 1440,
+      "height": 900,
+      "path": "/roles/select/",
+      "heading": "Choose an active role",
+      "overflow": false
+    },
+    {
+      "screen": "manage-roles",
+      "width": 1440,
+      "height": 900,
+      "path": "/accounts/users/{record}/roles/",
+      "heading": "Manage account roles",
+      "overflow": false
+    },
+    {
+      "screen": "disable-account",
+      "width": 1440,
+      "height": 900,
+      "path": "/accounts/users/{record}/disable/",
+      "heading": "Disable account",
+      "overflow": false
+    },
+    {
+      "screen": "signin",
+      "width": 768,
+      "height": 1024,
+      "path": "/login/",
+      "heading": "University\nRecords",
+      "overflow": false
+    },
+    {
+      "screen": "signin-error",
+      "width": 768,
+      "height": 1024,
+      "path": "/login/",
+      "heading": "University\nRecords",
+      "overflow": false
+    },
+    {
+      "screen": "not-found",
+      "width": 768,
+      "height": 1024,
+      "path": "/missing-synthetic-route/",
+      "heading": "Page or record unavailable",
+      "overflow": false
+    },
+    {
+      "screen": "student-overview",
+      "width": 768,
+      "height": 1024,
+      "path": "/",
+      "heading": "Your workspace",
+      "overflow": false
+    },
+    {
+      "screen": "student-profile",
+      "width": 768,
+      "height": 1024,
+      "path": "/student/profile/",
+      "heading": "My profile",
+      "overflow": false
+    },
+    {
+      "screen": "student-enrollments",
+      "width": 768,
+      "height": 1024,
+      "path": "/student/enrollments/",
+      "heading": "My enrollments and grades",
+      "overflow": false
+    },
+    {
+      "screen": "transcript",
+      "width": 768,
+      "height": 1024,
+      "path": "/student/transcript/",
+      "heading": "Transcript summary",
+      "overflow": false
+    },
+    {
+      "screen": "password",
+      "width": 768,
+      "height": 1024,
+      "path": "/account/password/",
+      "heading": "Change password",
+      "overflow": false
+    },
+    {
+      "screen": "sessions",
+      "width": 768,
+      "height": 1024,
+      "path": "/account/sessions/",
+      "heading": "Sessions",
+      "overflow": false
+    },
+    {
+      "screen": "security",
+      "width": 768,
+      "height": 1024,
+      "path": "/account/security/",
+      "heading": "Account security",
+      "overflow": false
+    },
+    {
+      "screen": "step-up",
+      "width": 768,
+      "height": 1024,
+      "path": "/account/security/verify/",
+      "heading": "Verify your identity",
+      "overflow": false
+    },
+    {
+      "screen": "student-contact",
+      "width": 768,
+      "height": 1024,
+      "path": "/student/profile/{record}/contact/",
+      "heading": "Update contact information",
+      "overflow": false
+    },
+    {
+      "screen": "forbidden",
+      "width": 768,
+      "height": 1024,
+      "path": "/auditor/logs/",
+      "heading": "Access denied",
+      "overflow": false
+    },
+    {
+      "screen": "lecturer-overview",
+      "width": 768,
+      "height": 1024,
+      "path": "/",
+      "heading": "Your workspace",
+      "overflow": false
+    },
+    {
+      "screen": "assigned-courses",
+      "width": 768,
+      "height": 1024,
+      "path": "/lecturer/courses/",
+      "heading": "Assigned courses",
+      "overflow": false
+    },
+    {
+      "screen": "roster",
+      "width": 768,
+      "height": 1024,
+      "path": "/lecturer/courses/{record}/roster/",
+      "heading": "IS101 \u00b7 Information Security",
+      "overflow": false
+    },
+    {
+      "screen": "grade-edit",
+      "width": 768,
+      "height": 1024,
+      "path": "/grades/{record}/edit/",
+      "heading": "Edit grade",
+      "overflow": false
+    },
+    {
+      "screen": "grade-history",
+      "width": 768,
+      "height": 1024,
+      "path": "/grades/{record}/history/",
+      "heading": "Grade history \u00b7 IS101",
+      "overflow": false
+    },
+    {
+      "screen": "no-matching-courses",
+      "width": 768,
+      "height": 1024,
+      "path": "/lecturer/courses/",
+      "heading": "Assigned courses",
+      "overflow": false
+    },
+    {
+      "screen": "registrar-overview",
+      "width": 768,
+      "height": 1024,
+      "path": "/",
+      "heading": "Your workspace",
+      "overflow": false
+    },
+    {
+      "screen": "student-records",
+      "width": 768,
+      "height": 1024,
+      "path": "/registrar/students/",
+      "heading": "Student records",
+      "overflow": false
+    },
+    {
+      "screen": "student-create",
+      "width": 768,
+      "height": 1024,
+      "path": "/registrar/students/new/",
+      "heading": "Create student record",
+      "overflow": false
+    },
+    {
+      "screen": "registrar-enrollments",
+      "width": 768,
+      "height": 1024,
+      "path": "/registrar/enrollments/",
+      "heading": "Enrollments",
+      "overflow": false
+    },
+    {
+      "screen": "enrollment-create",
+      "width": 768,
+      "height": 1024,
+      "path": "/registrar/enrollments/new/",
+      "heading": "Create enrollment",
+      "overflow": false
+    },
+    {
+      "screen": "grade-register",
+      "width": 768,
+      "height": 1024,
+      "path": "/registrar/grades/",
+      "heading": "Grade register",
+      "overflow": false
+    },
+    {
+      "screen": "import-upload",
+      "width": 768,
+      "height": 1024,
+      "path": "/registrar/enrollments/import/",
+      "heading": "Import enrollment CSV",
+      "overflow": false
+    },
+    {
+      "screen": "student-record-edit",
+      "width": 768,
+      "height": 1024,
+      "path": "/registrar/students/{record}/edit/",
+      "heading": "Edit student record",
+      "overflow": false
+    },
+    {
+      "screen": "registrar-transcript",
+      "width": 768,
+      "height": 1024,
+      "path": "/registrar/students/{record}/transcript/",
+      "heading": "Transcript summary",
+      "overflow": false
+    },
+    {
+      "screen": "import-preview",
+      "width": 768,
+      "height": 1024,
+      "path": "/registrar/enrollments/import/{record}/",
+      "heading": "Preview enrollments",
+      "overflow": false
+    },
+    {
+      "screen": "auditor-overview",
+      "width": 768,
+      "height": 1024,
+      "path": "/",
+      "heading": "Your workspace",
+      "overflow": false
+    },
+    {
+      "screen": "audit-history",
+      "width": 768,
+      "height": 1024,
+      "path": "/auditor/logs/",
+      "heading": "Audit history",
+      "overflow": false
+    },
+    {
+      "screen": "audit-policy",
+      "width": 768,
+      "height": 1024,
+      "path": "/auditor/policy/",
+      "heading": "Access-control configuration",
+      "overflow": false
+    },
+    {
+      "screen": "security-activity",
+      "width": 768,
+      "height": 1024,
+      "path": "/auditor/activity/",
+      "heading": "Security activity",
+      "overflow": false
+    },
+    {
+      "screen": "audit-detail",
+      "width": 768,
+      "height": 1024,
+      "path": "/auditor/logs/{record}/",
+      "heading": "Login succeeded",
+      "overflow": false
+    },
+    {
+      "screen": "admin-overview",
+      "width": 768,
+      "height": 1024,
+      "path": "/",
+      "heading": "Your workspace",
+      "overflow": false
+    },
+    {
+      "screen": "accounts",
+      "width": 768,
+      "height": 1024,
+      "path": "/accounts/users/",
+      "heading": "Accounts and roles",
+      "overflow": false
+    },
+    {
+      "screen": "account-create",
+      "width": 768,
+      "height": 1024,
+      "path": "/accounts/users/new/",
+      "heading": "Create account",
+      "overflow": false
+    },
+    {
+      "screen": "select-role",
+      "width": 768,
+      "height": 1024,
+      "path": "/roles/select/",
+      "heading": "Choose an active role",
+      "overflow": false
+    },
+    {
+      "screen": "manage-roles",
+      "width": 768,
+      "height": 1024,
+      "path": "/accounts/users/{record}/roles/",
+      "heading": "Manage account roles",
+      "overflow": false
+    },
+    {
+      "screen": "disable-account",
+      "width": 768,
+      "height": 1024,
+      "path": "/accounts/users/{record}/disable/",
+      "heading": "Disable account",
+      "overflow": false
+    },
+    {
+      "screen": "signin",
+      "width": 390,
+      "height": 844,
+      "path": "/login/",
+      "heading": "University\nRecords",
+      "overflow": false
+    },
+    {
+      "screen": "signin-error",
+      "width": 390,
+      "height": 844,
+      "path": "/login/",
+      "heading": "University\nRecords",
+      "overflow": false
+    },
+    {
+      "screen": "not-found",
+      "width": 390,
+      "height": 844,
+      "path": "/missing-synthetic-route/",
+      "heading": "Page or record unavailable",
+      "overflow": false
+    },
+    {
+      "screen": "student-overview",
+      "width": 390,
+      "height": 844,
+      "path": "/",
+      "heading": "Your workspace",
+      "overflow": false
+    },
+    {
+      "screen": "student-profile",
+      "width": 390,
+      "height": 844,
+      "path": "/student/profile/",
+      "heading": "My profile",
+      "overflow": false
+    },
+    {
+      "screen": "student-enrollments",
+      "width": 390,
+      "height": 844,
+      "path": "/student/enrollments/",
+      "heading": "My enrollments and grades",
+      "overflow": false
+    },
+    {
+      "screen": "transcript",
+      "width": 390,
+      "height": 844,
+      "path": "/student/transcript/",
+      "heading": "Transcript summary",
+      "overflow": false
+    },
+    {
+      "screen": "password",
+      "width": 390,
+      "height": 844,
+      "path": "/account/password/",
+      "heading": "Change password",
+      "overflow": false
+    },
+    {
+      "screen": "sessions",
+      "width": 390,
+      "height": 844,
+      "path": "/account/sessions/",
+      "heading": "Sessions",
+      "overflow": false
+    },
+    {
+      "screen": "security",
+      "width": 390,
+      "height": 844,
+      "path": "/account/security/",
+      "heading": "Account security",
+      "overflow": false
+    },
+    {
+      "screen": "step-up",
+      "width": 390,
+      "height": 844,
+      "path": "/account/security/verify/",
+      "heading": "Verify your identity",
+      "overflow": false
+    },
+    {
+      "screen": "student-contact",
+      "width": 390,
+      "height": 844,
+      "path": "/student/profile/{record}/contact/",
+      "heading": "Update contact information",
+      "overflow": false
+    },
+    {
+      "screen": "forbidden",
+      "width": 390,
+      "height": 844,
+      "path": "/auditor/logs/",
+      "heading": "Access denied",
+      "overflow": false
+    },
+    {
+      "screen": "lecturer-overview",
+      "width": 390,
+      "height": 844,
+      "path": "/",
+      "heading": "Your workspace",
+      "overflow": false
+    },
+    {
+      "screen": "assigned-courses",
+      "width": 390,
+      "height": 844,
+      "path": "/lecturer/courses/",
+      "heading": "Assigned courses",
+      "overflow": false
+    },
+    {
+      "screen": "roster",
+      "width": 390,
+      "height": 844,
+      "path": "/lecturer/courses/{record}/roster/",
+      "heading": "IS101 \u00b7 Information Security",
+      "overflow": false
+    },
+    {
+      "screen": "grade-edit",
+      "width": 390,
+      "height": 844,
+      "path": "/grades/{record}/edit/",
+      "heading": "Edit grade",
+      "overflow": false
+    },
+    {
+      "screen": "grade-history",
+      "width": 390,
+      "height": 844,
+      "path": "/grades/{record}/history/",
+      "heading": "Grade history \u00b7 IS101",
+      "overflow": false
+    },
+    {
+      "screen": "no-matching-courses",
+      "width": 390,
+      "height": 844,
+      "path": "/lecturer/courses/",
+      "heading": "Assigned courses",
+      "overflow": false
+    },
+    {
+      "screen": "registrar-overview",
+      "width": 390,
+      "height": 844,
+      "path": "/",
+      "heading": "Your workspace",
+      "overflow": false
+    },
+    {
+      "screen": "student-records",
+      "width": 390,
+      "height": 844,
+      "path": "/registrar/students/",
+      "heading": "Student records",
+      "overflow": false
+    },
+    {
+      "screen": "student-create",
+      "width": 390,
+      "height": 844,
+      "path": "/registrar/students/new/",
+      "heading": "Create student record",
+      "overflow": false
+    },
+    {
+      "screen": "registrar-enrollments",
+      "width": 390,
+      "height": 844,
+      "path": "/registrar/enrollments/",
+      "heading": "Enrollments",
+      "overflow": false
+    },
+    {
+      "screen": "enrollment-create",
+      "width": 390,
+      "height": 844,
+      "path": "/registrar/enrollments/new/",
+      "heading": "Create enrollment",
+      "overflow": false
+    },
+    {
+      "screen": "grade-register",
+      "width": 390,
+      "height": 844,
+      "path": "/registrar/grades/",
+      "heading": "Grade register",
+      "overflow": false
+    },
+    {
+      "screen": "import-upload",
+      "width": 390,
+      "height": 844,
+      "path": "/registrar/enrollments/import/",
+      "heading": "Import enrollment CSV",
+      "overflow": false
+    },
+    {
+      "screen": "student-record-edit",
+      "width": 390,
+      "height": 844,
+      "path": "/registrar/students/{record}/edit/",
+      "heading": "Edit student record",
+      "overflow": false
+    },
+    {
+      "screen": "registrar-transcript",
+      "width": 390,
+      "height": 844,
+      "path": "/registrar/students/{record}/transcript/",
+      "heading": "Transcript summary",
+      "overflow": false
+    },
+    {
+      "screen": "import-preview",
+      "width": 390,
+      "height": 844,
+      "path": "/registrar/enrollments/import/{record}/",
+      "heading": "Preview enrollments",
+      "overflow": false
+    },
+    {
+      "screen": "auditor-overview",
+      "width": 390,
+      "height": 844,
+      "path": "/",
+      "heading": "Your workspace",
+      "overflow": false
+    },
+    {
+      "screen": "audit-history",
+      "width": 390,
+      "height": 844,
+      "path": "/auditor/logs/",
+      "heading": "Audit history",
+      "overflow": false
+    },
+    {
+      "screen": "audit-policy",
+      "width": 390,
+      "height": 844,
+      "path": "/auditor/policy/",
+      "heading": "Access-control configuration",
+      "overflow": false
+    },
+    {
+      "screen": "security-activity",
+      "width": 390,
+      "height": 844,
+      "path": "/auditor/activity/",
+      "heading": "Security activity",
+      "overflow": false
+    },
+    {
+      "screen": "audit-detail",
+      "width": 390,
+      "height": 844,
+      "path": "/auditor/logs/{record}/",
+      "heading": "Login succeeded",
+      "overflow": false
+    },
+    {
+      "screen": "admin-overview",
+      "width": 390,
+      "height": 844,
+      "path": "/",
+      "heading": "Your workspace",
+      "overflow": false
+    },
+    {
+      "screen": "accounts",
+      "width": 390,
+      "height": 844,
+      "path": "/accounts/users/",
+      "heading": "Accounts and roles",
+      "overflow": false
+    },
+    {
+      "screen": "account-create",
+      "width": 390,
+      "height": 844,
+      "path": "/accounts/users/new/",
+      "heading": "Create account",
+      "overflow": false
+    },
+    {
+      "screen": "select-role",
+      "width": 390,
+      "height": 844,
+      "path": "/roles/select/",
+      "heading": "Choose an active role",
+      "overflow": false
+    },
+    {
+      "screen": "manage-roles",
+      "width": 390,
+      "height": 844,
+      "path": "/accounts/users/{record}/roles/",
+      "heading": "Manage account roles",
+      "overflow": false
+    },
+    {
+      "screen": "disable-account",
+      "width": 390,
+      "height": 844,
+      "path": "/accounts/users/{record}/disable/",
+      "heading": "Disable account",
+      "overflow": false
+    }
+  ],
+  "page_errors": 0,
+  "external_origins": 0
+}

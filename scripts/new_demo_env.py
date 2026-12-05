@@ -1,5 +1,7 @@
 """Create environment settings for an isolated local demo."""
 import argparse
+import base64
+import json
 import os
 from pathlib import Path
 import secrets
@@ -52,6 +54,10 @@ def main():
                   opener=lambda path, flags: os.open(path, flags, 0o600)) as env_file:
             for name in ("URS_SECRET_KEY", "URS_OWNER_PASSWORD", "URS_APP_PASSWORD", "URS_DEMO_PASSWORD"):
                 env_file.write(f"{name}={secrets.token_urlsafe(48 if options.staging else 36)}\n")
+            key_id = "local-v1"
+            key = base64.urlsafe_b64encode(secrets.token_bytes(32)).decode("ascii")
+            env_file.write(f"URS_MFA_ACTIVE_KEY={key_id}\n")
+            env_file.write(f"URS_MFA_KEYS={json.dumps({key_id: key}, separators=(',', ':'))}\n")
             if options.staging:
                 env_file.write(f"URS_BOOTSTRAP_USER=stage_operator\n"
                                f"URS_BOOTSTRAP_PASSWORD={secrets.token_urlsafe(48)}\n"

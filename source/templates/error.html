@@ -1,10 +1,15 @@
 {% extends "base.html" %}
 {% block title %}{{ title }}{% endblock %}
 {% block main %}
-<section class="error-panel">
+<section class="error-panel panel">
   <span class="eyebrow">HTTP {{ status }}</span>
   <h1>{{ title }}</h1>
   <p class="muted">{{ detail }}</p>
+  {% if request_reference %}<p class="request-reference">Request ID <code>{{ request_reference }}</code></p>{% endif %}
+  {% if recovery_url %}
+  <a class="button" href="{{ recovery_url }}">Open current grade</a>
+  {% else %}
   <a class="button" href="{% url 'dashboard' %}">Back to workspace</a>
+  {% endif %}
 </section>
 {% endblock %}

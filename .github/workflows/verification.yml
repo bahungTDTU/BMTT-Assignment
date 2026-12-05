@@ -2,7 +2,7 @@ name: URS verification
 
 on:
   push:
-    branches: [main]
+    branches: [main, upgrade/urs-enterprise]
   pull_request:
     branches: [main]
 
@@ -31,14 +31,21 @@ jobs:
           set -o pipefail
           python3 scripts/new_demo_env.py .local/ci-stage.env --staging --tls-dir .local/ci-stage-tls --port 8443
           docker compose -f compose.staging.yaml --env-file .local/ci-stage.env -p urs-stage-ci config -q
-          docker compose -f compose.staging.yaml --env-file .local/ci-stage.env -p urs-stage-ci up -d --build --wait proxy
+          docker compose -f compose.staging.yaml --env-file .local/ci-stage.env -p urs-stage-ci build
+          docker compose -f compose.staging.yaml --env-file .local/ci-stage.env -p urs-stage-ci run --rm -T setup python source/manage.py setup_urs --demo
+          docker compose -f compose.staging.yaml --env-file .local/ci-stage.env -p urs-stage-ci up -d --wait proxy
+          db_container=$(docker compose -f compose.staging.yaml --env-file .local/ci-stage.env -p urs-stage-ci ps -q db)
+          db_image=$(docker inspect --format '{{.Image}}' "$db_container")
+          test "$(docker image inspect --format '{{len .RootFS.Layers}}' "$db_image")" = 1
+          docker exec "$db_container" sh -ec 'test "$(id -u)" -ne 0 && test ! -e /usr/local/bin/gosu'
           docker compose -f compose.staging.yaml --env-file .local/ci-stage.env -p urs-stage-ci exec -T web python source/manage.py check --deploy 2>&1 | tee .local/staging-deploy.txt
           # Loopback has neither delegated subdomains nor an eligible public HSTS preload domain.
           if grep -E '\([a-zA-Z0-9_]+\.W[0-9]+\)' .local/staging-deploy.txt | grep -Ev '\(security\.W(005|021)\)'; then
             exit 1
           fi
           docker compose -f compose.staging.yaml --env-file .local/ci-stage.env -p urs-stage-ci exec -T web python source/manage.py makemigrations --check --dry-run
-          python3 scripts/check_staging_https.py 8443 .local/ci-stage-tls/loopback.crt
+          python3 scripts/check_runtime_health.py 8443 --certificate .local/ci-stage-tls/loopback.crt
+          python3 scripts/check_staging_https.py 8443 .local/ci-stage-tls/loopback.crt --credential-file .local/ci-stage.env
       - name: Restore a genuine archive into an empty database
         run: |
           python3 scripts/new_demo_env.py .local/ci-restore.env --staging --tls-dir .local/ci-restore-tls --port 8444
@@ -49,7 +56,8 @@ jobs:
           python3 scripts/local_recovery.py --project urs-stage-ci-restore --env-file .local/ci-restore.env snapshot > .local/staging-after.txt
           diff -u .local/staging-before.txt .local/staging-after.txt
           docker compose -f compose.staging.yaml --env-file .local/ci-restore.env -p urs-stage-ci-restore up -d --build --wait proxy
-          python3 scripts/check_staging_https.py 8444 .local/ci-restore-tls/loopback.crt
+          python3 scripts/check_runtime_health.py 8444 --certificate .local/ci-restore-tls/loopback.crt
+          python3 scripts/check_staging_https.py 8444 .local/ci-restore-tls/loopback.crt --credential-file .local/ci-stage.env
       - name: Stop the ephemeral staging stack
         if: always()
         run: |
@@ -68,10 +76,14 @@ jobs:
           persist-credentials: false
       - name: Generate configuration for the ephemeral stack
         run: python3 scripts/new_demo_env.py
+      - name: Start and verify the two-container demo
+        run: |
+          python3 scripts/run_demo.py start --project urs-ci
+          diff -u <(printf '%s\n' db web) <(docker compose -p urs-ci ps --all --services | sort)
       - name: Run security and integration tests
         run: docker compose -p urs-ci --profile test run --build --rm tests
       - name: Run all-role browser acceptance flow
-        run: docker compose -p urs-ci --profile test run --build --rm smoke
+        run: docker compose -p urs-ci --profile test run --build --rm --no-deps smoke
       - name: Stop the ephemeral stack
         if: always()
         run: docker compose -p urs-ci --profile test down --volumes

@@ -1,0 +1,8 @@
+# E2 local operations and workload verification
+
+Date 2026-12-05. `upgrade/urs-enterprise` with local work through E2, entry HEAD `51253ae`. No migration or table-grant changes in E2.
+
+- PostgreSQL demo and test images now use the reviewed upstream digest. Browser dependencies are installed before copying changing application sources. The rebuilt browser test target passed all six focused database and operational checks. Fresh demo startup showed exactly `db` and `web`, both healthy.
+- Measured the U6 fixture again through loopback HTTPS in `urs-stage-v3-e2`. All 392 requests were correlated, with zero unexpected statuses or HTTP 5xx. Eight grade saves matched eight audit events and the two grade rows reached revision five. Warm server p95 was 35.62 ms and warm client p95 was 149.57 ms at 84.57 warmed reads/s. [Method and comparison](../../../docs/upgrade/v3/performance-comparison.md)
+- Staging log drivers were inspected directly. All three services had `json-file`, `max-size=10m` and `max-file=3`. `check_runtime_health.py` returned 0 while healthy, 1 while the application lived with PostgreSQL stopped, then 0 after database restart. An unreachable loopback listener returned 2. The legacy snapshot option matched the original 13 tables from the full 15-table snapshot.
+- Docker Scout emitted SPDX 2.3 SBOMs for the three rebuilt staging images. [Receipts](sbom-receipts.json) record actual image IDs and SHA-256 values. The raw SBOMs remain in ignored `.local` files. The CI workflow uses the new health probe for fresh and restored staging. Hosted CI for these local changes was not run.

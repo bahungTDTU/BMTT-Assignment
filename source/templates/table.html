@@ -2,18 +2,31 @@
 {% block title %}{{ title }}{% endblock %}
 {% block main %}
 <a class="back" href="{% url 'dashboard' %}">← Workspace</a>
+{% if return_link %}<a class="context-back" href="{{ return_link.1 }}">← {{ return_link.0 }}</a>{% endif %}
 <div class="page-head">
-  <h1>{{ title }}</h1>
-  {% if action %}<a class="button" href="{{ action.1 }}">{{ action.0 }}</a>{% endif %}
+  <div><h1>{{ title }}</h1>{% if description %}<p class="page-description">{{ description }}</p>{% endif %}</div>
+  {% if action or secondary %}<div class="page-actions">
+{% if secondary %}<a class="button secondary" href="{{ secondary.1 }}">{{ secondary.0 }}</a>{% endif %}
+    {% if action %}<a class="button" href="{{ action.1 }}">{{ action.0 }}</a>{% endif %}
+  </div>{% endif %}
 </div>
+{% if summary %}
+<dl class="workspace-metrics roster-metrics" aria-label="Offering totals">
+  {% for label, value in summary %}
+  <div class="panel metric"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+  {% endfor %}
+</dl>
+{% endif %}
 {% if filters %}<form method="get" class="filters panel" aria-label="Filter results">
-  {{ filters.as_div }}<button class="button">Apply filters</button>
+  {% include "form_errors.html" with form=filters %}
+  {% if filter_template %}{% include filter_template with form=filters %}{% else %}{{ filters.as_div }}{% endif %}
+  <button class="button">Apply filters</button>
   {% if filter_query %}<a class="filter-reset" href="{{ request.path }}">Clear filters</a>{% endif %}
 </form>{% endif %}
-{% if page.paginator.count %}
 <p class="result-count">{{ page.paginator.count }} record{{ page.paginator.count|pluralize }}</p>
-{% endif %}
-<div class="table-wrap" role="region" aria-label="{{ title }}" tabindex="0">
+{% if rows %}
+{% if wide_rows %}<p class="table-scroll-hint">Scroll within the table to see all columns.</p>{% endif %}
+<div class="table-wrap{% if wide_rows %} table-wide{% endif %}" role="region" aria-label="{{ title }}" tabindex="0">
 <table aria-label="{{ title }}">
   <thead><tr>{% for header in headers %}<th scope="col">{{ header }}</th>{% endfor %}{% if has_actions %}<th scope="col">Actions</th>{% endif %}</tr></thead>
   <tbody>
@@ -21,11 +34,19 @@
     <tr>{% for cell in cells %}<td>{{ cell }}</td>{% endfor %}
       {% if has_actions %}<td class="row-actions">{% for label, url in actions %}<a href="{{ url }}">{{ label }}</a>{% empty %}—{% endfor %}</td>{% endif %}
     </tr>
-  {% empty %}
-    <tr><td colspan="{{ headers|length }}" class="muted">{% if filter_query %}No matching records.{% else %}No records to display.{% endif %}</td></tr>
   {% endfor %}
   </tbody>
 </table>
 </div>
+{% else %}
+<section class="empty-state" aria-label="Results">
+  {% if filter_query %}
+  <h2>No matching records.</h2>
+  <p>Change or clear the filters to see other records.</p>
+  {% else %}
+  <h2>No records to display.</h2>
+  {% endif %}
+</section>
+{% endif %}
 {% include "pagination.html" %}
 {% endblock %}

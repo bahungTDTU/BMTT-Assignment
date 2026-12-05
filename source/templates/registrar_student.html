@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Student record{% endblock %}
+{% block main %}
+<a class="context-back" href="{% url 'students' %}">← Student records</a>
+<div class="page-head">
+  <div><h1>{{ student.full_name }}</h1><p class="page-description">{{ student.code }} · {{ student.program }}</p></div>
+  <div class="page-actions">
+    <a class="button secondary" href="{% url 'registrar_transcript' student.pk %}">Open transcript</a>
+    <a class="button" href="{% url 'edit_student' student.pk %}">Edit record</a>
+  </div>
+</div>
+<section class="panel detail-card" aria-labelledby="registrar-contact">
+  <h2 id="registrar-contact">Contact information</h2>
+  <dl class="definition-list">
+    <dt>Email</dt><dd>{{ student.email|default:"Not provided" }}</dd>
+    <dt>Phone</dt><dd>{{ student.phone|default:"Not provided" }}</dd>
+    <dt>Address</dt><dd>{{ student.address|default:"Not provided" }}</dd>
+  </dl>
+</section>
+<section class="content-section" aria-labelledby="registrar-academics">
+  <h2 id="registrar-academics">Enrollment and grades</h2>
+  <p class="muted">Grades are read-only in this workspace.</p>
+  {% if page.object_list %}
+  <div class="table-wrap" role="region" aria-label="Student enrollments" tabindex="0">
+    <table aria-label="Student enrollments">
+      <thead><tr><th scope="col">Offering</th><th scope="col">Status</th><th scope="col">Grade / 10</th><th scope="col">Action</th></tr></thead>
+      <tbody>
+        {% for enrollment in page.object_list %}
+        <tr>
+          <td>{{ enrollment.course }}{% if enrollment.course.term %}<br><small>{{ enrollment.course.term.label }}</small>{% endif %}</td>
+          <td><span class="status-label {% if enrollment.status == 'ACTIVE' %}status-active{% else %}status-warning{% endif %}">{{ enrollment.get_status_display }}</span></td>
+          <td>{% if enrollment.grade %}{{ enrollment.grade.score }}{% else %}Not recorded{% endif %}</td>
+          <td class="row-actions"><a href="{% url 'edit_enrollment' enrollment.pk %}">Change status</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "pagination.html" %}
+  {% else %}
+  <div class="empty-state"><p>No enrollments for this student.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

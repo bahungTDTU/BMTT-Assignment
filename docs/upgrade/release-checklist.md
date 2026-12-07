@@ -54,7 +54,7 @@ The assignment requires the official root name `ClassID_GroupID_StudentID`. The 
 | `README.md` and runnable source | Setup, demo, test and secure local staging instructions, packaged source and Compose files | Technical material prepared |
 | `report.pdf` | A4 report and editable sources | Official group identity pending |
 | `database/schema.sql` and `database/seed-data.sql` | Reference schema, synthetic seed, migrations and privileges | Technical material prepared |
-| `tests/` and `evidence/` | Original and enterprise tests, redacted evidence and local verification | T18 and T19 exact scenarios remain partial |
+| `tests/` and `evidence/` | Original and enterprise tests, redacted evidence and local verification | T18 and T19 literal scenarios verified by T54–T57 ([final evidence](../../evidence/final/2026-12-05/verification.md)) |
 | `contribution/member-a.pdf`, `member-b.pdf`, `member-c.pdf` | Editable statement template and assignment roles | Three genuine statements pending |
 | `demo-video-link.txt` | Pending link and [recording outline](../demo-script.md) | Actual recording and link-access verification pending |
 
@@ -68,3 +68,7 @@ The assignment requires the official root name `ClassID_GroupID_StudentID`. The 
 - [ ] Assemble and inspect the officially named package once the genuine documents are supplied.
 
 The review builder excludes generated environment files, keys, database archives, caches, Git metadata and private workspace status. Rebuild the neutral archive with `python scripts/build_submission_review.py --archive-root URS_V3_REVIEW --output output/URS_V3_REVIEW.zip`.
+
+## Final assignment closure · 2026-12-05
+
+G02 and V3-02 are **VERIFIED** for assignment coverage. T54–T55 passed for literal T18 and T56–T57 passed for literal T19. This satisfies the earlier T18/T19 coverage checklist item. Official identifiers, genuine contribution PDFs and an accessible video remain pending. The final Compose/Chromium suite recorded 158 collected, 158 passed, 0 failed, 0 skipped. [Final verification](../../evidence/final/2026-12-05/verification.md)

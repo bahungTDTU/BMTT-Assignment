@@ -3,9 +3,15 @@
 
 Information Security Group Assignment | Faculty of Information Technology | Academic year 2026-2027
 
-Group submission identifiers and the names of Students A, B and C await team confirmation. Report and local review date: 5 December 2026.
+Report and local review date: 5 December 2026.
 
-## System overview
+## Title/group information
+
+[[group-info]]
+
+---
+
+# System overview
 
 URS records university accounts, student profiles, courses, enrollments, marks and security audit events. Students see their own records. Lecturers manage marks for their assigned classes. Registrars maintain profiles and enrollments and read marks. Security Auditors inspect event metadata and access policies. System Administrators maintain accounts and memberships.
 
@@ -26,7 +32,7 @@ Django renders role-scoped HTML. Local CSS and JavaScript handle layout, focus a
 
 ## Evidence status
 
-The V4 clean extraction passed 150/150 on Windows/Edge and Docker/Chromium, retaining all 134 V3 cases, the original 89-case baseline and T01-T53. T04 matches the assignment. The project owner accepted the defensive T18/T19 checks for progression and the literal scenarios remain partial. The official IDs, contributions and video await team input.
+The final Compose/Chromium run recorded 158 collected, 158 passed, 0 failed, 0 skipped. It includes T54–T57 for the literal T18 and T19 scenarios.
 
 ---
 
@@ -57,8 +63,8 @@ Assets include credentials, sessions, factor keys, role membership, academic rec
 | Account compromise | Access within the victim's role | Argon2id, quotas, bounded sessions, revocation and optional TOTP | T02-T05, T26, U8A |
 | Privilege escalation | Unauthorized record or role changes | Explicit permissions, one active role, account recheck and limited write fields | T08, T13-T17, T23-T27, T50 |
 | Direct object access | Exposure of a student's data or roster | Ownership and teaching predicates in lookups | T06-T11, T37, T51 |
-| Unsafe query construction | Database disclosure or changes | Django ORM, bound SQL and restricted grants | T18 defensive check, T22, T33, T51 |
-| Script injection in stored text | Browser execution and session exposure | Template escaping and restrictive content policy | T19 defensive check, browser checks |
+| Unsafe query construction | Database disclosure or changes | Django ORM, bound SQL and restricted grants | T18 via T54–T55, plus T22, T33 and T51 |
+| Script injection in stored text | Browser execution and session exposure | Template escaping and restrictive content policy | T19 via T56–T57 |
 | Unauthorized or stale grade edit | Loss of grading integrity | Assigned active enrollment, row lock, revision check and range constraint | T10-T11, T13, T21, T28, U3 race checks |
 | Audit tampering | Loss of evidence | Append-only runtime grants, read-only Auditor and signed checkpoints | T22, T36, U8B, R2 |
 | Credential or record leakage | Exposure through logs and responses | Typed metadata, generic errors, no-store and generated credentials | T30, T32, T34, U4 and U5 |
@@ -98,7 +104,7 @@ A session has one active role. Protected requests recheck membership, account an
 
 ---
 
-# Security implementation
+# Implementation
 
 ## Accounts and sessions
 
@@ -106,9 +112,11 @@ Django uses Argon2id as its primary password hasher. Incorrect, disabled and unk
 
 Password changes keep the current browser and invalidate other sessions. Account disabling invalidates existing sessions, including after re-enabling. Users can revoke one or all other sessions. A trusted owner can reset an enabled account's password and revoke all sessions. Enrolled accounts complete a pending TOTP or recovery challenge before session creation. Secrets use Fernet encryption, recovery verifiers use Argon2 and each recovery code is consumed once. Sensitive actions require recent verification bound to the active role.
 
-## Validation and database privileges
+## Input validation
 
 Forms allow explicit fields and validate range, precision and type. Django ORM and bound SQL handle database values. Template encoding keeps stored text inert. HTTP mutations require CSRF protection, and safe error pages omit internal details.
+
+## Database security
 
 | Identity or resource | Effective scope |
 |---|---|
@@ -127,25 +135,24 @@ The log includes sign-in success/failure and logout, account creation and disabl
 
 # Test plan and results
 
-[[results]]
-
-Docker/Chromium also passed 150/150 with zero skips. Both runs used disposable PostgreSQL and freshly extracted source. Integration tests verify scope, CSRF, MFA, CSV, transaction and checkpoint behavior. Five-role browser workflows passed on the demo and restored HTTPS.
+The final Compose/Chromium suite ran against disposable PostgreSQL and recorded 158 collected, 158 passed, 0 failed, 0 skipped. Integration tests verify scope, CSRF, MFA, CSV, transactions and checkpoint behavior. The final demo passed the five-role browser smoke.
 
 | Assignment case range | Verified behavior and scope |
 |---|---|
 | T01-T05 | Valid, incorrect and disabled logins, logout and password storage. The R1 T04 check verifies session-row deletion and rejections when the former session is presented. |
 | T06-T13 | Student self-access and denial; Lecturer assigned roster and grade changes; denied writes preserve grades; Registrar enrollment and grade-write denial. |
 | T14-T17 | Auditor read-only scope, Administrator role assignment and Administrator grade-access denial. |
-| T18-T19 | Defensive variants verify PostgreSQL parameter binding and inert text encoded in the profile and edit forms. |
+| T18 | T54 rejected literal SQL injection inputs at login without a session or database error. T55 returned no matches in role-scoped searches. |
+| T19 | T56 verified literal rendering and no script execution in Chromium. T57 verified HTML encoding. |
 | T20 | A denied privileged operation appears in the security log with a controlled reason. |
 
 ## Scope of mandatory scenarios
 
-T04 confirms an already invalidated synthetic session cannot read or write the profile. A new login succeeds and the prior session remains invalid. The project owner accepted the defensive checks for T18 and T19 to continue engineering. The literal assignment scenarios remain unverified.
+T04 confirms an already invalidated synthetic session cannot read or write the profile. A new login succeeds and the prior session remains invalid. T18 and T19 are verified by the executed literal cases T54–T57.
 
-T21-T53 are 33 original additional cases covering grade and field validation, safe filters, database constraints and audit isolation, account lifecycle and rollback. The category table in docs/traceability.md maps the five authentication, ten authorization, three injection or validation and two audit-log minimums separately from the partial scenarios.
+Additional cases cover grade and field validation, safe filters, database constraints and audit isolation, account lifecycle and rollback. The traceability category table (docs/traceability.md) maps the assignment minimums for authentication, authorization, injection or input validation, and audit logging.
 
-The test plan specifies role, setup, action, expected and actual behavior. The evidence index maps case IDs to source, the V4 JUnit and scoped browser results. Historical masked hash evidence and audit entries are retained.
+The test plan specifies setup, role, action and expected behavior. The results sheet records outcomes, and the evidence index links the final JUnit, console and browser artifacts in evidence/final/2026-12-05/
 
 ---
 
@@ -172,7 +179,7 @@ During a controlled PostgreSQL stop, staging returned HTTP 200 for liveness and 
 
 ---
 
-# Remaining risks and conclusion
+# Remaining risks
 
 Ratings estimate likelihood and impact for institutional deployment. Verification used synthetic data on a local environment.
 
@@ -184,11 +191,13 @@ Ratings estimate likelihood and impact for institutional deployment. Verificatio
 | Login quotas can aggregate proxy traffic | Medium / Medium / Medium | Review gateway quotas and monitoring. Local quotas implemented. |
 | Public TLS and operational ownership are open | Medium / High / High | Provision an approved domain and operational ownership. Loopback TLS verified. |
 
-## Conclusion and individual contributions
+## Conclusion
 
-The local review demonstrates redesigned university workspaces, scoped authorization, MFA and session control, bounded CSV exchange, signed audit checks and recovery. Literal T18/T19, official identifiers, contribution PDFs and the video remain pending. Institutional operation and screen-reader or physical-device assessment require separate verification.
+The local review demonstrates redesigned university workspaces, scoped authorization, MFA and session control, bounded CSV exchange, signed audit checks and recovery. The final tests verify literal SQL injection and stored-script scenarios T18 and T19. Institutional operation and screen-reader or physical-device assessment require separate verification.
 
-The assignment allocates A to threat modeling and policy, B to implementation and C to database, audit and testing. Actual tasks, hours, decisions, commits and peer contributions await the three members' confirmation.
+## Individual contribution summary
+
+[[contribution-summary]]
 
 ## References
 

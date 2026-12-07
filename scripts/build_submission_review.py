@@ -14,27 +14,47 @@ ROOT_FILES = (
 )
 DIRECTORIES = (".github/workflows", "contribution", "database", "docs", "evidence",
                "ops", "scripts", "source", "tests")
-IGNORED_NAMES = {".git", ".local", ".venv", ".pytest_cache", "__pycache__", "node_modules", "collected-static"}
-PRIVATE_SUFFIXES = {".bak", ".dump", ".har", ".key", ".log", ".p12", ".pem", ".pfx",
-                    ".pyc", ".pyo", ".sqlite", ".sqlite3", ".zip"}
+IGNORED_NAMES = {".cache", ".git", ".local", ".mypy_cache", ".pytest_cache", ".ruff_cache",
+                 ".venv", "__pycache__", "node_modules", "collected-static"}
+PRIVATE_SUFFIXES = {".bak", ".backup", ".dump", ".har", ".key", ".log", ".p12", ".pem", ".pfx",
+                    ".pgdump", ".pyc", ".pyo", ".sqlite", ".sqlite3", ".zip"}
 
 
-def contents():
-    files = [ROOT / name for name in ROOT_FILES]
-    for directory in DIRECTORIES:
-        files.extend(item for item in (ROOT / directory).rglob("*") if item.is_file())
-    for file in sorted(set(files)):
-        relative = file.relative_to(ROOT)
-        if (IGNORED_NAMES.intersection(relative.parts) or file.suffix.lower() in PRIVATE_SUFFIXES
-                or file.name.startswith(".env") and file.name != ".env.example"):
-            continue
-        if file.is_symlink() or not file.resolve().is_relative_to(ROOT):
-            raise ValueError(f"Unsafe archive source: {relative.as_posix()}")
-        yield file, relative.as_posix()
+def is_private_file(path):
+    return (path.suffix.lower() in PRIVATE_SUFFIXES
+            or path.name.lower().startswith(".env") and path.name != ".env.example")
+
+
+def require_unlinked(root, path):
+    for part in (path, *path.parents):
+        if part == root:
+            break
+        if part.is_symlink() or part.is_junction():
+            raise ValueError(f"Unsafe archive source: {path.relative_to(root).as_posix()}")
+
+
+def contents(root=ROOT, directories=DIRECTORIES):
+    def collect(path):
+        if path.name.lower() in IGNORED_NAMES or is_private_file(path):
+            return
+        require_unlinked(root, path)
+        if path.is_dir():
+            for child in path.iterdir():
+                yield from collect(child)
+        elif path.is_file():
+            yield path, path.relative_to(root).as_posix()
+
+    files = []
+    for name in (*ROOT_FILES, *directories):
+        files.extend(collect(root / name))
+    yield from sorted(set(files))
 
 
 def build(archive, archive_root=ARCHIVE_ROOT):
     files = list(contents())
+    missing = set(ROOT_FILES) - {relative for _, relative in files}
+    if missing:
+        raise ValueError(f"Missing review files: {', '.join(sorted(missing))}")
     archive.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(archive, "x", compression=ZIP_DEFLATED, compresslevel=6) as package:
         for file, relative in files:

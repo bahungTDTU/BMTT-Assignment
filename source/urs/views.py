@@ -597,7 +597,8 @@ def enrollment_list(request):
 
 @protected(Action.ENROLLMENT_MANAGE, methods=("GET", "POST"), target="enrollment")
 def create_enrollment(request):
-    form = forms.EnrollmentCreateForm(request.POST if request.method == "POST" else None)
+    form = forms.EnrollmentCreateForm(request.POST if request.method == "POST" else None,
+                                      students=policy.students(request.user, request.active_role))
     if form.is_valid():
         try:
             with transaction.atomic():

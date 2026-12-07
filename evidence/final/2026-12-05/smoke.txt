@@ -1,0 +1,78 @@
+ Image urs-final-smoke Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 516B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 3.08kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 101B done
+#4 DONE 0.0s
+
+#5 [python-deps 1/4] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#5 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 147.28kB 0.0s done
+#6 DONE 0.0s
+
+#7 [python-deps 2/4] WORKDIR /app
+#7 CACHED
+
+#8 [tests 1/7] COPY tests/requirements.txt tests/requirements.txt
+#8 CACHED
+
+#9 [python-deps 3/4] COPY source/requirements.txt source/requirements.txt
+#9 CACHED
+
+#10 [tests 3/7] COPY source source
+#10 CACHED
+
+#11 [tests 6/7] COPY pytest.ini .
+#11 CACHED
+
+#12 [python-deps 4/4] RUN python -m pip install --no-cache-dir -r source/requirements.txt  && useradd --create-home --uid 10001 urs
+#12 CACHED
+
+#13 [tests 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends libatomic1  && python -m pip install --no-cache-dir -r tests/requirements.txt  && PLAYWRIGHT_BROWSERS_PATH=/opt/urs-browser python -m playwright install --with-deps chromium  && chmod -R a+rX /opt/urs-browser  && rm -rf /var/lib/apt/lists/*
+#13 CACHED
+
+#14 [tests 5/7] COPY tests tests
+#14 CACHED
+
+#15 [tests 4/7] COPY database database
+#15 CACHED
+
+#16 [tests 7/7] COPY scripts/smoke_demo.py scripts/smoke_demo.py
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:f3d9498dec8f91f1d6995b6b2a53e0580f4303a704f44a2de9645fe7b32c3895 0.0s done
+#17 exporting config sha256:be790e37262d16342c60627e5a7f5bbf4a2b0290cbae830ae888d37c6d25a28a done
+#17 exporting attestation manifest sha256:e03e05c13b91fcce2440eb4b948fcd11679bf3d429c73dbcc16ecb22a691c33b 0.0s done
+#17 exporting manifest list sha256:07f955e5f0e03a591804377cc8df21b796179a06f1bab02b35814d0dcd333109 done
+#17 naming to docker.io/library/urs-final-smoke:latest done
+#17 unpacking to docker.io/library/urs-final-smoke:latest 0.0s done
+#17 DONE 0.1s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image urs-final-smoke Built 
+ Container urs-final-smoke-run-0521a57d8f4f Creating 
+ Container urs-final-smoke-run-0521a57d8f4f Created 
+Administrator provisions a Student account and receives HTTP 403 on the grade register.
+Registrar provisions a profile and enrollment, Lecturer grades it, Registrar reads the grade.
+Student reads their grade, updates contact details and changes their password.
+A Student revokes a second browser session and continues in the current browser.
+Withdrawal retains the grade and displays the updated status on the private transcript.
+Disabling and re-enabling an account invalidates the old session and allows a fresh sign-in.
+Dual-role account switches between separate Lecturer and Administrator workspaces.
+Auditor filters by actor, reads correlated event detail and reviews the read-only policy.
+Mobile sign-in is visible at 375 px without horizontal overflow.

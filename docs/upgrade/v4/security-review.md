@@ -11,6 +11,6 @@ Scope is the synthetic local and HTTPS staging environment. The original assignm
 | Protected confirmations | Revocation, import discard/commit and account changes retain explicit POST and CSRF. Step-up resumes an authorized GET in the same role and the operator must still confirm the change. |
 | CSV and academic state | Bounded CSV, formula-shaped cell neutralization, preview ownership and atomic grade/enrollment checks remain. Preview discard removes only the current owner's live preview. |
 | Audit and recovery | Append-only runtime grants remain. The browser does not assert a signed checkpoint was verified. The trusted operator retains the independent receipt/key and explicit coverage. |
-| Academic variants | T04 matches the original scenario. Defensive T18/T19 cases remain preserved. Literal scenarios are recorded as partial. |
+| Academic variants | T04 matches the original scenario. Final assignment verification passed T54–T55 for literal T18 and T56–T57 for literal T19. [Final verification](../../../evidence/final/2026-12-05/verification.md) |
 
 The security and privacy limitations of optional TOTP, operator key custody, authorized CSV distribution and production deployment retain their existing [risk dispositions](../../security-review.md). Final image, dependency and recovery evidence is recorded in V4-09.

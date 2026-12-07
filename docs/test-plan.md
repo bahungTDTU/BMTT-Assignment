@@ -57,8 +57,14 @@ Run against a disposable PostgreSQL test database. S1/S2 are two students, L1 te
 | T51 | Two courses and corresponding grades | R1 and L1 | Filter grade register and roster, send oversized search value | Results remain inside role scope and oversized text yields HTTP 400 |
 | T52 | Runtime PostgreSQL connection | urs_app | Inspect quota and account epoch privileges | Runtime can write counters and epoch only within granted columns, cleanup remains trusted |
 | T53 | Seeded accounts with different roles | Trusted operator and L1/L2 | Provision course, assign L1, refuse Student and remove L1's assignment | The course is visible to the assigned lecturer only while the teaching assignment exists |
+| T54 | Synthetic accounts in PostgreSQL | Anonymous | Submit literal SQL injection strings in login fields | Generic HTTP 400, no session or database error, accounts and table intact, failures audited |
+| T55 | Distinct synthetic student and account records with assigned role scope | Registrar, Lecturer, Administrator | Search the student list, assigned roster and account list with literal SQL injection strings | HTTP 200 with no matching rows or out-of-scope disclosure |
+| T56 | Synthetic student and assigned course in Chromium | Student, Registrar, Lecturer | Store literal script and event-handler inputs in Student address and Registrar full name, then open the profile, student list, record and roster | Text renders literally, no script dialog or element created from the input, CSP header present |
+| T57 | Stored synthetic address and full name contain literal script or event-handler input | Student, Registrar, Lecturer | Inspect server HTML for the profile, student list, record and roster | HTML encodes the stored input |
 
-The T01–T53 table records the original tests. R1 adds the following checks in [test_v3_assignment.py](../tests/test_v3_assignment.py), with actual outcomes and scenario-match status in [R1 evidence](../evidence/enterprise/README.md#v3-r1). T22 and T33 use PostgreSQL privilege metadata to verify disallowed operations.
+T01–T53 record the original tests. T54 and T55 verify literal T18 coverage. T56 and T57 verify literal T19 coverage. All four passed in the final run. [Final verification](../evidence/final/2026-12-05/verification.md)
+
+R1 added the following checks in [test_v3_assignment.py](../tests/test_v3_assignment.py), with actual outcomes and scenario-match status in [R1 evidence](../evidence/enterprise/README.md#v3-r1). T22 and T33 use PostgreSQL privilege metadata to verify disallowed operations.
 
 | ID | Preconditions and actor | Action | Expected result |
 |---|---|---|---|
@@ -66,8 +72,8 @@ The T01–T53 table records the original tests. R1 adds the following checks in 
 | E3-ASG-18 | Anonymous client and real PostgreSQL ORM | Submit benign quoted text as a username, observe the query bindings transiently and then sign in as a valid Student. | Query receives bound data, response is a generic HTTP 400, no unauthorized session or account change occurs, and valid login works. |
 | E3-ASG-19 | Synthetic Student and Registrar in isolated browser contexts | Save a normal address and then inert markup-shaped address text through the contact form. Reopen the profile and inspect both edit forms. | Original text persists. Profile HTML and edit-form HTML contain encoded text, which creates no elements from the input. |
 
-The executed R1 checks cover the T04 scenario and strengthen defensive verification for T18 and T19. The literal injection-string and executable-content scenarios remain unverified.
+E3-ASG-04 verifies the mandatory T04 scenario.
 
 The separate Compose browser acceptance run uses a fresh synthetic account and all five role workspaces from account creation through withdrawal, credential rotation, disable/re-enable, active-role switching and audit inspection. It also checks the login screen at 375 pixels.
 
-The [U6 regression evidence](../evidence/enterprise/README.md#u6) covers the original suite, enterprise tests, selected accessibility and staging workload. The [assignment test comparison](traceability.md#mandatory-test-comparison) tracks exact and partial coverage for the original mandatory scenarios separately from pytest status.
+The [U6 regression evidence](../evidence/enterprise/README.md#u6) covers the original suite, enterprise tests, selected accessibility and staging workload. The [assignment test comparison](traceability.md#mandatory-test-comparison) maps the mandatory scenarios to the executed cases.

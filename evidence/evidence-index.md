@@ -1,6 +1,20 @@
 # Verification evidence
 
-This table preserves the original baseline artifacts. For the current local review, see [V4 verification evidence](enterprise/README.md#v4-00-to-v4-10), [the latest qualification](enterprise/2026-12-05-v4-09/verification.md) and the [assignment comparison](../docs/traceability.md).
+## Final assignment verification · 2026-12-05
+
+T18 and T19 are verified with literal inputs in the final Compose/Chromium run. [Final verification](final/2026-12-05/verification.md) · [Assignment traceability](../docs/traceability.md#mandatory-test-comparison)
+
+| Run or scenario | Recorded outcome | Evidence |
+|---|---|---|
+| Full suite, final run | 158 collected, 158 passed, 0 failed, 0 skipped | [Console](final/2026-12-05/compose-pytest.txt) · [JUnit](final/2026-12-05/junit.xml) |
+| Full suite, first run | 157 passed and 1 failed when T44 crossed the fixed login quota window | [Console](final/2026-12-05/compose-pytest-run1-T44-window-flake.txt) |
+| T18, T54–T55 | Passed. Login was rejected generically and role-scoped searches returned no matches. | [Final verification](final/2026-12-05/verification.md) · [JUnit](final/2026-12-05/junit.xml) |
+| T19, T56–T57 | Passed. Stored input rendered as text in Chromium and server HTML encoded it. | [Final verification](final/2026-12-05/verification.md) · [Screenshots](final/2026-12-05/screenshots/) |
+| Demo launch and five-role smoke | Database and web services were healthy and the browser smoke passed. | [Launch](final/2026-12-05/demo-start.txt) · [Smoke](final/2026-12-05/smoke.txt) |
+
+## Historical baseline artifacts
+
+See also the [V4 verification evidence](enterprise/README.md#v4-00-to-v4-10) and [V4 qualification](enterprise/2026-12-05-v4-09/verification.md).
 
 Validation used synthetic data. Native tests ran on Windows with Python 3.12.16, Django 5.2.20, PostgreSQL 16.14 and Microsoft Edge. The Docker Compose demo used PostgreSQL 16.16. The browser acceptance run used the normal web process with the `urs_app` identity. Pytest uses a separate PostgreSQL database and opens dedicated runtime connections for privilege checks.
 
@@ -21,4 +35,4 @@ Validation used synthetic data. Native tests ran on Windows with Python 3.12.16,
 
 A fresh isolated Compose project passed configuration validation and launched a healthy web service after the trusted migration job completed. The browser created a synthetic Student account, profile and enrollment, saved a lecturer grade, confirmed it as Registrar and Student, withdrew the enrollment and confirmed the retained grade. It exercised password rotation, disable/re-enable, active-role switching and read-only audit filters for the new records. The Linux browser image needed the explicit `libatomic1` dependency before Playwright could install.
 
-The [test plan](../docs/test-plan.md) defines the scope of T04, T18, T19, T22 and T33. Only the described variants were executed. No session token, credential or digest is included in the artifacts.
+The baseline artifacts cover the original variants in the [test plan](../docs/test-plan.md). No session token, credential or digest is included in the baseline artifacts.

@@ -26,6 +26,8 @@ REQUIRED_FILES = (
 REQUIRED_DIRECTORIES = ("source", "tests", "evidence", "docs", "scripts", "ops", "submission")
 FINAL_RUN = re.compile(r"^\|\s*Full suite \(final\)\s*\|[^|\n]*\|([^|\n]+)\|", re.MULTILINE)
 FAILED_COUNT = re.compile(r"\b(\d+)\s+failed\b", re.IGNORECASE)
+# Internal planning notes and agent briefs are not part of the graded submission.
+EXCLUDED_PREFIXES = ("docs/plan/",)
 
 
 def check_name(name):
@@ -149,7 +151,8 @@ def preflight(override):
     files = {}
 
     def collect_files():
-        files.update((name, path) for path, name in contents(ROOT, (*DIRECTORIES, "submission")))
+        files.update((name, path) for path, name in contents(ROOT, (*DIRECTORIES, "submission"))
+                     if not name.startswith(EXCLUDED_PREFIXES))
         return check_archive_files(files)
 
     record("Archive file safety", collect_files)

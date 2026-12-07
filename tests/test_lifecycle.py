@@ -22,8 +22,11 @@ def password_form(old, new):
     return {"old_password": old, "new_password1": new, "new_password2": new}
 
 
-def test_T44_login_identity_quota_gives_generic_429_and_audit(sample, settings):
+def test_T44_login_identity_quota_gives_generic_429_and_audit(sample, settings, monkeypatch):
     settings.URS_LOGIN_IDENTITY_LIMIT = 2
+    # Fixed clock: the quota window must not roll over mid-test.
+    now = datetime(2026, 12, 4, 10, 0, 15, tzinfo=UTC)
+    monkeypatch.setattr(login_throttle.timezone, "now", lambda: now)
     for username in [sample.s1.username, "unrecognized-account"]:
         client = Client()
         accepts = {"username": username, "password": "invalid-password"}

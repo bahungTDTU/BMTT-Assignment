@@ -111,3 +111,37 @@ Codex sandbox `workspace-write` có thể không gọi được Docker. Khi đó
 ## Final assignment closure · 2026-12-05
 
 The initial Task 4 status above is superseded. T54–T55 passed for literal T18 and T56–T57 passed for literal T19. The final Compose/Chromium suite recorded 158 collected, 158 passed, 0 failed, 0 skipped. [Final verification](../../evidence/final/2026-12-05/verification.md)
+
+---
+
+## 6. Cập nhật 07/12/2026 (sau khi merge PR #3)
+
+`origin/main` ở commit `ffbef44`, CI `compose` và `staging` pass. C1–C9 đã nằm trên `main`. Preflight `build_submission.py --preflight-only` cho kết quả:
+
+| Kiểm tra | Kết quả |
+|---|---|
+| An toàn file, đường dẫn bắt buộc, report, bằng chứng 158/158 | PASS |
+| `submission/team.json` | **FAIL**: chưa có |
+| `contribution/member-{a,b,c}.pdf` | **FAIL**: chưa có. Mỗi file `.md` còn 8 chỗ Pending |
+| `demo-video-link.txt` | **FAIL**: còn PENDING |
+| Git status | WARN: thư mục `presentation/` chưa được track |
+
+Lịch sử commit hiện có 2 người: `Bahung`/`bahungTDTU` (13 commit) và `Long-D176` (1 commit). Thành viên thứ ba chưa có commit nào.
+
+### Việc còn lại theo thứ tự
+
+| # | Việc | Ai | Lệnh hoặc đầu ra | Chặn việc nào |
+|---|---|---|---|---|
+| 1 | Chốt ai là A, B, C. Điền `submission/team.json` (ClassID, GroupID, tên, MSSV, MSSV người nộp, `git_authors`) | Cả nhóm | `copy submission\team.example.json submission\team.json` | 2, 3, 4, 7 |
+| 2 | Build lại report với thông tin nhóm | Bất kỳ | `.venv\Scripts\python scripts\build_report.py` rồi `--check` | 7 |
+| 3 | Mỗi người tự viết `contribution/member-x.md` và **tự commit bằng tài khoản GitHub của mình**. Đây cũng là cách thành viên thứ ba có commit (H2) | Từng người | `.venv\Scripts\python scripts\build_contributions.py` | 7 |
+| 4 | `presentation/`: thay PENDING trong `src/slides.json` và `src/build_deck.js`, build lại deck. Quyết định có commit và có đưa vào ZIP hay không (đề không yêu cầu, 1,6 MB) | Người làm slide | Xem `presentation/README.md` | 5 |
+| 5 | Quay video ≤ 8:00 theo `docs/demo-script.md` (7:30). Deck đầy đủ dài khoảng 9 phút, nên trong video chỉ dùng slide 1 và 12. Mỗi người tự nói phần đóng góp. Mở quyền xem rồi dán link | Cả nhóm | `demo-video-link.txt` | 7 |
+| 6 | Cả 3 người đọc lại report, threat model, ma trận phân quyền, kết quả test (có thể bị hỏi vấn đáp) | Cả nhóm | Không có | 7 |
+| 7 | Chạy preflight cho tới khi hết FAIL, đóng gói và nộp | Người nộp | `.venv\Scripts\python scripts\build_submission.py` | Không có |
+
+### Việc tùy chọn (đã làm 07/12/2026)
+
+- ✅ T44 cố định đồng hồ như T45, chỉ thêm `monkeypatch`, giữ nguyên ý nghĩa test. Docker: 158 passed.
+- ✅ `scripts/build_submission.py` loại `docs/plan/` khỏi ZIP. `presentation/` vốn không nằm trong danh sách thư mục đóng gói.
+- ✅ Đã xóa nhánh `codex/finalize-submission` (local và GitHub) sau khi xác nhận đã merge vào `main`.

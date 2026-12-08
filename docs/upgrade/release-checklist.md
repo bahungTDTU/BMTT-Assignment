@@ -55,7 +55,7 @@ The assignment requires the official root name `ClassID_GroupID_StudentID`. The 
 | `report.pdf` | A4 report and editable sources | Official group identity pending |
 | `database/schema.sql` and `database/seed-data.sql` | Reference schema, synthetic seed, migrations and privileges | Technical material prepared |
 | `tests/` and `evidence/` | Original and enterprise tests, redacted evidence and local verification | T18 and T19 literal scenarios verified by T54–T57 ([final evidence](../../evidence/final/2026-12-05/verification.md)) |
-| `contribution/member-a.pdf`, `member-b.pdf`, `member-c.pdf` | Editable statement template and assignment roles | Three genuine statements pending |
+| `contribution/member-a.pdf`, `member-b.pdf` (two-member group) | Editable statement template and assignment roles | Two genuine statements pending |
 | `demo-video-link.txt` | Pending link and [recording outline](../demo-script.md) | Actual recording and link-access verification pending |
 
 ## Steps before official submission

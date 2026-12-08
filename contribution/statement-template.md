@@ -1,12 +1,11 @@
 # Individual contribution statement
 
-Use a separate copy for each actual member. Submit the final statements as `member-a.pdf`, `member-b.pdf` and `member-c.pdf` after peer review.
+Use a separate copy for each actual member. Submit the final statements as `member-a.pdf` and `member-b.pdf` after peer review. The group has two members, so the assignment's Student C responsibilities are shared between A and B.
 
 | Member | Primary responsibility in the assignment |
 |---|---|
-| Student A | Threat modeling and access-control design |
-| Student B | Authentication, authorization and implementation |
-| Student C | Database security, testing and audit logging |
+| Student A | Threat modeling, access-control design and database security |
+| Student B | Authentication, authorization, implementation, testing and audit logging |
 
 ## Name, class ID, group ID, student ID and primary responsibility
 
@@ -26,4 +25,4 @@ List approximate hours per task and total.
 
 ## Other team members' contributions
 
-Describe the work you personally observed or reviewed for each other member and confirm what you reviewed in the complete submission.
+Describe the work you personally observed or reviewed for the other member and confirm what you reviewed in the complete submission.

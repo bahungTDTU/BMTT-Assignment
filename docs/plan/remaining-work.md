@@ -145,3 +145,34 @@ Lịch sử commit hiện có 2 người: `Bahung`/`bahungTDTU` (13 commit) và 
 - ✅ T44 cố định đồng hồ như T45, chỉ thêm `monkeypatch`, giữ nguyên ý nghĩa test. Docker: 158 passed.
 - ✅ `scripts/build_submission.py` loại `docs/plan/` khỏi ZIP. `presentation/` vốn không nằm trong danh sách thư mục đóng gói.
 - ✅ Đã xóa nhánh `codex/finalize-submission` (local và GitHub) sau khi xác nhận đã merge vào `main`.
+
+---
+
+## 7. Cập nhật 08/12/2026: nhóm chỉ có 2 thành viên
+
+Nhóm không có thành viên thứ ba. Đề phân 3 vai trò (A, B, C), nên phần của C phải chia cho A và B. Bộ công cụ hiện vẫn mặc định có 3 người:
+
+| Chỗ đang giả định 3 người | Cần sửa thành |
+|---|---|
+| `scripts/build_submission.py` (`MEMBERS` gồm a, b, c) | Lấy danh sách thành viên từ `team.json` |
+| `scripts/build_contributions.py` (`SLOTS = A, B, C`) | Như trên |
+| `submission/team.example.json` có slot C | Chỉ còn A và B, ghi rõ ai nhận phần việc nào của C |
+| `contribution/member-c.md`, `contribution/README.md`, `statement-template.md` | Xóa `member-c.md`, sửa hướng dẫn thành 2 người |
+| `docs/demo-script.md` có slot phát biểu của C | Mỗi người 30 giây, tổng thời gian vẫn ≤ 8:00 |
+| `presentation/src/slides.json`, `build_deck.js` có speaker C ở 3 slide và bảng demo | Chuyển cho A hoặc B |
+| `docs/upgrade/release-checklist.md` dòng 58 | Hai file PDF đóng góp |
+
+### Việc còn lại theo thứ tự
+
+| # | Việc | Ai | Ghi chú |
+|---|---|---|---|
+| 0 | Xác nhận với giảng viên là nhóm 2 người được chấp nhận, nếu chưa hỏi | Nhóm | Ghi một câu trong report là nhóm có 2 người |
+| 1 | Chốt ai là A, ai là B, và ai nhận từng phần của C (bảo mật CSDL, test, audit log) | Nhóm | Một gợi ý: A nhận threat model, ma trận phân quyền và bảo mật CSDL. B nhận xác thực, phân quyền, test và audit |
+| 2 ✅ | Sửa công cụ và tài liệu theo bảng trên | Claude | Xong 08/12. Phân công mặc định: A nhận bảo mật CSDL, B nhận kiểm thử và audit (nhóm đổi được trong `team.json`). Đã chạy thử toàn bộ quy trình nộp bài với dữ liệu giả. Nguồn slide đã sửa, còn `.pptx` và PDF hướng dẫn cần build lại sau khi điền thông tin nhóm |
+| 3 | Điền `submission/team.json` với 2 thành viên | Nhóm | `git_authors` của mỗi người là tên tác giả đúng như trong `git log` |
+| 4 | Build lại `report.pdf`, rồi chạy `--check` | Bất kỳ | |
+| 5 | Mỗi người tự viết `contribution/member-x.md` của mình và tự commit bằng tài khoản GitHub riêng, rồi build PDF | Từng người | Lịch sử đã có commit của cả hai: `Bahung`/`bahungTDTU` và `Long-D176` |
+| 6 | Điền thông tin nhóm vào slide, quyết định có commit `presentation/` hay không | Người làm slide | `presentation/` vẫn chưa nằm trong ZIP |
+| 7 | Quay video ≤ 8:00, mỗi người tự nói phần đóng góp, dán link vào `demo-video-link.txt` | Cả nhóm | |
+| 8 | Cả hai người đọc lại toàn bộ bài | Cả nhóm | Có thể bị hỏi vấn đáp |
+| 9 | Chạy preflight cho tới khi hết FAIL, đóng gói và nộp | Người nộp | `build_submission.py` |

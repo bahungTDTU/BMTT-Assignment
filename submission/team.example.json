@@ -3,8 +3,7 @@
   "group_id": "PENDING",
   "submitter_student_id": "PENDING",
   "members": [
-    {"slot": "A", "name": "PENDING", "student_id": "PENDING", "responsibility": "Threat modeling and access-control design", "summary": "PENDING", "git_authors": []},
-    {"slot": "B", "name": "PENDING", "student_id": "PENDING", "responsibility": "Authentication, authorization, and implementation", "summary": "PENDING", "git_authors": []},
-    {"slot": "C", "name": "PENDING", "student_id": "PENDING", "responsibility": "Database security, testing, and audit logging", "summary": "PENDING", "git_authors": []}
+    {"slot": "A", "name": "PENDING", "student_id": "PENDING", "responsibility": "Threat modeling, access-control design and database security", "summary": "PENDING", "git_authors": []},
+    {"slot": "B", "name": "PENDING", "student_id": "PENDING", "responsibility": "Authentication, authorization, implementation, testing and audit logging", "summary": "PENDING", "git_authors": []}
   ]
 }

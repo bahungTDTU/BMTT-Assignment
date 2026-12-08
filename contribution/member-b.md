@@ -7,7 +7,7 @@
 - Group ID: Pending actual details.
 - Student ID: Pending actual details.
 - Slot: B
-- Primary responsibility: Authentication, authorization and implementation
+- Primary responsibility: Authentication, authorization, implementation, testing and audit logging
 
 ## Tasks completed and corresponding commit links
 

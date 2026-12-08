@@ -7,7 +7,7 @@
 - Group ID: Pending actual details.
 - Student ID: Pending actual details.
 - Slot: A
-- Primary responsibility: Threat modeling and access-control design
+- Primary responsibility: Threat modeling, access-control design and database security
 
 ## Tasks completed and corresponding commit links
 

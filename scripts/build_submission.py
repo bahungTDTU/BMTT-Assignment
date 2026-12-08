@@ -18,7 +18,9 @@ ARCHIVE_NAME = re.compile(r"[A-Za-z0-9-]+_[A-Za-z0-9-]+_[A-Za-z0-9-]+")
 PENDING = re.compile(r"\bPENDING\b", re.IGNORECASE)
 TEAM = "submission/team.json"
 NAME_FIELDS = ("class_id", "group_id", "submitter_student_id")
-MEMBERS = tuple(f"contribution/member-{slot}" for slot in "abc")
+# The group has two members.
+SLOTS = ("A", "B")
+MEMBERS = tuple(f"contribution/member-{slot.lower()}" for slot in SLOTS)
 REQUIRED_FILES = (
     "README.md", "report.pdf", "database/schema.sql", "database/seed-data.sql",
     ".env.example", "Dockerfile", "compose.yaml", "compose.staging.yaml",
@@ -47,6 +49,11 @@ def load_team_name(files, override):
         raise ValueError(f"{TEAM} contains PENDING values.")
     if any(not isinstance(team.get(field), str) or not team[field].strip() for field in NAME_FIELDS):
         raise ValueError(f"Complete the class, group and submitter ID fields in {TEAM}.")
+    members = team.get("members")
+    if not isinstance(members, list) or sorted(
+        str(member.get("slot")) for member in members if isinstance(member, dict)
+    ) != list(SLOTS) or len(members) != len(SLOTS):
+        raise ValueError(f"{TEAM} must list exactly the members {' and '.join(SLOTS)}.")
     return override or check_name("_".join(team[field] for field in NAME_FIELDS))
 
 
@@ -72,9 +79,12 @@ def check_contributions(files):
             problems.append(f"{member}.md has PENDING values")
         elif pdf.stat().st_mtime_ns <= source.stat().st_mtime_ns:
             problems.append(f"{member}.pdf must be newer than its Markdown source")
+    problems.extend(f"{name} is not a group member file" for name in sorted(files)
+                    if name.startswith("contribution/member-")
+                    and name.rsplit(".", 1)[0] not in MEMBERS)
     if problems:
         raise ValueError(". ".join(problems) + ".")
-    return "All three PDFs are newer than their completed Markdown sources."
+    return "Both PDFs are newer than their completed Markdown sources."
 
 
 def check_video(files):

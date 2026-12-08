@@ -1,4 +1,4 @@
-"""Render the three individual contribution statements and their commit appendices."""
+"""Render the two individual contribution statements and their commit appendices."""
 
 from argparse import ArgumentParser
 import json
@@ -16,7 +16,8 @@ from build_report import ROOT, TEAM, footer, paragraph, styled_table, team_font,
 
 
 CONTRIBUTION = ROOT / "contribution"
-SLOTS = ("A", "B", "C")
+# The group has two members.
+SLOTS = ("A", "B")
 PENDING = re.compile(r"\bpending\b", re.IGNORECASE)
 HEADING = re.compile(r"^(#{1,6})\s+(.+)$")
 TABLE_RULE = re.compile(r":?-{3,}:?")
@@ -32,7 +33,7 @@ def author_mappings():
     mappings = {}
     for member in team["members"]:
         if not isinstance(member, dict) or member.get("slot") not in SLOTS:
-            raise ValueError("Each member in submission/team.json must have a slot of A, B or C.")
+            raise ValueError("Each member in submission/team.json must have a slot of A or B.")
         slot = member["slot"]
         if slot in mappings:
             raise ValueError(f"Duplicate slot {slot} in submission/team.json.")
